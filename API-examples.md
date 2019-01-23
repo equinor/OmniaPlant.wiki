@@ -1,4 +1,4 @@
-### Get timeseries by id = {id}:
+### Get timeseries by id:
 ```
 GET https://<url>/timeseries/<version>/timeseries/b31aa105-6cf2-427f-bf1e-9dcd2ce37490
 Host: api.equinor.com
@@ -23,13 +23,13 @@ And you will get the response:
   }
 }
 ```
-### Get timeseries by name = 23PT1234:
+### Get timeseries by name:
 ```
 GET https://<url>/timeseries/<version>/timeseries?name=23PT1234 HTTP/1.1
 Host: api.equinor.com
 Authorization: <access token>
 ```
-### Get timeseries by externalId = {external id}:
+### Get timeseries by externalId:
 ```
 GET https://<url>/timeseries/<version>/timeseries/?externalId=systemdId1337
 Host: api.equinor.com
