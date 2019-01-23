@@ -8,7 +8,7 @@ The API is RESTful that uses the HTTP requests GET, PUT, POST and PATCH to get a
 
 The API shall speak the same language as its users, the user shall know what functionality to expect from each endpoint and it shall be simple to get up to speed on how to use the API. The data fields shall capture the very essence of the domain objects, and not the underlying implementation details from the source system.
 
-The API versioning is following Semantic Versioning - https://semver.org/
+The API versioning is following Semantic Versioning - https://semver.org/.
 
 The Timeseries API uses OAuth 2.0 and supports both user authentication (OAuth 2.0 authorization code grant) and service-to-service authentication (OAuth 2.0 client credentials grant).
 
