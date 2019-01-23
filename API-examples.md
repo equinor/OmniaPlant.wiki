@@ -6,6 +6,7 @@ Authorization: <access token>
 ```
 And you will get the response:
 ```
+{
   "data": {
     "items": [
       {
@@ -34,4 +35,19 @@ Authorization: <access token>
 GET https://<url>/timeseries/<version>/timeseries/?externalId=systemdId1337
 Host: api.equinor.com
 Authorization: <access token>
+```
+### Create one timeseries metadata object:
+```
+POST https://<url>/timeseries/<version>/timeseries
+Host: api.equinor.com
+Authorization: <access token>
+Request body: 
+{
+  "name": "23FT1234",
+  "description": "Flow Rate",
+  "step": true,
+  "unit": "m3/s",
+  "assetId": "Åsgard A",
+  "externalId": ""
+}
 ```
