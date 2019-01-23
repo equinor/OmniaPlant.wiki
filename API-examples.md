@@ -41,7 +41,7 @@ Authorization: <access token>
 POST https://<url>/timeseries/<version>/timeseries
 Host: api.equinor.com
 Authorization: <access token>
-Request body: 
+Request Body: 
 {
   "name": "23FT1234",
   "description": "Flow Rate",
@@ -49,5 +49,16 @@ Request body:
   "unit": "m3/s",
   "assetId": "Åsgard A",
   "externalId": ""
+}
+```
+### Partial update of a timeseries metadata object:
+```
+PATCH https://<url>/timeseries/<version>/timeseries/b31aa105-6cf2-427f-bf1e-9dcd2ce37490
+Host: api.equinor.com
+Authorization: <access token>
+Request Body: 
+{
+  "name": "23FT1234_MA",
+  "description": "Flow Rate on Åsgard A"
 }
 ```
