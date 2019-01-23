@@ -10,15 +10,15 @@ And you will get the response:
   "data": {
     "items": [
       {
-        "assetId": "",
+        "assetId": "Gudrun",
         "changedTime": "2019-01-17T08:25:59.995Z",
         "createdTime": "2019-01-17T08:25:59.995Z",
-        "description": "",
+        "description": "Pressure Transmitter",
         "externalId": "",
         "id": "b31aa105-6cf2-427f-bf1e-9dcd2ce37490",
         "name": "23PT1234",
         "step": true,
-        "unit": ""
+        "unit": "bar"
       }
     ]
   }
