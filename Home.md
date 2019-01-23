@@ -2,7 +2,7 @@
 
 OpenAPI documentation is available at: URL
 
-The Omnia Timeseries API is used to create, update and read timeseries metadata and data in Omnia. A timeseries consists of a sequence of data points, such as a heat exchanger having a temperature timeseries that records a data point in units of °C every second.
+The Omnia Timeseries API is used to create, update and read timeseries metadata and data in Omnia. A timeseries consists of a sequence of data points, such as a heat exchanger having a pressure timeseries that records a data point in units of bar every second.
 
 The API is RESTful that uses the HTTP requests GET, PUT, POST and PATCH to get and manage data, and the payload is encoded in JSON. This is because REST APIs are easily available without need for specialized software or drivers to connect. It is easy for web applications and any other software that can communicate over the internet to gain access and use the API, independent of platform.
 
