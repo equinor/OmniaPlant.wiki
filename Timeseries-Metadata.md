@@ -1,6 +1,6 @@
-A customer of Omnia Plant Platform must first create timeseries metadata before we accept a live timeseries data stream, this is to ensure that Omnia don't provide data without metadata. A customer is at least required to include a name of the timeseries being created. A timeseries name is not used as a unique identifier, the Omnia Plant Platform assigns automatically a unique identifier for each timeseries that remains the same throughout the timeseries lifecycle.
+A customer of Omnia Plant Platform must first create timeseries metadata before we accept a live timeseries data stream, this is to ensure that Omnia don't manage data without metadata. A customer is at least required to include a name of the timeseries being created. A timeseries name is not used as a unique identifier, the Omnia Plant Platform automatically assigns a unique identifier for each timeseries that remains the same throughout the timeseries life cycle.
 
-A customer is at least able to get timeseries metadata by the unique identifier, by timeseries name or by externalId. The external id is usually an internal system identifier provided by the customer.
+A customer is at least able to get timeseries metadata by the unique identifier, by timeseries name or by an external id. The external id is usually an internal system identifier provided by the customer.
 
 Current timeseries metadata fields:
 
