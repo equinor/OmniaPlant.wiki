@@ -4,7 +4,7 @@ GET https://<url>/timeseries/<version>/timeseries/b31aa105-6cf2-427f-bf1e-9dcd2c
 Host: api.equinor.com
 Authorization: <access token>
 ```
-And you will get the response:
+Response:
 ```
 {
   "data": {
