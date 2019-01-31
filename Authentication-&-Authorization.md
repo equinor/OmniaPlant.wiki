@@ -5,4 +5,9 @@ The Azure Active Directory Authentication Library (ADAL) v1.0 enables developers
 * An overview of Microsoft-supported ADAL client libraries is found here: https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-authentication-libraries
 * A token can also be obtained through Azure AD Rest API, and therefore no need for extra software libraries: https://docs.microsoft.com/en-us/azure/active-directory/develop/v1-oauth2-client-creds-grant-flow#service-to-service-access-token-request 
 
-The Omnia Plant team will register you as a customer and you will get a client id and secret for your client that will call the API. One customer can have several client applications using the API. To get a token, your client needs to provide the resource id of the Timeseries API, your client id and client secret. If your client has been granted access to the API with a given role, a valid token from Azure AD will be returned. This token is included in the HTTP Authorization header when calling the Omnia Timeseries API.
+The overall process
+1. Customers will be registered in Omnia Plant Platform and be assigned the appropriate roles and API permissions.
+2. A customer can have one or many client applications that want to access the API, and each client application will be registered in Omnia Plant Platform and automatically be assigned a client id and client secret. These credentials will be provided to the customer in a secure channel, and the customer must take necessary actions to secure the secret in their application.
+3. The customer client application must ask for an access token from Azure AD by providing the client id, secret and resource id of the Timeseries API.
+4. The access token must be included in the Authorization header when sending requests to the Timeseries API.
+5. The Omnia Plant Platform will check this access token to make sure the client is allowed to perform the requested operation.
