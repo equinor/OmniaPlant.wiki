@@ -13,6 +13,7 @@ The API versioning is following a [major.minor] schema. A major release includes
 * New required query parameters
 * Changes in URIs
 * Changes in field names
+
 When a major version is released, the previous one will automatically be set to deprecated which means the previous version will be available for 12 months before its being shut down. 
 
 Minor releases have no breaking changes, but customers are recommended to look into the changes as soon as possible. Examples of minor changes are typical:
