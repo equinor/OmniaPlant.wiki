@@ -1,0 +1,32 @@
+**What we deliver**
+The Plant Data Platform team's main responsibility is related to enabling plant related data into the platform. Initial focus is on IMS data and establishing technology for streaming the sensor data into the data platform enabling near real-time solutions.
+
+
+**Who we are**
+Geir Arne Rødde - Product Owner - gear@equinor.com 
+Roger Nilsen – Scrum-Master/SPOC/Ops. - rnil@equinor.com 
+Jan Roger Rossebø – Dev - jrro@equinor.com 
+Steffan Sørenes – Requirements/Test - steffso@equinor.com 
+Boathy Murugendran – Dev - bomu@equinor.com 
+Erik Aareskjold Idland – Dev - eaid@equinor.com 
+
+**How we work**
+We work in a hybrid SCRUM/OPS model. Due to diversity and scope of work we had to take the best of two worlds and try to find a balance. We work in 2-week sprints, every sprint is closed off with a demo for relevant stakeholders. And finished off with an internal team retro. 
+* Our teams is hard-coded to KISAS – Keep It Smart And Simple principle.  
+* We are an agile team, we adhere and adapt when we are expected too. 
+* We strive to use LEAN/Agile to increase efficient quality deliveries 
+* Documentation is kept concrete and update. 
+* We automate and optimize wherever/whenever possible. 
+
+**Tools for the job**
+We use several tools for DEV/TEST and Ops. Different preferences, but we have some core toolboxes where we consolidate, validate and publish our products. 
+* Azure/Omnia
+* Visual Studio
+* Postman
+* Azure DevOps
+* GitHub
+* PowerBI
+* Grafana
+To name a few. 
+
+We have created a few “How Too” that will explain how you activate, and/or subscribe to services provided by us. Individual config and/or use is up to the individual teams to decide after access has been provided. 
