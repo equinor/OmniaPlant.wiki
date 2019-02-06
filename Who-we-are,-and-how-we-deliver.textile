@@ -2,7 +2,7 @@
 The Plant Data Platform team's main responsibility is related to enabling plant related data into the platform. Initial focus is on IMS data and establishing technology for streaming the sensor data into the Omnia-lake and Influx enabling a near real-time solution.
 
 
-**Who we are**
+**Omnia Plant Data Platform, who we are**
 Geir Arne Rødde - Product Owner - gear@equinor.com 
 Roger Nilsen – Scrum-Master/SPOC/Ops. - rnil@equinor.com 
 Jan Roger Rossebø – Dev - jrro@equinor.com 
