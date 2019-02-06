@@ -1,5 +1,5 @@
 **What we deliver**
-The Plant Data Platform team's main responsibility is related to enabling plant related data into the platform. Initial focus is on IMS data and establishing technology for streaming the sensor data into the data platform enabling near real-time solutions.
+The Plant Data Platform team's main responsibility is related to enabling plant related data into the platform. Initial focus is on IMS data and establishing technology for streaming the sensor data into the data Omnia-lake and Influx enabling a near real-time solution.
 
 
 **Who we are**
