@@ -3,7 +3,7 @@ The Timeseries API uses Azure AD 1.0 endpoint as identity provider which means t
 The Azure Active Directory Authentication Library (ADAL) v1.0 enables developers to authenticate users and applications to Omnia, and obtain tokens for using the Omnia Timeseries API. 
 
 * An overview of Microsoft-supported ADAL client libraries is found here: https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-authentication-libraries
-* A token can also be obtained through Azure AD Rest API, and therefore no need for extra software libraries: https://docs.microsoft.com/en-us/azure/active-directory/develop/v1-oauth2-client-creds-grant-flow#service-to-service-access-token-request 
+* A token can also be obtained through Azure AD Rest API, and therefore no need for extra software libraries. Example of service-to-service request: https://docs.microsoft.com/en-us/azure/active-directory/develop/v1-oauth2-client-creds-grant-flow#service-to-service-access-token-request 
 
 The overall process
 1. Customers will be registered in Omnia Plant Platform and be assigned the appropriate roles and API permissions.
