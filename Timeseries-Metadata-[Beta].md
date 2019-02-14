@@ -10,7 +10,7 @@ Current timeseries metadata fields:
 * **description**: description of the timeseries
 * **step**: whether the timeseries is step or not - true/false. When interpolating between data points, you can assume that for a stepped timeseries each value stays the same until the next measurement.
 * **unit**: units of measurement of the timeseries
-* **assetId**: id of the asset this timeseries belongs to (optional free text string field until asset model service is in place)
+* **assetId**: id of the asset this timeseries belongs to (optional free text string field until asset model service is in place - will be subject for change in the future)
 * **externalId**: id from another (external) system provided by client.
 
 In addition, when reading timeseries metadata from the Timeseries API, you will also get three system-generated fields:
