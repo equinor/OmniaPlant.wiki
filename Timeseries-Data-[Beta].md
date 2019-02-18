@@ -1,1 +1,46 @@
-API endpoint for timeseries data is currently in alpha phase.
+The Omnia Timeseries API can be used to retrieve raw timeseries data points (raw = as they are processed/persisted in the source/publisher, i.e. the entity that streams and/or writes timeseries data to the Omnia Plant platform).
+
+To successfully retrieve timeseries data, the client must as a minimum specify the **unique id** of the timeseries (assigned when creating the metadata), and a given **time window** (start and end time) in the API request. 
+
+The API currently supports the following methods:
+* Get raw data points within a given time window (supports paging).
+* Get the first data point of a timeseries.
+* Get the last data point of a timeseries.
+
+Get first and last data point of a timeseries gives the client information about the amount of historical data on a timeseries.
+
+The sample data points in the below table are used to describe and exemplify the rest of data points API features. 
+
+| Time  | Value |
+| ------------- | ------------- |
+| 2019-02-05T15:00:00.000Z  | 1  |
+| 2019-02-05T15:00:05.000Z   | 2  |
+| 2019-02-05T15:00:10.000Z | 3 |
+| 2019-02-05T15:00:15.000Z | 4 |
+| 2019-02-05T15:00:20.000Z | 5 |
+| 2019-02-05T15:00:25.000Z | 6 |
+
+**Outside points**
+
+When requesting raw data points within a given time window, the client can optionally specify a _includeOutsidePoints_ boolean (true or false) that determines whether or not the data points immediately before and after the time window shall be included in the result. This can be useful for interpolating data.
+
+The following request will return the data points with value = 2, 3 and 4 which are values within the time window. Since includeOutsidePoints is set to true, the API will also return the data point with value = 1 since that is the first data point **before** the given time window, and it will return the data point with value = 5 since that is the first data point **after** the given time window.
+
+```
+GET raw data points between 2019-02-05T15:00:05Z and 2019-02-05T15:00:15Z with includeOutsidePoints = true 
+```
+
+**Paging**
+
+When requesting raw data points within a given time window, the default limit in the response is 1000. If a timeseries has 5000 data points in the database from time A to time B, the corresponding API request will return 1000 data points if not any other limit is specified. The response will also include a continuation token that indicates there are more data points on the given timeseries within the requested time window.
+
+The client can optionally specify a limit in the API request that is the limit of data points to retrieve within the given time window. For timeseries data, this specified limit must be between 1 and 10 000.
+
+The following query will return the first two data points with value = 1 and 2. The response will also include a continuation token that indicates more data on this timeseries within the given time window. If the client adds the continuation token as a query parameter in the next API request, the API will return the next two data points with value 3 and 4.
+```
+GET raw data points between 2019-02-05T14:00:00Z and 2019-02-05T16:00:00Z with limit = 2 
+```
+
+
+
+ 
