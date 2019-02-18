@@ -1,8 +1,6 @@
 A customer of Omnia Plant Platform must first create timeseries metadata before we accept a live timeseries data stream, this is to ensure that Omnia don't provide data without metadata. A customer is at least required to include a name on the timeseries being created. 
 
-A timeseries name is not used as a unique identifier, the Omnia Plant Platform automatically assigns a unique identifier (GUID) for each timeseries that remains unchanged throughout the timeseries life cycle. However, we don't accept timeseries with the same name being linked to the same asset. As an example, on your computer file system you can have files with the same name, but not in the same folder. 
-
-A customer is at least able to get timeseries metadata by the unique identifier, by timeseries name or by an external id. The external id is usually an internal system identifier provided by the customer.
+A timeseries name is not used as a unique identifier, the Omnia Plant Platform automatically assigns a unique identifier (GUID) for each timeseries that remains unchanged throughout the timeseries life cycle. The client can cache this identifier. However, we don't accept timeseries with the same name being linked to the same asset. As an example, on your computer file system you can have files with the same name, but not in the same folder. 
 
 Current timeseries metadata fields:
 
@@ -17,3 +15,17 @@ In addition, when reading timeseries metadata from the Timeseries API, you will 
 * **changedTime**: The time when the timeseries metadata object was last changed in Omnia.
 * **createdTime**: The time when the timeseries metadata object was created in Omnia.
 * **id**: The system-generated unique identifier (GUID) of the timeseries metadata object.
+
+A customer is at least able to get timeseries metadata by the unique identifier, by name or by an external id. The external id is usually an internal system identifier provided by the customer.
+
+The API endpoint supports:
+* Create a timeseries metadata object (POST)
+* Partial update of a timeseries metadata object (PATCH)
+* Full update of a timeseries metadata object (PUT)
+* Get one timeseries metadata object
+* Get all timeseries metadata objects (a list), or a subset based on selected query parameter (currently only supports one query parameter per request, i.e. you cannot ask for /timeseries?assetId=X&name=Y)
+
+When the client asks for a list of timeseries objects in return, the client can optionally specify a limit (integer) that will limit the number of results to retrieve. For timeseries metadata, this limit must be between 1 and 1000. 
+
+**Example:**
+The API can provide the client a list of 1000 timeseries metadata objects. The client sets limit = 500 in the first request. The client will then retrieve 500 objects, and a continuation token. The client then has to provide the continuation token as a query parameter (&continuationToken={token}) in the next request to get the last 500 timeseries metadata objects. 
