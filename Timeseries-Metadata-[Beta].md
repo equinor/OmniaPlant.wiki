@@ -25,7 +25,9 @@ The API currently supports the following methods:
 * Get one timeseries metadata object
 * Get all timeseries metadata objects (a list), or a subset based on selected query parameter (currently only supports one query parameter per request, i.e. you cannot ask for /timeseries?assetId=X&name=Y)
 
+**Paging**
+
 When the client asks for a list of timeseries objects in return, the client can optionally specify a limit (integer) that will limit the number of results to retrieve. For timeseries metadata, this limit must be between 1 and 1000. 
 
-**Example:**
+Example:
 The API can provide the client a list of 1000 timeseries metadata objects. The client sets limit = 500 in the first request. The client will then retrieve 500 objects, and a continuation token. The client then has to provide the continuation token as a query parameter (&continuationToken={token}) in the next request to get the last 500 timeseries metadata objects. 
