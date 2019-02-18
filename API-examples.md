@@ -25,7 +25,7 @@ Response:
 }
 
 ```
-### Get all timeseries metadata objects with a limit on two objects per response
+### Get all timeseries metadata objects with a limit on two objects per response:
 ```
 GET https://<url>/timeseries/<version>/timeseries?limit=2 HTTP/1.1
 Host: api.equinor.com
@@ -61,7 +61,7 @@ Response:
 FnRUFBUUFXQUNJQXdIOEJBQkVGQU1EUlVmei9Fa0RILysvL2tHZ0JCQUNSU2Y4RyIsInJhbmdlIjp7Im1pbiI6IiIsIm1heCI6IkZGIn19"
 }
 ```
-### Get next result set by including a continuation token.
+### Get next result set by including a continuation token:
 ```
 GET https://<url>/timeseries/<version>/timeseries?limit=2&continuationToken=eyJ0b2tlbiI6IitSSUQ6TlVCc0FJWVNnVkVvQUFBQUFBQUFBQT09I1JUOjIjVFJDOjQjRlBDOkFnRUFBUUFXQUNJQUFIOEJBQkVGQU1EUlVmei9Fa0RILysvL2tHZ0JCQUNSU2Y4RyIsInJhbmdlIjp7Im1pbiI6IiIsIm1heCI6IkZGIn19 HTTP/1.1
 Host: api.equinor.com
