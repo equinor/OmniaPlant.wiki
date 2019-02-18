@@ -18,7 +18,7 @@ In addition, when reading timeseries metadata from the Timeseries API, you will 
 
 A customer is at least able to get timeseries metadata by the unique identifier, by name or by an external id. The external id is usually an internal system identifier provided by the customer.
 
-The API endpoint supports:
+The API currently supports the following methods:
 * Create a timeseries metadata object (POST)
 * Partial update of a timeseries metadata object (PATCH)
 * Full update of a timeseries metadata object (PUT)
