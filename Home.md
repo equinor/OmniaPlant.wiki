@@ -26,8 +26,9 @@ Minor releases have no breaking changes, but customers are recommended to look i
 
 The Timeseries API uses OAuth 2.0 for authentication and supports both user authentication (OAuth 2.0 authorization code grant) and service-to-service authentication (OAuth 2.0 client credentials grant).
 
-All date and time information (i.e. timestamps) are based on UTC (Universal Time Coordinated) and formatted according to RFC3339 (https://www.ietf.org/rfc/rfc3339.txt). The format is then "yyyy'-'MM'-'dd'T'HH':'mm':'ss.fffFFFFFFZ". For timeseries data, the highest precision supported in Omnia Plant Data Platform is nanoseconds (10^-9 s). The API will return the same precision as you find in the data ingested into the platform. 
+All date and time information (i.e. timestamps) are based on UTC (Universal Time Coordinated) and formatted according to RFC3339 (https://www.ietf.org/rfc/rfc3339.txt). The highest precision supported in Omnia Plant Data Platform is 100 nanoseconds (10^-7 s). The format is then "yyyy'-'MM'-'dd'T'HH':'mm':'ss.fffFFFFZ". The API will return the same precision as you find in the data ingested into the platform. 
+
 * If a timeseries only have seconds as the highest precision, the timestamp returned will e.g. be '2019-02-19T15:00:05.000Z'. 
-* If a timeseries only have milliseconds as the highest precision, the timestamp returned will e.g. be '2019-02-19T15:00:05.852Z'
-* If a timeseries have microseconds as the highest precision, the timestamp returned will e.g. be '2019-02-19T15:00:05.852841Z'
-* If a timeseries have nanoseconds as the highest precision, the timestamp returned will e.g. be '2019-02-19T15:00:05.852841651Z'
+* If a timeseries only have milliseconds (10^-3s) as the highest precision, the timestamp returned will e.g. be '2019-02-19T15:00:05.852Z'
+* If a timeseries have microseconds (10^-6s) as the highest precision, the timestamp returned will e.g. be '2019-02-19T15:00:05.852841Z'
+* If a timeseries have 100 nanoseconds (10^-7s) as the highest precision, the timestamp returned will e.g. be '2019-02-19T15:00:05.8528416Z'
