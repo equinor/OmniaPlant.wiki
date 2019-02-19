@@ -141,3 +141,19 @@ Response:
   }
 }
 ```
+### Retrieve the first data point of a timeseries:
+```
+GET https://{url}/timeseries/{version}/timeseries/{id}/data/first
+```
+### Retrieve the first data point of a timeseries after a given timestamp:
+```
+GET https://{url}/timeseries/{version}/timeseries/{id}/data/first?afterTime='2019-02-18T04:00:00Z'
+```
+### Retrieve the lastest data point of a timeseries:
+```
+GET https://{url}/timeseries/{version}/timeseries/{id}/data/latest
+```
+### Retrieve the latest data point of a timeseries before a given timestamp:
+```
+GET https://{url}/timeseries/{version}/timeseries/{id}/data/latest?beforeTime='2019-02-18T04:00:00Z'
+```
