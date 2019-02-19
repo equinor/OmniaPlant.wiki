@@ -1,6 +1,8 @@
 # Introduction to Omnia Timeseries API
 
-OpenAPI documentation is available at: https://api-test.portal.equinor.com/docs/services/Timeseries-v1-1
+OpenAPI documentation is available at: 
+
+https://api-test.portal.equinor.com/docs/services/Timeseries-v1-1
 
 The Omnia Timeseries API is an application programming interface where developers can access timeseries metadata, data and functionality from Omnia. A timeseries consists of a sequence of data points, such as a heat exchanger having a pressure timeseries that records a data point in units of bar every second.
 
