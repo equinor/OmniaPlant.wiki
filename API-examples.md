@@ -1,6 +1,6 @@
 ### Get timeseries by id:
 ```
-GET https://<url>/timeseries/<version>/timeseries/b31aa105-6cf2-427f-bf1e-9dcd2ce37490
+GET https://{url}/timeseries/{version}/timeseries/b31aa105-6cf2-427f-bf1e-9dcd2ce37490
 Host: api.equinor.com
 Authorization: <access token>
 ```
@@ -27,7 +27,7 @@ Response:
 ```
 ### Get all timeseries metadata objects with a limit on two objects per response:
 ```
-GET https://<url>/timeseries/<version>/timeseries?limit=2 HTTP/1.1
+GET https://{url}/timeseries/{version}/timeseries?limit=2 HTTP/1.1
 Host: api.equinor.com
 Authorization: <access token>
 ```
@@ -63,26 +63,26 @@ FnRUFBUUFXQUNJQXdIOEJBQkVGQU1EUlVmei9Fa0RILysvL2tHZ0JCQUNSU2Y4RyIsInJhbmdlIjp7Im
 ```
 ### Get next result set by including a continuation token:
 ```
-GET https://<url>/timeseries/<version>/timeseries?limit=2&continuationToken=eyJ0b2tlbiI6IitSSUQ6TlVCc0FJWVNnVkVvQUFBQUFBQUFBQT09I1JUOjIjVFJDOjQjRlBDOkFnRUFBUUFXQUNJQUFIOEJBQkVGQU1EUlVmei9Fa0RILysvL2tHZ0JCQUNSU2Y4RyIsInJhbmdlIjp7Im1pbiI6IiIsIm1heCI6IkZGIn19 HTTP/1.1
+GET https://{url}/timeseries/{version}/timeseries?limit=2&continuationToken=eyJ0b2tlbiI6IitSSUQ6TlVCc0FJWVNnVkVvQUFBQUFBQUFBQT09I1JUOjIjVFJDOjQjRlBDOkFnRUFBUUFXQUNJQUFIOEJBQkVGQU1EUlVmei9Fa0RILysvL2tHZ0JCQUNSU2Y4RyIsInJhbmdlIjp7Im1pbiI6IiIsIm1heCI6IkZGIn19 HTTP/1.1
 Host: api.equinor.com
 Authorization: <access token>
 ```
 
 ### Get timeseries by name:
 ```
-GET https://<url>/timeseries/<version>/timeseries?name=23PT1234 HTTP/1.1
+GET https://{url}/timeseries/{version}/timeseries?name=23PT1234 HTTP/1.1
 Host: api.equinor.com
 Authorization: <access token>
 ```
 ### Get timeseries by externalId:
 ```
-GET https://<url>/timeseries/<version>/timeseries/?externalId=systemdId1337
+GET https://{url}/timeseries/{version}/timeseries/?externalId=systemdId1337
 Host: api.equinor.com
 Authorization: <access token>
 ```
 ### Create one timeseries metadata object:
 ```
-POST https://<url>/timeseries/<version>/timeseries
+POST https://{url}/timeseries/{version}/timeseries
 Host: api.equinor.com
 Authorization: <access token>
 Request Body: 
@@ -97,12 +97,47 @@ Request Body:
 ```
 ### Partial update of a timeseries metadata object:
 ```
-PATCH https://<url>/timeseries/<version>/timeseries/b31aa105-6cf2-427f-bf1e-9dcd2ce37490
+PATCH https://{url}/timeseries/{version}/timeseries/b31aa105-6cf2-427f-bf1e-9dcd2ce37490
 Host: api.equinor.com
 Authorization: <access token>
 Request Body: 
 {
   "name": "23FT1234_MA",
   "description": "Flow Rate on Åsgard A"
+}
+```
+### Get data points (timeseries data) within a given time window:
+```
+GET https://{url}/timeseries/{version}/timeseries/{id}/data?startTime=2019-02-05T15:00:00Z&endTime=2019-02-05T15:04:05Z
+```
+Response:
+```
+{
+  "data": {
+    "items": [
+      {
+        "datapoints": [
+          {
+            "status": "192",
+            "time": "2019-02-05T15:03:56.876Z",
+            "value": "0.79"
+          },
+          {
+            "status": "192",
+            "time": "2019-02-05T15:04:00.652Z",
+            "value": "0.79"
+          },
+          {
+            "status": "192",
+            "time": "2019-02-05T15:04:02.029Z",
+            "value": "0.79"
+          }
+        ],
+        "id": "{id}",
+        "name": "1218.SpeedTag",
+        "unit": "m/s"
+      }
+    ]
+  }
 }
 ```
