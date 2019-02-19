@@ -7,7 +7,7 @@ The API currently supports the following methods:
 * Get the first data point of a timeseries.
 * Get the last data point of a timeseries.
 
-Get first and last data point of a timeseries gives the client information about the amount of historical data on a timeseries.
+Get first and last data point of a timeseries gives the client information about the amount of historical data on a timeseries. 
 
 The sample data points in the below table are used to describe and exemplify the rest of the API features.
 
@@ -22,9 +22,9 @@ The sample data points in the below table are used to describe and exemplify the
 
 **Outside points**
 
-When requesting raw data points within a given time window, the client can optionally specify a _includeOutsidePoints_ boolean (true or false) that determines whether or not the data points immediately before and after the time window shall be included in the result. This can be useful for interpolating data.
+When requesting raw data points within a given time window, the client can optionally specify a _includeOutsidePoints_ boolean (true or false) that determines whether or not the data points immediately before (left outside) and after (right outside) the time window shall be included in the result. This can be useful for interpolating data.
 
-The following request will return the data points with value = 2, 3 and 4 which are within the time window. Since includeOutsidePoints is set to true, the API will also return the data point with value = 1 since it is the first data point **before** the given time window, and it will return the data point with value = 5 since it is the first data point **after** the given time window.
+The following request will return the data points with value = 2, 3 and 4 which are within the time window (startTime and endTime included in the response). Since includeOutsidePoints is set to true, the API will also return the data point with value = 1 since it is the first data point **before** the given time window, and it will return the data point with value = 5 since it is the first data point **after** the given time window.
 
 ```
 GET raw data points between 2019-02-05T15:00:05Z and 2019-02-05T15:00:15Z with includeOutsidePoints = true 
@@ -36,10 +36,21 @@ When requesting raw data points within a given time window, the default limit in
 
 The client can optionally specify a limit in the API request that is the limit of data points to retrieve within the given time window. For timeseries data, this specified limit must be between 1 and 10 000.
 
-The following query will return the first two data points with value = 1 and 2. The response will also include a continuation token that indicates more data on this timeseries within the given time window. If the client adds the continuation token as a query parameter in the next API request, the API will return the next two data points with value 3 and 4.
+The following query will return the first two data points with value = 1 and 2. The response will also include a continuation token that indicates more data on the timeseries within the given time window. If the client adds the continuation token as a query parameter in the next API request, the API will return the next two data points with value 3 and 4.
 ```
 GET raw data points between 2019-02-05T14:00:00Z and 2019-02-05T16:00:00Z with limit = 2 
 ```
+
+**Combination of paging and outside data points**
+
+Paging and inclusion of outside data points can be combined in a single request. 
+
+The following request will return the last data point before the specified start time (value = 1), and the data points with value = 2 (timestamp: 2019-02-05T15:00:05.000Z) and value = 3 (timestamp: 2019-02-05T15:00:10.000Z). This response will also include a continuation token since there are more data points on this timeseries within the requested time window. The right outside point (which in this example would have been the data point with value = 4) is therefore not included in this response. Use the token instead to get the next result set.  
+```
+GET raw data points between 2019-02-05T15:00:05Z and 2019-02-05T15:00:15Z with limit = 2 and includeOutsidePoints = true
+```
+When the client adds the continuation token as a parameter in the next request, the API will return the data point with value = 4 (timestamp: 2019-02-05T15:00:15.000Z) which is the last data point within the requested time window. Since the request asks for outside data points as well, this second response will also include the right outside data point which is the one with value = 5 (timestamp: 2019-02-05T15:00:20.000Z)
+
 
 
 
