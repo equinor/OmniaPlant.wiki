@@ -9,7 +9,7 @@ The API currently supports the following methods:
 
 Get first and last data point of a timeseries gives the client information about the amount of historical data on a timeseries.
 
-The sample data points in the below table are used to describe and exemplify the rest of data points API features. 
+The sample data points in the below table are used to describe and exemplify the rest of the API features.
 
 | Time  | Value |
 | ------------- | ------------- |
@@ -24,7 +24,7 @@ The sample data points in the below table are used to describe and exemplify the
 
 When requesting raw data points within a given time window, the client can optionally specify a _includeOutsidePoints_ boolean (true or false) that determines whether or not the data points immediately before and after the time window shall be included in the result. This can be useful for interpolating data.
 
-The following request will return the data points with value = 2, 3 and 4 which are values within the time window. Since includeOutsidePoints is set to true, the API will also return the data point with value = 1 since that is the first data point **before** the given time window, and it will return the data point with value = 5 since that is the first data point **after** the given time window.
+The following request will return the data points with value = 2, 3 and 4 which are within the time window. Since includeOutsidePoints is set to true, the API will also return the data point with value = 1 since it is the first data point **before** the given time window, and it will return the data point with value = 5 since it is the first data point **after** the given time window.
 
 ```
 GET raw data points between 2019-02-05T15:00:05Z and 2019-02-05T15:00:15Z with includeOutsidePoints = true 
