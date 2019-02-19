@@ -27,7 +27,7 @@ The API currently supports the following methods:
 
 **Paging**
 
-When the client asks for a list of timeseries objects in return, the client can optionally specify a limit (integer) that will limit the number of results to retrieve. For timeseries metadata, this limit must be between 1 and 1000. 
+When the client asks for a list of timeseries objects in return, the client can optionally specify a limit (integer) that will limit the number of results to retrieve. For timeseries metadata this limit must be between 1 and 1000. 
 
 Example:
-The backend database has 1000 timeseries metadata objects. The client sets limit = 500 in the first API request. The client will then retrieve 500 objects, and a continuation token. The client then has to provide the continuation token as a query parameter (&continuationToken={token}) in the next request to get the next 500 timeseries metadata objects. In this example, the second response will not provide any continuation token since the database only has 1000 objects.
+The backend database has in total 1000 timeseries metadata objects. The client sets limit = 500 in the first API request. The client will then first retrieve 500 objects and a continuation token. The client must add the continuation token as a query parameter (&continuationToken={token}) in the next request to get the next 500 timeseries metadata objects. In this example, the second response will not contain any continuation token since the database has 1000 objects in total.
