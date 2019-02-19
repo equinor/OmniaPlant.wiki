@@ -1,6 +1,6 @@
 The Omnia Timeseries API can be used to retrieve raw timeseries data points (raw = as they are processed/persisted in the source/publisher, i.e. the entity that streams and/or writes timeseries data to the Omnia Plant platform).
 
-To successfully retrieve timeseries data, the client must as a minimum specify the **unique id** of the timeseries (assigned when creating the metadata), and a given **time window** (start and end time) in the API request. 
+To successfully retrieve timeseries data, the client must as a minimum specify the **unique id** of the timeseries (automatically assigned when creating metadata object), and a given **time window** (start and end time) in the API request. 
 
 The API currently supports the following methods:
 * Get raw data points within a given time window (supports paging).
