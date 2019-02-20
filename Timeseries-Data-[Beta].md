@@ -11,6 +11,8 @@ Get first and last data point of a timeseries gives the client information about
 
 A single data point returned from the API will consist of a timestamp, value and status. The status flag represents the quality state for a data point. The reliability of this status flag depends on the reliability and how this value is handled in the sources publishing timeseries data to Omnia Plant Data Platform. Timeseries data originating from Equinor Historians have statuses according to OPC DA Specification Version 3.0 (available at https://opcfoundation.org/). The specification uses 8 quality bits which is converted to a decimal value in the Omnia Timeseries API response. 
 
+The Omnia Timeseries API currently only supports values of type Double.
+
 The sample data points in the below table are used to describe and exemplify the rest of the API features.
 
 | Time  | Value |
