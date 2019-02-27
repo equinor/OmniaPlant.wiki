@@ -1,6 +1,6 @@
 # Introduction to Omnia Timeseries API
 
-Omnia Timeseres API OpenAPI documentation is available at: 
+Omnia Timeseres API OpenAPI documentation is publicly available at: 
 
 https://api-test.portal.equinor.com/docs/services
 
