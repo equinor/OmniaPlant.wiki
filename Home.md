@@ -1,9 +1,5 @@
 # Introduction to Omnia Timeseries API
 
-Omnia Timeseres API OpenAPI documentation is publicly available at: 
-
-https://api-test.portal.equinor.com/docs/services
-
 The Omnia Timeseries API is an application programming interface where developers can access timeseries metadata, data and functionality from Omnia. A timeseries consists of a sequence of data points, such as a heat exchanger having a pressure timeseries that records a data point in units of bar every second.
 
 The Timeseries API is based on a RESTful architecture style that uses HTTP requests such as GET, PUT, POST and PATCH to manage the data resources, and the payload is encoded in JSON. REST APIs are easily available without need for specialized software or drivers to connect. It is easy for web applications and any other software that can communicate over the internet to gain access and use the API, independent of platform.
