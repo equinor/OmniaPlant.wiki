@@ -1,15 +1,20 @@
-The Timeseries API uses Azure AD 1.0 endpoint as identity provider which means that Azure AD is responsible to verify the identity of users and applications and issue access tokens upon successful authentication. More documentation on Azure AD is found here: https://docs.microsoft.com/en-us/azure/active-directory/develop/v1-overview
+The Omnia Timeseries API uses OAuth 2.0 and Azure AD 1.0 as identity provider. The following OAuth 2.0 flows have been tested and verified towards the API:
+* OAuth 2.0 Client Credentials Grant Flow for service-to-service using shared secret:<br/>https://docs.microsoft.com/en-us/azure/active-directory/develop/v1-oauth2-client-creds-grant-flow
+* OAuth 2.0 Authorization Code Flow for user impersonation without any secret (client = native app):<br/>https://docs.microsoft.com/en-us/azure/active-directory/develop/v1-protocols-oauth-code
 
-The Azure Active Directory Authentication Library (ADAL) v1.0 enables developers to authenticate users and applications to Omnia, and obtain tokens for using the Omnia Timeseries API. 
+Independent of a client authenticating on behalf of itself or on behalf of a user, the client will be registered in Azure AD as a part of the Omnia Plant Plantform customer on-boarding. The client can be a web app or a native app. A client secret cannot be used in a native app (public client), because client secrets cannot be reliably stored on devices. It is required for web apps and web APIs (all confidential clients), which have the ability to store the client secret securely on the server side.
 
-* An overview of Microsoft-supported ADAL client libraries is found here: https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-authentication-libraries
-* A token can also be obtained through Azure AD Rest API, and therefore no need for extra software libraries. Example of service-to-service request: https://docs.microsoft.com/en-us/azure/active-directory/develop/v1-oauth2-client-creds-grant-flow#service-to-service-access-token-request 
+The Azure Active Directory Authentication Library (ADAL) v1.0 enables developers to authenticate users and applications to Omnia Plant Platform, and obtain tokens for using the Omnia Timeseries API. An overview of Microsoft-supported ADAL client libraries is found here:<br/>https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-authentication-libraries
 
-The access token received from Azure AD has an expiration date, and it is the client's responsibility to renew the token before the token expires. 
+A token can also be obtained through Azure AD REST API, without using ADAL. Example for a service-to-service request: https://docs.microsoft.com/en-us/azure/active-directory/develop/v1-oauth2-client-creds-grant-flow#service-to-service-access-token-request 
+
+The access token received from Azure AD has an expiration time (e.g. 1 hour), and it is the client's responsibility to renew the token before it expires. 
+
+The authorization layer supports object-based access control where a customer (if required) is granted access on specific timeseries object(s). A customer creating a timeseries metadata object will by default get read and write access to it. 
 
 The overall process
-1. Customers will be registered in Omnia Plant Platform and be assigned the appropriate roles and API permissions.
-2. A customer can have one or many client applications that want to access the API, and each client application will be registered in Omnia Plant Platform and automatically be assigned a client id and client secret. These credentials will be provided to the customer in a secure channel, and the customer must take necessary actions to secure the secret in their application.
-3. The customer client application must ask for an access token from Azure AD by providing the client id, secret and resource id of the Timeseries API.
-4. The access token must be included in the Authorization header when sending requests to the Timeseries API.
+1. Customers will be registered in Omnia Plant Platform and be assigned the appropriate roles and API permissions. Both applications, users and groups can be assigned roles. 
+2. A customer can have one or many client applications that want to access the API, and each client application will be registered in Omnia Plant Platform and automatically be assigned a client id and client secret (for web apps and service-to-service). These credentials will be provided to the customer in a secure channel, and the customer must take necessary actions to secure the secret in their application.
+3. The customer client application must ask for an access token from Azure AD by providing the required parametes (e.g. client id, secret and resource id of the Timeseries API for Client Credentials Grant Flow using shared secret).
+4. The access token must be included in the Authorization header when sending requests to the Omnia Timeseries API.
 5. The Omnia Plant Platform will check this access token to make sure the client is allowed to perform the requested operation.
