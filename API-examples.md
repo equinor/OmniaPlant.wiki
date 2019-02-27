@@ -1,7 +1,7 @@
 ### Get timeseries by id:
 ```
-GET https://{url}/timeseries/{version}/timeseries/b31aa105-6cf2-427f-bf1e-9dcd2ce37490
-Host: api.equinor.com
+GET https://{host}/plant/{version}/timeseries/b31aa105-6cf2-427f-bf1e-9dcd2ce37490
+Host: Beta = api-test.gateway.equinor.com , GA = api.gateway.equinor.com
 Authorization: <access token>
 ```
 Response:
@@ -27,8 +27,8 @@ Response:
 ```
 ### Get all timeseries metadata objects with a limit on two objects per response:
 ```
-GET https://{url}/timeseries/{version}/timeseries?limit=2 HTTP/1.1
-Host: api.equinor.com
+GET https://{host}/plant/{version}/timeseries/?limit=2 HTTP/1.1
+Host: Beta = api-test.gateway.equinor.com , GA = api.gateway.equinor.com
 Authorization: <access token>
 ```
 Response:
@@ -63,27 +63,27 @@ FnRUFBUUFXQUNJQXdIOEJBQkVGQU1EUlVmei9Fa0RILysvL2tHZ0JCQUNSU2Y4RyIsInJhbmdlIjp7Im
 ```
 ### Get next result set by including a continuation token:
 ```
-GET https://{url}/timeseries/{version}/timeseries?limit=2&continuationToken=eyJ0b2tlbiI6IitSSUQ6TlVCc0FJWVNnVkVvQUFBQUFBQUFBQT09I1JUOjIjVFJDOjQjRlBDOkFnRUFBUUFXQUNJQUFIOEJBQkVGQU1EUlVmei9Fa0RILysvL2tHZ0JCQUNSU2Y4RyIsInJhbmdlIjp7Im1pbiI6IiIsIm1heCI6IkZGIn19 HTTP/1.1
-Host: api.equinor.com
+GET https://{host}/plant/{version}/timeseries?limit=2&continuationToken=eyJ0b2tlbiI6IitSSUQ6TlVCc0FJWVNnVkVvQUFBQUFBQUFBQT09I1JUOjIjVFJDOjQjRlBDOkFnRUFBUUFXQUNJQUFIOEJBQkVGQU1EUlVmei9Fa0RILysvL2tHZ0JCQUNSU2Y4RyIsInJhbmdlIjp7Im1pbiI6IiIsIm1heCI6IkZGIn19 HTTP/1.1
+Host: Beta = api-test.gateway.equinor.com , GA = api.gateway.equinor.com
 Authorization: <access token>
 ```
 
 ### Get timeseries by name:
 ```
-GET https://{url}/timeseries/{version}/timeseries?name=23PT1234 HTTP/1.1
-Host: api.equinor.com
+GET https://{host}/plant/{version}/timeseries?name=23PT1234 HTTP/1.1
+Host: Beta = api-test.gateway.equinor.com , GA = api.gateway.equinor.com
 Authorization: <access token>
 ```
 ### Get timeseries by externalId:
 ```
-GET https://{url}/timeseries/{version}/timeseries/?externalId=systemdId1337
-Host: api.equinor.com
+GET https://{host}/plant/{version}/timeseries?externalId=systemdId1337
+Host: Beta = api-test.gateway.equinor.com , GA = api.gateway.equinor.com
 Authorization: <access token>
 ```
 ### Create one timeseries metadata object:
 ```
-POST https://{url}/timeseries/{version}/timeseries
-Host: api.equinor.com
+POST https://{host}/plant/{version}/timeseries
+Host: Beta = api-test.gateway.equinor.com , GA = api.gateway.equinor.com
 Authorization: <access token>
 Request Body: 
 {
@@ -97,8 +97,8 @@ Request Body:
 ```
 ### Partial update of a timeseries metadata object:
 ```
-PATCH https://{url}/timeseries/{version}/timeseries/b31aa105-6cf2-427f-bf1e-9dcd2ce37490
-Host: api.equinor.com
+PATCH https://{host}/plant/{version}/timeseries/b31aa105-6cf2-427f-bf1e-9dcd2ce37490
+Host: Beta = api-test.gateway.equinor.com , GA = api.gateway.equinor.com
 Authorization: <access token>
 Request Body: 
 {
@@ -108,7 +108,9 @@ Request Body:
 ```
 ### Get data points (timeseries data) within a given time window:
 ```
-GET https://{url}/timeseries/{version}/timeseries/{id}/data?startTime=2019-02-05T15:00:00Z&endTime=2019-02-05T15:04:05Z
+GET https://{host}/plant/{version}/timeseries/{id}/data?startTime=2019-02-05T15:00:00Z&endTime=2019-02-05T15:04:05Z
+Host: Beta = api-test.gateway.equinor.com , GA = api.gateway.equinor.com
+Authorization: <access token>
 ```
 Response:
 ```
@@ -143,17 +145,25 @@ Response:
 ```
 ### Retrieve the first data point of a timeseries:
 ```
-GET https://{url}/timeseries/{version}/timeseries/{id}/data/first
+GET https://{host}/plant/{version}/timeseries/{id}/data/first
+Host: Beta = api-test.gateway.equinor.com , GA = api.gateway.equinor.com
+Authorization: <access token>
 ```
 ### Retrieve the first data point of a timeseries after a given timestamp:
 ```
-GET https://{url}/timeseries/{version}/timeseries/{id}/data/first?afterTime='2019-02-18T04:00:00Z'
+GET https://{host}/plant/{version}/timeseries/{id}/data/first?afterTime='2019-02-18T04:00:00Z'
+Host: Beta = api-test.gateway.equinor.com , GA = api.gateway.equinor.com
+Authorization: <access token>
 ```
 ### Retrieve the lastest data point of a timeseries:
 ```
-GET https://{url}/timeseries/{version}/timeseries/{id}/data/latest
+GET https://{host}/plant/{version}/timeseries/{id}/data/latest
+Host: Beta = api-test.gateway.equinor.com , GA = api.gateway.equinor.com
+Authorization: <access token>
 ```
 ### Retrieve the latest data point of a timeseries before a given timestamp:
 ```
-GET https://{url}/timeseries/{version}/timeseries/{id}/data/latest?beforeTime='2019-02-18T04:00:00Z'
+GET https://{host}/plant/{version}/timeseries/{id}/data/latest?beforeTime='2019-02-18T04:00:00Z'
+Host: Beta = api-test.gateway.equinor.com , GA = api.gateway.equinor.com
+Authorization: <access token>
 ```
