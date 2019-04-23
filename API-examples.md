@@ -1,11 +1,50 @@
-### Get timeseries by id:
+# How to request
+
+Open a connection to the releavant host, and send one of the example request bodies.
+
+- Replace {host} placeholder with one of the following hosts
+  - Dev: api-dev.gateway.equinor.com
+  - Test: api-test.gateway.equinor.com
+  - Prod/GA: api.gateway.equinor.com
+- Replace {version} with the API version you want to use (e.g. "1.2")
+- Replace the {accessToken} placeholder with a OAuth 2.0 access token
+- Replace any other {placeholders} with appropriate values
+
+Example request using openssl:
+
+```bash
+apiHost="api-test.gateway.equinor.com";
+accessToken="{accessToken}";
+getRequest="GET /plant/v1.2/timeseries?limit=10 HTTP/1.1
+Host: $apiHost
+Connection: close
+Authorization: Bearer $accessToken
+
+";
+echo "$getRequest" | openssl s_client -connect $apiHost:443 -quiet
 ```
-GET https://{host}/plant/{version}/timeseries/b31aa105-6cf2-427f-bf1e-9dcd2ce37490
-Host: Beta = api-test.gateway.equinor.com , GA = api.gateway.equinor.com
-Authorization: <access token>
+
+Example request using curl:
+
+```bash
+apiHost="api-test.gateway.equinor.com";
+accessToken="{accessToken}";
+
+curl --ssl https://$apiHost/plant/v1.2/timeseries?limit=10 -H "Authorization: Bearer $accessToken"
 ```
+
+## Get timeseries by id
+
+```http
+GET /timeseries/{version}/b31aa105-6cf2-427f-bf1e-9dcd2ce37490 HTTP/1.1
+Host: {host}
+Connection: keep-alive
+Authorization: Bearer {accessToken}
+```
+
 Response:
-```
+
+```json
 {
   "data": {
     "items": [
@@ -23,16 +62,20 @@ Response:
     ]
   }
 }
+```
 
+## Get all timeseries metadata objects with a limit on two objects per response
+
+```http
+GET /timeseries/{version}/?limit=2 HTTP/1.1
+Host: {host}
+Connection: keep-alive
+Authorization: Bearer {accessToken}
 ```
-### Get all timeseries metadata objects with a limit on two objects per response:
-```
-GET https://{host}/plant/{version}/timeseries/?limit=2 HTTP/1.1
-Host: Beta = api-test.gateway.equinor.com , GA = api.gateway.equinor.com
-Authorization: <access token>
-```
+
 Response:
-```
+
+```json
 {
   "data": {
     "items": [{
@@ -57,35 +100,50 @@ Response:
       "createdTime": "2019-01-10T08:49:26.315Z"
     }]
   },
-  "continuationToken": "eyJ0b2tlbiI6IitSSUQ6TlVCc0FJWVNnVkVtQUFBQUFBQUFBQT09I1JUOjEjVFJDOjIjRlBDOk
-FnRUFBUUFXQUNJQXdIOEJBQkVGQU1EUlVmei9Fa0RILysvL2tHZ0JCQUNSU2Y4RyIsInJhbmdlIjp7Im1pbiI6IiIsIm1heCI6IkZGIn19"
+  "continuationToken": "{continuationToken}"
 }
 ```
-### Get next result set by including a continuation token:
-```
-GET https://{host}/plant/{version}/timeseries?limit=2&continuationToken=eyJ0b2tlbiI6IitSSUQ6TlVCc0FJWVNnVkVvQUFBQUFBQUFBQT09I1JUOjIjVFJDOjQjRlBDOkFnRUFBUUFXQUNJQUFIOEJBQkVGQU1EUlVmei9Fa0RILysvL2tHZ0JCQUNSU2Y4RyIsInJhbmdlIjp7Im1pbiI6IiIsIm1heCI6IkZGIn19 HTTP/1.1
-Host: Beta = api-test.gateway.equinor.com , GA = api.gateway.equinor.com
-Authorization: <access token>
+
+Note: ```{continuationToken}``` here will be a string you can use to get the next set of results
+
+### Get next result set by including a continuation token
+
+```http
+GET /timeseries/{version}/?limit=2&continuationToken={continuationToken} HTTP/1.1
+Host: {host}
+Connection: keep-alive
+Authorization: Bearer {accessToken}
 ```
 
-### Get timeseries by name:
+### Get timeseries by name
+
+```http
+GET /timeseries/{version}/?name=23PT1234 HTTP/1.1
+Host: {host}
+Connection: keep-alive
+Authorization: Bearer {accessToken}
 ```
-GET https://{host}/plant/{version}/timeseries?name=23PT1234 HTTP/1.1
-Host: Beta = api-test.gateway.equinor.com , GA = api.gateway.equinor.com
-Authorization: <access token>
+
+### Get timeseries by externalId
+
+```http
+GET /timeseries/{version}/?externalId=systemdId1337 HTTP/1.1
+Host: {host}
+Connection: keep-alive
+Authorization: Bearer {accessToken}
 ```
-### Get timeseries by externalId:
+
+### Create one timeseries metadata object
+
+```http
+POST /timeseries/{version}/ HTTP/1.1
+Host: {host}
+Connection: keep-alive
+Authorization: Bearer {accessToken}
+Content-Type: application/json; charset=utf-8
 ```
-GET https://{host}/plant/{version}/timeseries?externalId=systemdId1337
-Host: Beta = api-test.gateway.equinor.com , GA = api.gateway.equinor.com
-Authorization: <access token>
-```
-### Create one timeseries metadata object:
-```
-POST https://{host}/plant/{version}/timeseries
-Host: Beta = api-test.gateway.equinor.com , GA = api.gateway.equinor.com
-Authorization: <access token>
-Request Body: 
+
+```json
 {
   "name": "23FT1234",
   "description": "Flow Rate",
@@ -95,25 +153,36 @@ Request Body:
   "externalId": ""
 }
 ```
-### Partial update of a timeseries metadata object:
+
+### Partial update of a timeseries metadata object
+
+```http
+PATCH /timeseries/{version}/b31aa105-6cf2-427f-bf1e-9dcd2ce37490 HTTP/1.1
+Host: {host}
+Connection: keep-alive
+Authorization: Bearer {accessToken}
+Content-Type: application/json; charset=utf-8
 ```
-PATCH https://{host}/plant/{version}/timeseries/b31aa105-6cf2-427f-bf1e-9dcd2ce37490
-Host: Beta = api-test.gateway.equinor.com , GA = api.gateway.equinor.com
-Authorization: <access token>
-Request Body: 
+
+```json
 {
   "name": "23FT1234_MA",
   "description": "Flow Rate on Åsgard A"
 }
 ```
-### Get data points (timeseries data) within a given time window:
+
+### Get data points (timeseries data) within a given time window
+
+```http
+GET /timeseries/{version}/{id}/data?startTime=2019-02-05T15:00:00Z&endTime=2019-02-05T15:04:05Z HTTP/1.1
+Host: {host}
+Connection: keep-alive
+Authorization: Bearer {accessToken}
 ```
-GET https://{host}/plant/{version}/timeseries/{id}/data?startTime=2019-02-05T15:00:00Z&endTime=2019-02-05T15:04:05Z
-Host: Beta = api-test.gateway.equinor.com , GA = api.gateway.equinor.com
-Authorization: <access token>
-```
+
 Response:
-```
+
+```json
 {
   "data": {
     "items": [
@@ -143,27 +212,113 @@ Response:
   }
 }
 ```
-### Retrieve the first data point of a timeseries:
+
+### Retrieve the first data point of a timeseries
+
+```http
+GET /timeseries/{version}/{id}/data/first HTTP/1.1
+Host: {host}
+Connection: keep-alive
+Authorization: Bearer {accessToken}
 ```
-GET https://{host}/plant/{version}/timeseries/{id}/data/first
-Host: Beta = api-test.gateway.equinor.com , GA = api.gateway.equinor.com
-Authorization: <access token>
+
+### Retrieve the first data point of a timeseries after a given timestamp
+
+```http
+GET /timeseries/{version}/{id}/data/first?afterTime=2019-02-18T04:00:00Z HTTP/1.1
+Host: {host}
+Connection: keep-alive
+Authorization: Bearer {accessToken}
 ```
-### Retrieve the first data point of a timeseries after a given timestamp:
+
+### Retrieve the lastest data point of a timeseries
+
+```http
+GET /timeseries/{version}/{id}/data/latest HTTP/1.1
+Host: {host}
+Connection: keep-alive
+Authorization: Bearer {accessToken}
 ```
-GET https://{host}/plant/{version}/timeseries/{id}/data/first?afterTime='2019-02-18T04:00:00Z'
-Host: Beta = api-test.gateway.equinor.com , GA = api.gateway.equinor.com
-Authorization: <access token>
+
+### Retrieve the latest data point of a timeseries before a given timestamp
+
+```http
+GET /timeseries/{version}/{id}/data/latest?beforeTime=2019-02-18T04:00:00Z HTTP/1.1
+Host: {host}
+Connection: keep-alive
+Authorization: Bearer {accessToken}
 ```
-### Retrieve the lastest data point of a timeseries:
+
+### Add one or more data points to a timeseries
+
+```http
+POST /timeseries/{version}/{id}/data HTTP/1.1
+Host: {host}
+Connection: keep-alive
+Authorization: Bearer {accessToken}
+Content-Type: application/json; charset=utf-8
 ```
-GET https://{host}/plant/{version}/timeseries/{id}/data/latest
-Host: Beta = api-test.gateway.equinor.com , GA = api.gateway.equinor.com
-Authorization: <access token>
+
+```json
+{
+  "datapoints": [
+    {
+        "time": "2019-04-12T08:13:44.154Z",
+        "value": 0.5,
+        "status": 2147483843
+    },
+    {
+        "time": "2019-04-12T08:15:45.232Z",
+        "value": 0.51,
+        "status": 2147483857
+    }
+  ]
+}
 ```
-### Retrieve the latest data point of a timeseries before a given timestamp:
+
+### Add one or more data points to multiple timeseries at the same time
+
+```http
+POST /timeseries/{version}/data HTTP/1.1
+Host: {host}
+Connection: keep-alive
+Authorization: Bearer {accessToken}
+Content-Type: application/json; charset=utf-8
 ```
-GET https://{host}/plant/{version}/timeseries/{id}/data/latest?beforeTime='2019-02-18T04:00:00Z'
-Host: Beta = api-test.gateway.equinor.com , GA = api.gateway.equinor.com
-Authorization: <access token>
+
+```json
+{
+  "items": [
+    {
+      "id": "d1b21a84-172e-4a79-8388-4dc91907e84f",
+      "datapoints": [
+        {
+          "time": "2019-04-11T11:17:11.023Z",
+          "value": 0.88,
+          "status": 2147483654
+        },
+        {
+          "time": "2019-04-11T11:18:21.310Z",
+          "value": 0.89,
+          "status": 2147483743
+        }
+      ]
+    },
+    {
+      "id": "92c5eef7-5e00-4970-87d0-96664bf0220e",
+      "datapoints": [
+        {
+          "time": "2019-04-11T11:15:01.011Z",
+          "value": 1,
+          "status": 2147483652
+        },
+        {
+          "time": "2019-04-11T11:16:32.855Z",
+          "value": 2,
+          "status": 2147483930
+        }
+      ]
+    }
+  ]
+}
 ```
