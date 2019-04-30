@@ -6,27 +6,22 @@ The Omnia Plant APIs are based on a RESTful architecture style that uses HTTP re
 
 The Omnia Plant APIs shall speak the same language as its users, the user shall know what functionality to expect from each endpoint and it shall be simple to get up to speed on how to use the API. The data fields shall capture the very essence of the domain objects, and not the underlying implementation details from the source system.
 
-The API versioning is following a \[major.minor\] schema. A major release includes breaking changes from the previous release. Examples of breaking changes are typical:
+## Documentation
 
-* A deprecated API functionality
-* New required query parameters
-* Changes in URIs
-* Changes in field names
+You can find some [examples](https://github.com/equinor/OmniaPlant/wiki/API-examples) and description on usage here on this wiki, while more details on all the endpoints and description of their parameters can be found in the [APIM API browser](https://api-dev.portal.equinor.com/docs/services/Timeseries-v1-2).
 
-When a major version is released, the previous one will automatically be set to deprecated which means the previous version will be available for 12 months before its being shut down.
-
-Minor releases have no breaking changes, but customers are recommended to look into the changes as soon as possible. Examples of minor changes are typical:
-
-* New fields added in the response
-* New optional query parameters
-* New API functionality
-* Non-breaking bug fixes
+## Authentication
 
 The Omnia Plant APIs use OAuth 2.0 for authentication and supports both user authentication (OAuth 2.0 authorization code grant) and service-to-service authentication (OAuth 2.0 client credentials grant).
 
+See [Authentication & Authorization](https://github.com/equinor/OmniaPlant/wiki/Authentication-&-Authorization) for details.
+
+## Date and time format
 All date and time information (i.e. timestamps) are based on UTC (Universal Time Coordinated) and formatted according to RFC3339 (<https://www.ietf.org/rfc/rfc3339.txt>). The highest precision supported in Omnia Plant Data Platform is 100 nanoseconds (10^-7 s). The format is then "yyyy'-'MM'-'dd'T'HH':'mm':'ss.fffFFFFZ". The API will return the same precision as you find in the data ingested into the platform.
 
 * If a timeseries only have seconds as the highest precision, the timestamp returned will e.g. be '2019-02-19T15:00:05.000Z'.
 * If a timeseries only have milliseconds (10^-3s) as the highest precision, the timestamp returned will e.g. be '2019-02-19T15:00:05.852Z'
 * If a timeseries have microseconds (10^-6s) as the highest precision, the timestamp returned will e.g. be '2019-02-19T15:00:05.852841Z'
 * If a timeseries have 100 nanoseconds (10^-7s) as the highest precision, the timestamp returned will e.g. be '2019-02-19T15:00:05.8528416Z'
+
+For request examples and details on how to test the API using [Postman](https://www.getpostman.com/), see the [API Examples](https://github.com/equinor/OmniaPlant/wiki/API-examples) wiki page.

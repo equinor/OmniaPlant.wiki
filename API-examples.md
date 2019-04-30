@@ -10,28 +10,39 @@ Open a connection to the releavant host, and send one of the example request bod
 - Replace the {accessToken} placeholder with a OAuth 2.0 access token
 - Replace any other {placeholders} with appropriate values
 
-Example request using openssl:
+## Using postman
 
-```bash
-apiHost="api-test.gateway.equinor.com";
-accessToken="{accessToken}";
-getRequest="GET /plant/v1.2/timeseries?limit=10 HTTP/1.1
-Host: $apiHost
-Connection: close
-Authorization: Bearer $accessToken
+If you are not familiar with setting up OAuth 2.0 authentication in postman, you can follow these steps. The necessary OAuth 2.0 parameters/variables are inlined below.
 
-";
-echo "$getRequest" | openssl s_client -connect $apiHost:443 -quiet
-```
+1. Create a new collection and open the edit dialog for it
+2. In the variables tab add the following variables
+   1. idpBaseUrl = https://login.microsoftonline.com
+   2. authorizeEndpoint = {{idpBaseUrl}}/{{tenant}}/oauth2/authorize
+   3. tokenEndpoint = {{idpBaseUrl}}/{{tenant}}/oauth2/token
+   4. callbackUrl = https://www.getpostman.com/oauth2/callback/
+   5. tenant = 3aa4a235-b6e2-48d5-9195-7fcf05b459b0
+   6. resource = 32f2a909-8a98-4eb8-b22d-1208d9350cb0
+   7. clientId = b5e79b0d-fddb-4f65-8d10-99863858779f
+   8. apiBaseUrl = https://api-dev.gateway.equinor.com/
+3. In the Authorization tab choose type "OAuth 2.0" and "Request Headers"
+4. Click "Get New Access Token" and in the dialog that opens enter:
+   1. Grant Type = Authorization Code
+   2. Callback URL = https://www.getpostman.com/oauth2/callback/
+   3. Auth URL = {{authorizeEndpoint}}?resource={{resource}}
+   4. Access Token URL = {{tokenEndpoint}}
+   5. Client ID = {{clientId}}
+   6. Client Authentication = Send client credentials in body
+5. Click "Request Token"
+6. In the following dialog, scroll to the bottom and click "Use Token"
+7. Click "Update" in the collection dialog to save the changes
+8. Create a new GET request in the collection and use one of these urls
+    - {{apiBaseUrl}}plant/v1.2/timeseries?limit=10
+9. In the Authorization tab chose Type = Inherit auth from parent
+10. You should now be able to make requests using this setup
 
-Example request using curl:
-
-```bash
-apiHost="api-test.gateway.equinor.com";
-accessToken="{accessToken}";
-
-curl --ssl https://$apiHost/plant/v1.2/timeseries?limit=10 -H "Authorization: Bearer $accessToken"
-```
+Below you will find different request examples.
+Use the HTTP-method and URL and request bodies as specified in the examples.
+The authorization header is added automatically by the auth settings.
 
 ## Get timeseries by id
 
