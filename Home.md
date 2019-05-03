@@ -8,7 +8,7 @@ The Omnia Plant APIs shall speak the same language as its users, the user shall 
 
 ## Documentation
 
-You can find some [examples](https://github.com/equinor/OmniaPlant/wiki/API-examples) and description on usage here on this wiki, while more details on all the endpoints and description of their parameters can be found in the [APIM API browser](https://api-dev.portal.equinor.com/docs/services/Timeseries-v1-2).
+You can find some [examples](https://github.com/equinor/OmniaPlant/wiki/API-examples) and description on usage here on this wiki, while more details on all the endpoints and description of their parameters can be found in the [APIM API browser](https://api.equinor.com/docs/services/Timeseries-beta-v1-2/).
 
 ## Authentication
 
