@@ -37,7 +37,7 @@ The authorization header is added automatically by the auth settings.
 ## Get timeseries by id
 
 ```http
-GET /plant-beta/timeseries/{version}/b31aa105-6cf2-427f-bf1e-9dcd2ce37490 HTTP/1.1
+GET /plant-beta/timeseries/v1.2/b31aa105-6cf2-427f-bf1e-9dcd2ce37490 HTTP/1.1
 Host: {host}
 Connection: keep-alive
 Authorization: Bearer {accessToken}
@@ -68,7 +68,7 @@ Response:
 ## Get all timeseries metadata objects with a limit on two objects per response
 
 ```http
-GET /plant-beta/timeseries/{version}/?limit=2 HTTP/1.1
+GET /plant-beta/timeseries/v1.2/?limit=2 HTTP/1.1
 Host: {host}
 Connection: keep-alive
 Authorization: Bearer {accessToken}
@@ -110,7 +110,7 @@ Note: ```{continuationToken}``` here will be a string you can use to get the nex
 ### Get next result set by including a continuation token
 
 ```http
-GET /plant-beta/timeseries/{version}/?limit=2&continuationToken={continuationToken} HTTP/1.1
+GET /plant-beta/timeseries/v1.2/?limit=2&continuationToken={continuationToken} HTTP/1.1
 Host: {host}
 Connection: keep-alive
 Authorization: Bearer {accessToken}
@@ -119,7 +119,7 @@ Authorization: Bearer {accessToken}
 ### Get timeseries by name
 
 ```http
-GET /plant-beta/timeseries/{version}/?name=23PT1234 HTTP/1.1
+GET /plant-beta/timeseries/v1.2/?name=23PT1234 HTTP/1.1
 Host: {host}
 Connection: keep-alive
 Authorization: Bearer {accessToken}
@@ -128,7 +128,7 @@ Authorization: Bearer {accessToken}
 ### Get timeseries by externalId
 
 ```http
-GET /plant-beta/timeseries/{version}/?externalId=systemdId1337 HTTP/1.1
+GET /plant-beta/timeseries/v1.2/?externalId=systemdId1337 HTTP/1.1
 Host: {host}
 Connection: keep-alive
 Authorization: Bearer {accessToken}
@@ -137,7 +137,7 @@ Authorization: Bearer {accessToken}
 ### Create one timeseries metadata object
 
 ```http
-POST /plant-beta/timeseries/{version}/ HTTP/1.1
+POST /plant-beta/timeseries/v1.2/ HTTP/1.1
 Host: {host}
 Connection: keep-alive
 Authorization: Bearer {accessToken}
@@ -158,7 +158,7 @@ Content-Type: application/json; charset=utf-8
 ### Partial update of a timeseries metadata object
 
 ```http
-PATCH /plant-beta/timeseries/{version}/b31aa105-6cf2-427f-bf1e-9dcd2ce37490 HTTP/1.1
+PATCH /plant-beta/timeseries/v1.2/b31aa105-6cf2-427f-bf1e-9dcd2ce37490 HTTP/1.1
 Host: {host}
 Connection: keep-alive
 Authorization: Bearer {accessToken}
@@ -175,7 +175,7 @@ Content-Type: application/json; charset=utf-8
 ### Get data points (timeseries data) within a given time window
 
 ```http
-GET /plant-beta/timeseries/{version}/{id}/data?startTime=2019-02-05T15:00:00Z&endTime=2019-02-05T15:04:05Z HTTP/1.1
+GET /plant-beta/timeseries/v1.2/{id}/data?startTime=2019-02-05T15:00:00Z&endTime=2019-02-05T15:04:05Z HTTP/1.1
 Host: {host}
 Connection: keep-alive
 Authorization: Bearer {accessToken}
@@ -217,7 +217,7 @@ Response:
 ### Retrieve the first data point of a timeseries
 
 ```http
-GET /plant-beta/timeseries/{version}/{id}/data/first HTTP/1.1
+GET /plant-beta/timeseries/v1.2/{id}/data/first HTTP/1.1
 Host: {host}
 Connection: keep-alive
 Authorization: Bearer {accessToken}
@@ -226,7 +226,7 @@ Authorization: Bearer {accessToken}
 ### Retrieve the first data point of a timeseries after a given timestamp
 
 ```http
-GET /plant-beta/timeseries/{version}/{id}/data/first?afterTime=2019-02-18T04:00:00Z HTTP/1.1
+GET /plant-beta/timeseries/v1.2/{id}/data/first?afterTime=2019-02-18T04:00:00Z HTTP/1.1
 Host: {host}
 Connection: keep-alive
 Authorization: Bearer {accessToken}
@@ -235,7 +235,7 @@ Authorization: Bearer {accessToken}
 ### Retrieve the lastest data point of a timeseries
 
 ```http
-GET /plant-beta/timeseries/{version}/{id}/data/latest HTTP/1.1
+GET /plant-beta/timeseries/v1.2/{id}/data/latest HTTP/1.1
 Host: {host}
 Connection: keep-alive
 Authorization: Bearer {accessToken}
@@ -244,7 +244,7 @@ Authorization: Bearer {accessToken}
 ### Retrieve the latest data point of a timeseries before a given timestamp
 
 ```http
-GET /plant-beta/timeseries/{version}/{id}/data/latest?beforeTime=2019-02-18T04:00:00Z HTTP/1.1
+GET /plant-beta/timeseries/v1.2/{id}/data/latest?beforeTime=2019-02-18T04:00:00Z HTTP/1.1
 Host: {host}
 Connection: keep-alive
 Authorization: Bearer {accessToken}
@@ -253,7 +253,7 @@ Authorization: Bearer {accessToken}
 ### Add one or more data points to a timeseries
 
 ```http
-POST /plant-beta/timeseries/{version}/{id}/data HTTP/1.1
+POST /plant-beta/timeseries/v1.2/{id}/data HTTP/1.1
 Host: {host}
 Connection: keep-alive
 Authorization: Bearer {accessToken}
@@ -280,7 +280,7 @@ Content-Type: application/json; charset=utf-8
 ### Add one or more data points to multiple timeseries at the same time
 
 ```http
-POST /plant-beta/timeseries/{version}/data HTTP/1.1
+POST /plant-beta/timeseries/v1.2/data HTTP/1.1
 Host: {host}
 Connection: keep-alive
 Authorization: Bearer {accessToken}
