@@ -9,9 +9,10 @@ To read aggregates the following key parameters have to specified.
 * **fill** (optional): Determines how to handle processing intervals with no data. Available values **[null, none, forward, linear]**
 
 **Aggregate functions:**
-* **Average (AVG):** The average aggregate adds up the values for each interval, and divides the sum by the number of values. 
-* **Minimum (MIN):** The minimum aggregate retrieves the minimum value within the interval, and returns that value with the timestamp at the start of the interval.
-* **Maximum (MAX):** The maximum aggregate retrieves the maximum value within the interval, and returns that value with the timestamp at the start of the interval.
-* **Standard Deviation (STDDEV):** 
-
-![Screenshot](/.attachments/stddev.JPG)
+* **Average (AVG):** The average aggregate adds up the values for each processing interval, and divides the sum by the number of values. 
+* **Minimum (MIN):** The minimum aggregate retrieves the minimum value within the interval, and returns that value with the timestamp at the start of the processing interval.
+* **Maximum (MAX):** The maximum aggregate retrieves the maximum value within the interval, and returns that value with the timestamp at the start of the processing interval.
+* **Standard Deviation (STDDEV):** Defined by the formula below. X is each raw value in the interval, Avg(X) is the average of the raw values, and n is the number of raw values in the processing interval.
+ 
+![Screenshot](https://github.com/equinor/OmniaPlant/blob/master/.attachments/stddev.JPG)
+* **Count:** The count aggregate retrieves a count of all the raw values within a processing interval.
