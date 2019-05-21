@@ -25,6 +25,8 @@ The API currently supports the following methods:
 * Get one timeseries metadata object
 * Get all timeseries metadata objects (a list), or a subset based on selected query parameter
 
+The API also supports doing wildcard searches on the timeseries metadata fields name, description and unit. 
+
 **Paging**
 
 When the client asks for a list of timeseries objects in return, the client can optionally specify a limit (integer) that will limit the number of results to retrieve. For timeseries metadata this limit must be between 1 and 1000. 
