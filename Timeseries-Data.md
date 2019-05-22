@@ -24,7 +24,7 @@ The sample data points in the below table are used to describe and exemplify the
 | 2019-02-05T15:00:20.000Z | 5 |
 | 2019-02-05T15:00:25.000Z | 6 |
 
-**Outside points**
+## **Outside points**
 
 When requesting raw data points within a given time window, the client can optionally specify a _includeOutsidePoints_ boolean (true or false) that determines whether or not the data points immediately before (left outside) and after (right outside) the time window shall be included in the result. This can be useful for interpolating data.
 
@@ -34,7 +34,7 @@ The following request will return the data points with value = 2, 3 and 4 which 
 GET raw data points between 2019-02-05T15:00:05Z and 2019-02-05T15:00:15Z with includeOutsidePoints = true 
 ```
 
-**Paging**
+## **Paging**
 
 When requesting raw data points within a given time window, the default limit in the response is 1000. If a timeseries has 5000 data points in the database from time A to time B, the corresponding API request will return 1000 data points if not any other limit is specified. The response will also include a continuation token that indicates there are more data points on the given timeseries within the requested time window.
 
@@ -45,7 +45,7 @@ The following query will return the first two data points with value = 1 and 2. 
 GET raw data points between 2019-02-05T14:00:00Z and 2019-02-05T16:00:00Z with limit = 2 
 ```
 
-**Combination of paging and outside data points**
+## **Combination of paging and outside data points**
 
 Paging and inclusion of outside data points can be combined in a single request. 
 
@@ -55,7 +55,13 @@ GET raw data points between 2019-02-05T15:00:05Z and 2019-02-05T15:00:15Z with l
 ```
 When the client adds the continuation token as a parameter in the next request, the API will return the data point with value = 4 (timestamp: 2019-02-05T15:00:15.000Z) which is the last data point within the requested time window. Since the request asks for outside data points as well, this second response will also include the right outside data point which is the one with value = 5 (timestamp: 2019-02-05T15:00:20.000Z)
 
+## **Writing Timeseries data**
+With the Omnia Timeseries API you can use HTTP POST to add new or update existing timeseries data, if you have been granted access to do so. The API supports writing data to a single or multiple timeseries in one API request. If you write data on exact timestamps that already exist for that timeseries in the Omnia Timeseries DB, the data will be overwritten. 
 
+You have the option of choosing to add or update timeseries data asynchronously or not (async=true/false).
 
+Request with **async=false** means that the data points in the body will be added or updated directly to Omnia Timeseries DB, and you will get an API response when the data is committed in the Omnia Timeseries DB. If the request fails, it is your responsibility to retry and implement logic to make sure data is not lost.
 
- 
+Request with **async=true** means that you will only get a 202 Accepted response after a permission check is executed. This means that the Omnia Plant Data Platform has accepted the data, and will take the responsibility to process it and add or update the Omnia Timeseries DB. The Omnia Plant Data Platform will ensure data is not lost. 
+
+The API currently only supports writing values of type Double.
