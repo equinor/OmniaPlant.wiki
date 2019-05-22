@@ -64,4 +64,6 @@ Request with **async=false** means that the data points in the body will be adde
 
 Request with **async=true** means that you will only get a 202 Accepted response after a permission check is executed. This means that the Omnia Plant Data Platform has accepted the data, and will take the responsibility to process it and add or update the Omnia Timeseries DB. The Omnia Plant Data Platform will ensure data is not lost. 
 
+If you are using this API to add/update data continuously or add/update large amounts of data we recommend using async=true to avoid waiting on the commit confirmation. If it is important for you to wait on the response and see if the write was success or not, we recommend using async=false.  
+
 The API currently only supports writing values of type Double.
