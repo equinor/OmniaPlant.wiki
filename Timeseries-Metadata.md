@@ -23,7 +23,9 @@ The API currently supports the following methods:
 * Partial update of a timeseries metadata object (PATCH)
 * Full update of a timeseries metadata object (PUT)
 * Get one timeseries metadata object
-* Get all timeseries metadata objects (a list), or a subset based on selected query parameter (currently only supports one query parameter per request, i.e. you cannot ask for /timeseries?assetId=X&name=Y)
+* Get all timeseries metadata objects (a list), or a subset based on selected query parameter
+
+The API also supports doing wildcard searches on the timeseries metadata fields name, description and unit. 
 
 **Paging**
 
