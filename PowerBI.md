@@ -110,8 +110,8 @@ let
         datapointsItems = data[items],
         datapoints = List.Combine( // Flatten the lists
             List.Transform(datapointsItems, // Put the id into the datapoints list
-                (datapointsItem) => List.Transform(datapointsItem[datapoints], (datapoint) => 
-                    Record.AddField(datapoint, "id", datapointsItem[id])
+                (datapointsItem) => List.Transform(datapointsItem[datapoints],
+                    each Record.Combine({[id=datapointsItem[id]], _})
                 )
             )
         ),
