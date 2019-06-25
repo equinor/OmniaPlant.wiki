@@ -1,0 +1,5 @@
+The subscriptions API allows customers to create timeseries data subscriptions to various IMS sources. When subscriptions to specific tags have been made, timeseries datapoints will be streamed to the Omnia Timeseries DB. The data will then be accessible from the [Omnia Timeseries API](https://github.com/equinor/OmniaPlant/tree/master/Omnia%20Timeseries%20API).
+
+Before subscriptions can be made to a specific IMS source. This source will have to be setup and initialized by the Plant Team. The source will be given a source quota. When this is done customers can subscribe to specific tags on that IMS. When the source quota has been met, no more subscriptions to that source will be allowed. The Plant Team will have to review the export performance and subsequently increase the quota.
+
+**PS!** The subscriptions handled by this API only deliver data to the new Omnia Timeseries DB accessible through the [Omnia Timeseries API](https://github.com/equinor/OmniaPlant/tree/master/Omnia%20Timeseries%20API). The destinations such as the old timeseries API and the data lake are not supported.
