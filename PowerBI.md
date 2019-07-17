@@ -31,7 +31,7 @@
 
 ### Functions
 
-#### GetAccessToken
+#### GetAccessTokenResponse
 
 ```M
 let
@@ -40,22 +40,36 @@ let
     clientSecret = #"Client Secret",
     resource = #"Resource",
     tokenUri = "https://login.microsoftonline.com/" & tenant & "/oauth2/token",
+    GetAccessTokenResponse = () =>
+        let
+            accessTokenResponse = 
+                if(clientId = null) then null
+                else if (clientSecret = null) then null
+                else Json.Document(Web.Contents(tokenUri, [
+                Content = Text.ToBinary(Uri.BuildQueryString([
+                    client_id = clientId,
+                    client_secret = clientSecret,
+                    grant_type = "client_credentials",
+                    resource = resource
+                ]))
+            ]))
+        in
+            accessTokenResponse
+in
+    GetAccessTokenResponse
+```
+
+#### GetAccessToken
+
+```M
+let
     GetAccessToken = () =>
         let
-            accessTokenResponse = if(clientSecret = null) then null
-                else if clientSecret = "" then null
-                else Json.Document(Web.Contents(tokenUri, [
-                    Content = Text.ToBinary(Uri.BuildQueryString([
-                        client_id = clientId,
-                        client_secret = clientSecret,
-                        grant_type = "client_credentials",
-                        resource = resource
-                    ]))
-                ])),
-            accessToken = if(accessTokenResponse = null) then null
+            accessTokenResponse = GetAccessTokenResponse(),
+            accessToken = if (accessTokenResponse = null) then null
                 else accessTokenResponse[access_token]
         in
-            accessToken //accessTokenResponse
+            accessToken
 in
     GetAccessToken
 ```
@@ -91,8 +105,8 @@ let
         queryString = Combiner.CombineTextByDelimiter("&")(
                 List.Transform(aggregates, (a) => "aggregateFunction=" & a)
             ) &
-            "&processingInterval=" & interval & 
-            "&fill=" & fill & 
+            "&processingInterval=" & interval &
+            "&fill=" & fill &
             "&limit=" & Number.ToText(limit)
     in
         queryString
@@ -100,11 +114,11 @@ in
     CreateAggregateQueryParameters
 ```
 
-#### FlattenTimeseries
+#### FlattenDatapoints
 
 ```M
 let
-    FlattenTimeseries = (timeseries) =>
+    FlattenDatapoints = (timeseries) =>
     let
         data = timeseries[data],
         datapointsItems = data[items],
@@ -124,14 +138,14 @@ let
     in
         datapointsTable
 in
-    FlattenTimeseries
+    FlattenDatapoints
 ```
 
-#### GetTimeseries
+#### GetDatapoints
 
 ```M
 let
-    GetTimeseries = (accessToken, timeseriesId, queryParameters) =>
+    GetDatapoints = (accessToken, timeseriesId, queryParameters) =>
     let
         baseUrl = #"BaseUrl",
         requestUrl = baseUrl & "/" & timeseriesId & "/data/aggregates?" & queryParameters,
@@ -144,18 +158,18 @@ let
     in
         responseJson
 in
-    GetTimeseries
+    GetDatapoints
 ```
 
-#### GetFlattenedTimeseries
+#### GetFlattenedDatapoints
 
 ```M
 let
-    GetFlattenedTimeseries = (accessToken, timeseriesId, queryParameters) =>
+    GetFlattenedDatapoints = (accessToken, timeseriesId, queryParameters) =>
     let
         // Supporting up to five pages as I don't know how to do recursion in power query
-        page1 = GetTimeseries(accessToken, timeseriesId, queryParameters),
-        withPage1 = FlattenTimeseries(page1),
+        page1 = GetDatapoints(accessToken, timeseriesId, queryParameters),
+        withPage1 = FlattenDatapoints(page1),
 
         intervals = (#"RangeEnd" - #"RangeStart") / (#"Interval" - Time.From(0)),
         pagesNeeded = Number.RoundUp(intervals / 1000),
@@ -165,11 +179,11 @@ let
             thisPage = state{0}, thisTable = state{1},
             nextPage = if(thisPage = null) then null
                 else if(Record.HasFields(thisPage, "continuationToken")) 
-                    then GetTimeseries(accessToken, timeseriesId, 
+                    then GetDatapoints(accessToken, timeseriesId, 
                         queryParameters & "&continuationToken=" & thisPage[continuationToken])
                 else null,
             nextTable = if(nextPage = null) then thisTable 
-                else Table.Combine({thisTable, FlattenTimeseries(nextPage)}),
+                else Table.Combine({thisTable, FlattenDatapoints(nextPage)}),
             result = {nextPage, nextTable}
         in
             result,
@@ -182,14 +196,14 @@ let
     in
         allPages
 in
-    GetFlattenedTimeseries
+    GetFlattenedDatapoints
 ```
 
-#### GetTimeseriesRange
+#### GetDatapointsRange
 
 ```M
 let
-    GetTimeseriesRange = (accessToken, timeseriesId) =>
+    GetDatapointsRange = (accessToken, timeseriesId) =>
     let
         startTime = #"RangeStart",
         endTime = #"RangeEnd",
@@ -201,39 +215,193 @@ let
         rangeQueryParameters = CreateRangeQueryParameters(startTime, endTime),
         aggregateParameters = CreateAggregateQueryParameters(aggregates, intervalString, "none", 1000),
         queryParameters = rangeQueryParameters & "&" & aggregateParameters,
-        timeseries = GetFlattenedTimeseries(accessToken, timeseriesId, queryParameters)
+        timeseries = GetFlattenedDatapoints(accessToken, timeseriesId, queryParameters)
     in
         timeseries
 in
-    GetTimeseriesRange
+    GetDatapointsRange
+```
+
+#### GetMetadata
+
+```M
+let
+    GetMetadata = (accessToken, timeseriesId, queryParameters) =>
+    let
+        baseUrl = #"BaseUrl",
+        requestUrl = baseUrl & "/" & Uri.EscapeDataString(timeseriesId) & "?" & queryParameters,
+        response = Web.Contents(requestUrl, [
+            Headers =
+                if (accessToken = null) then []
+                else [Authorization = "Bearer " & accessToken]
+        ]),
+        responseJson = Json.Document(response)
+    in
+        responseJson
+in
+    GetMetadata
+```
+
+#### EnsureListOfStrings
+
+```M
+let
+    EnsureListOfStrings = (input, allowedFieldNames) =>
+    let
+        listOfStrings = 
+            if Type.Is(Value.Type(input), Table.Type) then
+                let
+                    validTableColumns = List.Select(allowedFieldNames, each Table.HasColumns(input, {_})),
+                    columnNameToUse = List.First(validTableColumns, "id"),
+                    listOfStrings = Table.Column(input, columnNameToUse)
+                in
+                    listOfStrings
+            else if Type.Is(Value.Type(input), List.Type) then
+                if (List.IsEmpty(input)) then input
+                else if (Type.Is(Value.Type(input{0}), Record.Type)) then
+                let
+                    validFieldNames = List.Select(allowedFieldNames, each Record.HasFields(input{0}, {_})),
+                    fieldNameToUse = List.First(validFieldNames, "id"),
+                    listOfStrings = List.Transform(input, each Record.Field(_, fieldNameToUse))
+                in
+                    listOfStrings
+                else if (Type.Is(Value.Type(input{0}), type text)) then input
+                else {} // Unrecognized type, so we just return an empty list
+            else if Type.Is(Value.Type(input), type text) then {input}
+            else {} // Unrecognized type, so we just return an empty list
+    in
+        listOfStrings
+in
+    EnsureListOfStrings
+```
+
+#### GetMetadataFromIDs
+
+```M
+let
+    GetMetadataFromIDs = (timeseriesIDs) =>
+    let
+        accessToken = GetAccessToken(),
+        timeseriesIDs = EnsureListOfStrings(timeseriesIDs, {"Id", "id", "ID"}),
+        recordsList = List.Transform(timeseriesIDs, (id) =>
+            let
+                metadata = GetMetadata(accessToken, id, ""),
+                data = metadata[data],
+                items = data[items],
+                firstItem = items{0}
+            in
+                firstItem
+        ),
+        metadataTable = Table.FromRecords(recordsList)
+    in
+        metadataTable
+in
+    GetMetadataFromIDs
+```
+
+#### GetDatapointsFromNames
+
+```M
+let
+    GetDatapointsFromNames = (tagNames) =>
+    let
+        accessToken = GetAccessToken(),
+        tagNames = EnsureListOfStrings(tagNames, {"Name", "name", "NAME"}),
+        allDatapoints = Table.Combine(List.Transform(tagNames, (name) => 
+            let
+                metadata = GetMetadata(accessToken, "", "name=" & Uri.EscapeDataString(name)),
+                data = metadata[data],
+                items = data[items],
+                datapoints = 
+                    if(List.IsEmpty(items)) 
+                    then {}
+                    else Table.AddColumn(GetDatapointsRange(accessToken, items{0}[id]), "name", each name)
+            in
+                datapoints
+        ))
+    in
+        allDatapoints
+in
+    GetDatapointsFromNames
+```
+
+#### GetDatapointsFromIDs
+
+```M
+let
+    GetDatapointsFromIDs = (timeseriesIDs) =>
+    let
+        accessToken = GetAccessToken(),
+        timeseriesIDs = EnsureListOfStrings(timeseriesIDs, {"Id", "id", "ID"}),
+        allDatapoints = Table.Combine(List.Transform(timeseriesIDs, (timeseriesID) => 
+            let
+                metadata = GetMetadata(accessToken, timeseriesID, ""),
+                data = metadata[data],
+                items = data[items],
+                datapoints = 
+                    if(List.IsEmpty(items)) 
+                    then {}
+                    else Table.AddColumn(GetDatapointsRange(accessToken, timeseriesID), "name", each items{0}[name])
+            in
+                datapoints
+        ))
+    in
+        allDatapoints
+in
+    GetDatapointsFromIDs
 ```
 
 ### Queries
 
-### Example query fetching some timeseries
+#### Using tag names or timeseries IDs
+
+Using either a hardcoded list of tag names or timeseries IDs, or by getting the list from a different place, you can easily get metadata or datapoints for those.
+The functions used here will accept tables, lists of records having the relevant column, and list of strings.
+
+##### Metadata by tag names
 
 ```M
 let
-    accessToken = GetAccessToken()[access_token],
-    Source = Table.Combine({
-        GetTimeseriesRange(accessToken, "34d6c129-c6bb-44e3-83b5-5466c3698750"),
-        GetTimeseriesRange(accessToken, "8fc2649b-1bad-4e81-8fff-ca43b1dfbf57"),
-        GetTimeseriesRange(accessToken, "2aeb597c-defc-4e02-94f6-8a3cb808076d"),
-        GetTimeseriesRange(accessToken, "62d60be3-dca7-4c77-b63d-45739cbd1bce"),
-        GetTimeseriesRange(accessToken, "647f6c08-22ad-4ae3-9bfc-3c9832885948"),
-        GetTimeseriesRange(accessToken, "693d6a3e-bbf3-4b1a-868d-827af2df3152"),
-        GetTimeseriesRange(accessToken, "6c5f5cd8-f36a-4210-b3f9-47ee4597ffd6"),
-        GetTimeseriesRange(accessToken, "7be7e126-eb48-47b8-acc0-d15be4a5ab91"),
-        GetTimeseriesRange(accessToken, "a580db1c-5d40-4e29-a6d9-83bf6c9a6c2c"),
-        GetTimeseriesRange(accessToken, "d5ebd30b-b9f7-4726-87b1-d199086823e0"),
-        GetTimeseriesRange(accessToken, "d7bb0c1f-4c50-460a-9321-1e7ff4c7015a"),
-        GetTimeseriesRange(accessToken, "f58fedab-474c-4b05-938e-79fd88510fb3")
-    }),
-    #"Filtered Rows" = Table.SelectRows(Source, each [time] >= RangeStart and [time] < RangeEnd)
+    exampleList = { "MyTag", "SomeOtherTag", "AndSoOn" },
+    metadata = GetMetadataFromNames(exampleList)
+in
+    metadata
+```
+
+##### Metadata by timeseries IDs
+
+```M
+let
+    exampleList = { "21AF2F6D-DD7A-4270-A8C1-95CA58BEB22D", "B695CB44-5DBC-43CD-8B66-1828CF2185F8" },
+    metadata = GetMetadataFromIDs(exampleList)
+in
+    metadata
+```
+
+##### Datapoints by tag names
+
+```M
+let
+    exampleList = { "MyTag", "SomeOtherTag", "AndSoOn" },
+    datapoints = GetDatapointsFromNames(exampleList),
+    #"Filtered Rows" = Table.SelectRows(datapoints, each [time] >= RangeStart and [time] < RangeEnd)
+in
+    #"Filtered Rows"
+```
+
+##### Datapoints by timeseries IDs
+
+```M
+let
+    exampleList = { "21AF2F6D-DD7A-4270-A8C1-95CA58BEB22D", "B695CB44-5DBC-43CD-8B66-1828CF2185F8" },
+    datapoints = GetDatapointsFromIDs(exampleList),
+    #"Filtered Rows" = Table.SelectRows(datapoints, each [time] >= RangeStart and [time] < RangeEnd)
 in
     #"Filtered Rows"
 ```
 
 ## Notes
 
-Omnia Plant Team contact email: fg_IT.OMNIA.Plant.Team@equinor.com
+The ```#"Filtered Rows"``` part is to get support for incremental loading when using Power BI Premium.
+
+Contact the [Omnia Plant Team](mailto:fg_IT.OMNIA.Plant.Team@equinor.com) if you have any questions.
