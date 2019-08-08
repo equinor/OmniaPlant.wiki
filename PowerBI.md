@@ -20,7 +20,7 @@
 
 ### Parameters
 
-- BaseUrl      (Required, Text)             = https://api.gateway.equinor.com/plant-beta/timeseries/v1.3
+- BaseUrl      (Required, Text)             = <https://api.gateway.equinor.com/plant-beta/timeseries/v1.3>
 - RangeStart   (Required, DateTime)         = 01.01.2019 00:00:00 (example)
 - RangeEnd     (Required, DateTime)         = 31.12.2019 00:00:00 (example)
 - ClientID     (Required for SP auth, Text) = Your SP's clientID
@@ -42,7 +42,7 @@ let
     tokenUri = "https://login.microsoftonline.com/" & tenant & "/oauth2/token",
     GetAccessTokenResponse = () =>
         let
-            accessTokenResponse = 
+            accessTokenResponse =
                 if(clientId = null) then null
                 else if (clientSecret = null) then null
                 else Json.Document(Web.Contents(tokenUri, [
@@ -178,18 +178,18 @@ let
         let
             thisPage = state{0}, thisTable = state{1},
             nextPage = if(thisPage = null) then null
-                else if(Record.HasFields(thisPage, "continuationToken")) 
-                    then GetDatapoints(accessToken, timeseriesId, 
+                else if(Record.HasFields(thisPage, "continuationToken"))
+                    then GetDatapoints(accessToken, timeseriesId,
                         queryParameters & "&continuationToken=" & thisPage[continuationToken])
                 else null,
-            nextTable = if(nextPage = null) then thisTable 
+            nextTable = if(nextPage = null) then thisTable
                 else Table.Combine({thisTable, FlattenDatapoints(nextPage)}),
             result = {nextPage, nextTable}
         in
             result,
 
         accumulated = List.Accumulate(List.Repeat({null}, pagesNeeded), {page1, withPage1}, getNextPage),
-        allPages = if(accumulated{0} = null) then accumulated{1} 
+        allPages = if(accumulated{0} = null) then accumulated{1}
             else if(Record.HasFields(accumulated{0}, "continuationToken")[continuationToken] = null)
                 then "All pages were not requested! Limit range or increase interval to fix."
                 else accumulated{1}
@@ -248,7 +248,7 @@ in
 let
     EnsureListOfStrings = (input, allowedFieldNames) =>
     let
-        listOfStrings = 
+        listOfStrings =
             if Type.Is(Value.Type(input), Table.Type) then
                 let
                     validTableColumns = List.Select(allowedFieldNames, each Table.HasColumns(input, {_})),
@@ -273,6 +273,30 @@ let
         listOfStrings
 in
     EnsureListOfStrings
+```
+
+#### GetMetadataFromNames
+
+```M
+let
+    GetMetadataFromNames = (tagNames) =>
+    let
+        accessToken = GetAccessToken(),
+        tagNames = EnsureListOfStrings(tagNames, {"Name", "name", "NAME"}),
+        recordsList = List.Transform(tagNames, (id) =>
+            let
+                metadata = GetMetadata(accessToken, "", "name=" & Uri.EscapeDataString(id)),
+                data = metadata[data],
+                items = data[items],
+                firstItem = items{0}
+            in
+                firstItem
+        ),
+        metadataTable = Table.FromRecords(recordsList)
+    in
+        metadataTable
+in
+    GetMetadataFromNames
 ```
 
 #### GetMetadataFromIDs
@@ -307,13 +331,13 @@ let
     let
         accessToken = GetAccessToken(),
         tagNames = EnsureListOfStrings(tagNames, {"Name", "name", "NAME"}),
-        allDatapoints = Table.Combine(List.Transform(tagNames, (name) => 
+        allDatapoints = Table.Combine(List.Transform(tagNames, (name) =>
             let
                 metadata = GetMetadata(accessToken, "", "name=" & Uri.EscapeDataString(name)),
                 data = metadata[data],
                 items = data[items],
-                datapoints = 
-                    if(List.IsEmpty(items)) 
+                datapoints =
+                    if(List.IsEmpty(items))
                     then {}
                     else Table.AddColumn(GetDatapointsRange(accessToken, items{0}[id]), "name", each name)
             in
@@ -333,13 +357,13 @@ let
     let
         accessToken = GetAccessToken(),
         timeseriesIDs = EnsureListOfStrings(timeseriesIDs, {"Id", "id", "ID"}),
-        allDatapoints = Table.Combine(List.Transform(timeseriesIDs, (timeseriesID) => 
+        allDatapoints = Table.Combine(List.Transform(timeseriesIDs, (timeseriesID) =>
             let
                 metadata = GetMetadata(accessToken, timeseriesID, ""),
                 data = metadata[data],
                 items = data[items],
-                datapoints = 
-                    if(List.IsEmpty(items)) 
+                datapoints =
+                    if(List.IsEmpty(items))
                     then {}
                     else Table.AddColumn(GetDatapointsRange(accessToken, timeseriesID), "name", each items{0}[name])
             in
