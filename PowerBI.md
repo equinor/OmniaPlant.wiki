@@ -36,8 +36,8 @@
 ```M
 let
     tenant = "3aa4a235-b6e2-48d5-9195-7fcf05b459b0",
-    clientId = #"Client ID",
-    clientSecret = #"Client Secret",
+    clientId = #"ClientID",
+    clientSecret = #"ClientSecret",
     resource = #"Resource",
     tokenUri = "https://login.microsoftonline.com/" & tenant & "/oauth2/token",
     GetAccessTokenResponse = () =>
