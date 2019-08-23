@@ -25,7 +25,21 @@ The API currently supports the following methods:
 * Get one timeseries metadata object
 * Get all timeseries metadata objects (a list), or a subset based on selected query parameter
 
-The API also supports doing wildcard searches on the timeseries metadata fields name, description and unit. 
+**Search**
+
+The API also supports doing wildcard searches on name, unit and description.
+The query parameter (timeseries/vX/search/query) searches in both name, unit and description at the same time, and you can then filter it by specifying a wildcard search on name, unit and/or description.
+
+Example:
+
+Timeseries A = [name: _Pressure_Transmitter_, description: _Measuring pressure_, unit: _bar_]
+
+Timeseries B = [name: _Temperature_Transmitter_, description: _Measuring the temperature on pump_, unit: _degC_]
+
+* API request /search/\*Transmitter\* will return Timeseries A and Timeseries B
+* API request /search/\*Transmitter\*?description=\*pressure\* will return Timeseries A
+* API request /search/\*Measuring\* will return Timeseries A and Timeseries B
+* API request /search/\*Measuring\*?unit=deg\* will return Timeseries B
 
 **Paging**
 
