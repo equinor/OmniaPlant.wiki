@@ -34,7 +34,7 @@ Below you will find different request examples.
 Use the HTTP-method and URL and request bodies as specified in the examples.
 The authorization header is added automatically by the auth settings.
 
-## Get timeseries by id
+### Get timeseries by id
 
 ```http
 GET /plant/timeseries/{version}/b31aa105-6cf2-427f-bf1e-9dcd2ce37490 HTTP/1.1
@@ -65,7 +65,7 @@ Response:
 }
 ```
 
-## Get all timeseries metadata objects with a limit on two objects per response
+### Get all timeseries metadata objects with a limit on two objects per response
 
 ```http
 GET /plant/timeseries/{version}/?limit=2 HTTP/1.1
