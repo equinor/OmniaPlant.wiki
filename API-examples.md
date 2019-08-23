@@ -134,6 +134,16 @@ Connection: keep-alive
 Authorization: Bearer {accessToken}
 ```
 
+### Search for timeseries (wildcard)
+The below example will search for all timeseries where either name, description or unit contains the word _pressure_ (case insensitive) and among all those timeseries return timeseries objects where the units contains _bar_ (case insensitive)
+
+```http
+GET /plant/timeseries/{version}/search?*pressure*?unit=*bar* HTTP/1.1
+Host: {host}
+Connection: keep-alive
+Authorization: Bearer {accessToken}
+```
+
 ### Create one timeseries metadata object
 
 ```http
