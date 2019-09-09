@@ -29,3 +29,13 @@ The overall process
 3. The customer client application must ask for an access token from Azure AD by providing the required parameters (e.g. client id, secret and resource id of the Timeseries API for Client Credentials Grant Flow using shared secret).
 4. The access token must be included in the Authorization header when sending requests to the Omnia Timeseries API.
 5. The Omnia Plant Platform will check this access token to make sure the client is allowed to perform the requested operation.
+
+### Authenticating by user impersonation without any shared secret (For people with Equinor accounts)
+
+1. You need to apply for the read role on Omnia Timeseries API in AccessIT.
+2. You need to apply for the appropriate Historian (IMS) role in AccessIT, i.e. if you have read access to timeseries data in the IMS Grane system you will also have access to the same data in Omnia Timeseries API.
+
+Example: 
+* You request to read a timeseries from Grane, but you only have the Omnia Timeseries API Read role = Access Denied
+* You request to read a timeseries from Grane, but you only have the Read role for IMS Grane = Access Denied
+* You request to read a timeseries from Grane, and you have both access to IMS Grane and the Omnia Timeseries API Read Role = Access granted.
