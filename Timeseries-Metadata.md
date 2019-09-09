@@ -1,3 +1,5 @@
+## General
+
 A customer of Omnia Plant Platform must first create timeseries metadata before we accept a live timeseries data stream, this is to ensure that Omnia don't provide data without metadata. A customer is at least required to include a name on the timeseries being created. 
 
 A timeseries name is not used as a unique identifier, the Omnia Plant Platform automatically assigns a unique identifier (GUID) for each timeseries that remains unchanged throughout the timeseries life cycle. The client can cache this identifier. However, we don't accept timeseries with the same name being linked to the same asset. As an example, on your computer file system you can have files with the same name, but not in the same folder. 
@@ -25,7 +27,7 @@ The API currently supports the following methods:
 * Get one timeseries metadata object
 * Get all timeseries metadata objects (a list), or a subset based on selected query parameter
 
-**Search**
+## Search
 
 The API also supports doing wildcard searches on name, unit and description.
 The query parameter (timeseries/vX/search/query) searches in both name, unit and description at the same time, and you can then filter it by specifying a wildcard search on name, unit and/or description.
@@ -41,7 +43,7 @@ Timeseries B = [name: _Temperature_Transmitter_, description: _Measuring the tem
 * API request /search/\*Measuring\* will return Timeseries A and Timeseries B
 * API request /search/\*Measuring\*?unit=deg\* will return Timeseries B
 
-**Paging**
+## Paging
 
 When the client asks for a list of timeseries objects in return, the client can optionally specify a limit (integer) that will limit the number of results to retrieve. For timeseries metadata this limit must be between 1 and 1000. 
 
