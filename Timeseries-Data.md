@@ -6,6 +6,8 @@ The API currently supports the following methods:
 * Get raw data points within a given time window (supports paging).
 * Get the first data point of a timeseries.
 * Get the latest data point of a timeseries.
+* Write new data points
+* Delete data points
 
 Get first and last data point of a timeseries gives the client information about the amount of historical data on a timeseries.
 
