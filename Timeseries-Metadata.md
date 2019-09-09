@@ -24,6 +24,7 @@ The API currently supports the following methods:
 * Create a timeseries metadata object (POST)
 * Partial update of a timeseries metadata object (PATCH)
 * Full update of a timeseries metadata object (PUT)
+* Delete a timeseries (soft delete)
 * Get one timeseries metadata object
 * Get all timeseries metadata objects (a list), or a subset based on selected query parameter
 
