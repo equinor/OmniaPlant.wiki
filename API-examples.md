@@ -290,7 +290,7 @@ Content-Type: application/json; charset=utf-8
 ### Add one or more data points to multiple timeseries at the same time
 
 ```http
-POST /plant-beta/timeseries/{version}/data HTTP/1.1
+POST /plant/timeseries/{version}/data HTTP/1.1
 Host: {host}
 Connection: keep-alive
 Authorization: Bearer {accessToken}
@@ -332,4 +332,22 @@ Content-Type: application/json; charset=utf-8
     }
   ]
 }
+```
+### Delete a timeseries metadata object
+
+```http
+DELETE /plant/timeseries/{version}/{id} HTTP/1.1
+Host: {host}
+Connection: keep-alive
+Authorization: Bearer {accessToken}
+Content-Type: application/json; charset=utf-8
+```
+### Delete timeseries data points
+
+```http
+DELETE /plant/timeseries/{version}/{id}/data?startTime=2019-02-05T15:00:00Z&endTime=2019-02-05T15:04:05Z HTTP/1.1
+Host: {host}
+Connection: keep-alive
+Authorization: Bearer {accessToken}
+Content-Type: application/json; charset=utf-8
 ```
