@@ -1,0 +1,34 @@
+# Omnia Streaming
+
+There are two approaches to write timeseries data to the Omnia Plant Data Platform:
+
+1) Using the Omnia Timeseries API and write data using HTTP POST with async = true or async = false. This is described more in details here: https://github.com/equinor/OmniaPlant/wiki/Timeseries-Data#writing-timeseries-data
+
+2) Streaming data to a message broker using IoT protocols that this documentation will describe.
+
+## Protocols supported
+
+Omnia Plant Data Platform currently only supports AMQP (Advanced Messaging Queuing Protocol) 1.0 for streaming. AMQP is an open standard and has achieved formal approval as an international standard as ISO/IEC 19494 (https://www.oasis-open.org/)
+
+## Client stack
+
+### AMQP
+
+The goal is for any developer using any existing AMQP 1.0 client stack on any platform to be able to interact with the Omnia Plant message broker using AMQP 1.0.
+
+The following client libraries are known to work with the Omnia Plant message broker:
+
+* C#: AMQP .NET Lite (https://github.com/Azure/amqpnetlite)
+* Python: Apache Qpid Proton-Python (https://github.com/apache/qpid-proton)
+* C: Apache Qpid Proton-Python (https://github.com/apache/qpid-proton)
+* Java: Apache Qpid Java Message Service (https://qpid.apache.org/components/jms/index.html)
+
+## Limitations
+
+* Maximum message size: 1 MB
+* Maximum 20 MB per second / 20 000 messages per second (whichever comes first). The message broker will start throttling when the limitation is hit.  
+
+## Authentication & Authorization
+
+The client will be assigned a policy and receive a token from Omnia Plant team. 
+
