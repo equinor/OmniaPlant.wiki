@@ -6,9 +6,15 @@ There are two approaches to write timeseries data to the Omnia Plant Data Platfo
 
 2) Streaming data to a message broker using IoT protocols that this documentation will describe.
 
+## Message broker
+
+Omnia Plant Data Platform is using a log-based message broker meaning a publisher sends a message by appending to the end of the log, and a consumer receives messages by reading the log sequentially. Several consumers can independently read the log without affecting each other. 
+
 ## Protocols supported
 
-Omnia Plant Data Platform currently only supports AMQP (Advanced Messaging Queuing Protocol) 1.0 for streaming. AMQP is an open standard and has achieved formal approval as an international standard as ISO/IEC 19494 (https://www.oasis-open.org/)
+Omnia Plant Data Platform currently only supports AMQP (Advanced Messaging Queuing Protocol) 1.0 for streaming. AMQP is an open standard and has achieved formal approval as an international standard as ISO/IEC 19494 (https://www.oasis-open.org/).
+
+The message broker requires TLS at all times. The message broker also supports an AMQP Secure WebSockets binding (port 44).
 
 ## Client stack
 
@@ -32,3 +38,8 @@ The following client libraries are known to work with the Omnia Plant message br
 
 The client will be assigned a policy and receive a token from Omnia Plant team. 
 
+## Prerequisites to stream
+
+### Message format
+
+### Metadata
