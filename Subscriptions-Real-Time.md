@@ -53,7 +53,7 @@ The data will be delivered to the customers event hub on the following format.
         "items": [
             {
                 "name": "ATL.20FT1025_Y",
-                "dataPoints": [
+                "datapoints": [
                     {
                         "time": "2018-11-30T10:00:00.000Z",
                         "value": 124.5,
@@ -68,7 +68,7 @@ The data will be delivered to the customers event hub on the following format.
             },
             {
                 "name": "ATL.20FT1026_X",
-                "dataPoints": [
+                "datapoints": [
                     {
                         "time": "2018-11-30T10:00:00.000Z",
                         "value": 224.5,
