@@ -8,8 +8,43 @@ Then customers can create subscriptions to IMS timeseries, with a given lifetime
 ### Authorization
 Customers will need a Subscriptions.Write permissions to create real-time subscriptions. A service principal with the required permissions will be delivered by the Plant Team  during on-boarding.
 
-### Format
-The data will be delivered on the following format.
+###  Data Formats
+#### Create Subscription request body
+When creating a subscription, the user will have to specify both the tag name of the measurement as well as the systemId of the source system.
+
+```
+{
+    "name": "ATL.20FT1025_Y",
+    "systemId": "JSV"
+}
+```
+The systemId is not the same as the "plant stid code", nor will it always be the prefix of the tag. The following table provides a mapping from plant stid code to systemId for the currently supported systems.
+
+|Name |Plant Sap Code |Plant Stid Code |SystemId |
+| ------------- | ------------- | ------------- | ------------- |
+| Heidrun  | 1170 | HD | ONO-IMS |
+| Kristin | 1175 | KRI | ONO-IMS |
+| Norne | 1180 | NOR | ONO-IMS |
+| Åsgard A | 1190 | ASGA | ONO-IMS |
+| Åsgard B | 1191 | ASGB | ONO-IMS |
+| Sleipner A | 1140 | SLA | SLP |
+| Sleipner T | 1141 | SLT | SLP |
+| Sleipner B | 1142 | SLB | SLP |
+| Gudrun | 1163 | GDR | SLP |
+| Gina Krogh | 1218 | GKR | SLP |
+| Aasta Hansteen | 1219 | AHA | PIMAM |
+| Mariner A | 1886 | MARA | PIMAM |
+| Mariner B | 1887 | MARB | PIMAM |
+| Johan Sverdrup | 1900 | JSV | JSV |
+| Johan Sverdrup | 1902 | JSV | JSV |
+| Johan Sverdrup | 1903 | JSV | JSV |
+| Johan Sverdrup | 1904 | JSV | JSV |
+| Grane | 1755 | GRA | GRA |
+
+The system code as well as various other metadata for any given tag can also be found by looking up said tag in the IMS Metadata API
+
+#### Event hub output data
+The data will be delivered to the customers event hub on the following format.
 
 ```
 {
