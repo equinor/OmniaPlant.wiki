@@ -33,7 +33,7 @@ The following client libraries are known to work with the Omnia Plant message br
 
 ## Limitations
 
-* Maximum message size: 1 MB
+* Maximum message size: 1 MB. Publishing events larger than this threshold results in an error, it is the client responsibility to handle this.
 * Maximum 20 MB per second / 20 000 messages per second (whichever comes first). The message broker will start throttling when the limitation is hit.  
 
 ## Authentication & Authorization
@@ -45,3 +45,7 @@ The client will be assigned a policy and receive a token from Omnia Plant team.
 ### Message format
 
 ### Metadata
+
+## Recommendations
+
+* AMQP requires the establishment of a persistent bidirectional socket in addition to transport level security (TLS) or SSL/TLS. By experience, we don't recommend creating a new socket/connection for each published event.
