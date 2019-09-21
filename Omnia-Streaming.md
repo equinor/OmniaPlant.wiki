@@ -51,3 +51,4 @@ The client will be assigned a policy and receive a token (SHA hash) from Omnia P
 ## Recommendations
 
 * AMQP requires the establishment of a persistent bidirectional socket in addition to transport level security (TLS) or SSL/TLS. By experience, we don't recommend creating a new socket/connection for each published event.
+* Send messages asynchronously. Sending asynchronously increases the rate at which a client is able to send events.
