@@ -31,6 +31,8 @@ The following client libraries are known to work with the Omnia Plant message br
 * C: Apache Qpid Proton-Python (https://github.com/apache/qpid-proton)
 * Java: Apache Qpid Java Message Service (https://qpid.apache.org/components/jms/index.html)
 
+The client stacks handles the management of AMQP connections, sessions, and links and the handling of frame transfers and flow control, and do not require much if any specific attention from application developers.
+
 ## Limitations
 
 * Maximum message size: 1 MB. Publishing events larger than this threshold results in an error, it is the client responsibility to handle this.
