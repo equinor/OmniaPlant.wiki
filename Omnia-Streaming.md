@@ -35,7 +35,7 @@ The client stacks handles the management of AMQP connections, sessions, and link
 
 ## Limitations
 
-* Maximum message size: 1 MB. Publishing events larger than this threshold results in an error, it is the client responsibility to handle this.
+* Maximum message size: 1 MB. It is the responsibility of the sender to ensure that the message does not exceed the maximum message size.
 * Maximum 20 MB per second / 20 000 messages per second (whichever comes first). The message broker will start throttling when the limitation is hit.  
 
 ## Authentication & Authorization
