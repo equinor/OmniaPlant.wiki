@@ -38,7 +38,7 @@ The following client libraries are known to work with the Omnia Plant message br
 
 ## Authentication & Authorization
 
-The client will be assigned a policy and receive a token from Omnia Plant team. 
+The client will be assigned a policy and receive a token (SHA hash) from Omnia Plant team. 
 
 ## Prerequisites to stream
 
