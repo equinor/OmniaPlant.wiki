@@ -12,6 +12,8 @@ Omnia Plant Data Platform is using a log-based message broker meaning a publishe
 
 ## Protocols supported
 
+### AMQP 1.0
+
 Omnia Plant Data Platform currently only supports AMQP (Advanced Messaging Queuing Protocol) 1.0 for streaming. AMQP is an open standard and has achieved formal approval as an international standard as ISO/IEC 19494 (https://www.oasis-open.org/).
 
 The message broker requires TLS at all times. The message broker also supports an AMQP Secure WebSockets binding (port 44).
