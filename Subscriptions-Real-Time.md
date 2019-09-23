@@ -48,7 +48,6 @@ The data will be delivered to the customers event hub on the following format.
 
 ```
 {
-    "schema": "equinor/plant/schemas/ingest/datapoints_v1",
     "data": {
         "items": [
             {
