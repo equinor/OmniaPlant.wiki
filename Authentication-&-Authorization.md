@@ -24,11 +24,12 @@ The authorization layer supports object-based access control where a customer (i
 
 The overall process
 
-1. Customers will be registered in Omnia Plant Platform and be assigned the appropriate roles and API permissions.
-2. A customer can have one or many client applications that want to access the API, and each client application will be registered in Omnia Plant Platform and automatically be assigned a client id and client secret (for web apps and service-to-service). These credentials will be provided to the customer in a secure channel, and the customer must take necessary actions to secure the secret in their application.
-3. The customer client application must ask for an access token from Azure AD by providing the required parameters (e.g. client id, secret and resource id of the Timeseries API for Client Credentials Grant Flow using shared secret).
-4. The access token must be included in the Authorization header when sending requests to the Omnia Timeseries API.
-5. The Omnia Plant Platform will check this access token to make sure the client is allowed to perform the requested operation.
+1. Send an e-mail to fg_IT.OMNIA.Plant.Team@equinor.com describing your project, what you need access to and why.
+2. Customers will be registered in Omnia Plant Platform and be assigned the appropriate roles and API permissions.
+3. A customer can have one or many client applications that want to access the API, and each client application will be registered in Omnia Plant Platform and automatically be assigned a client id and client secret (for web apps and service-to-service). These credentials will be provided to the customer in a secure channel, and the customer must take necessary actions to secure the secret in their application.
+4. The customer client application must ask for an access token from Azure AD by providing the required parameters (e.g. client id, secret and resource id of the Timeseries API for Client Credentials Grant Flow using shared secret).
+5. The access token must be included in the Authorization header when sending requests to the Omnia Timeseries API.
+6. The Omnia Plant Platform will check this access token to make sure the client is allowed to perform the requested operation.
 
 ### Authenticating by user impersonation without any shared secret (For people with Equinor accounts)
 
