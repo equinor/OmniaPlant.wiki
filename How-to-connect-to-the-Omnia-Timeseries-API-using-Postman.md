@@ -4,7 +4,7 @@
 
 * Download and install Postman from https://www.getpostman.com/
 * Create a new collection and a GET request in Postman
-* In the "Pre-request Script" tab, paste in the script located here: https://github.com/equinor/OmniaPlant/blob/master/Omnia%20Timeseries%20API/Postman/pre-request-script.md
+* In the "Pre-request Script" tab, paste in the script located here: https://github.com/equinor/OmniaPlant/blob/master/Postman/pre-request-script.md
 
 ![Screenshot](https://github.com/equinor/OmniaPlant/blob/master/.attachments/pre-request-script-postman.JPG)
 
