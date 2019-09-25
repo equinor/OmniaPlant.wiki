@@ -4,7 +4,9 @@ There are two approaches to write timeseries data to the Omnia Plant Data Platfo
 
 1) Using the Omnia Timeseries API and write data using HTTP POST with async = true or async = false. This is described more in details here: https://github.com/equinor/OmniaPlant/wiki/Timeseries-Data#writing-timeseries-data
 
-2) Streaming data to a message broker using IoT protocols that this documentation will describe.
+2) Streaming data to a message broker using IoT protocols. 
+
+This documentation will describe point number 2.
 
 ## Message broker
 
@@ -36,7 +38,7 @@ The client stacks handles the management of AMQP connections, sessions, and link
 ## Limitations
 
 * Maximum message size: 1 MB. It is the responsibility of the sender to ensure that the message does not exceed the maximum message size.
-* Maximum 20 MB per second / 20 000 messages per second (whichever comes first). The message broker will start throttling when the limitation is hit.  
+* Maximum 20 MB per second / 20 000 messages per second (whichever comes first). The message broker will start throttling when the limitation is hit. How each AMQP library and/or SDK handles this will differ.  
 
 ## Authentication & Authorization
 
@@ -47,6 +49,10 @@ The client will be assigned a policy and receive a token (SHA hash) from Omnia P
 ### Message format
 
 ### Metadata
+
+We will only process, store and make valid timeseries available in the Omnia Timeseries API. Valid means that each timeseries object needs to be created in advance with the required metadata using the Omnia Timeseries API. Each object will be assigned a unique id (GUID) that must be included in the message payload. If the payload contains an invalid payload or a payload with an id that don't exist, it will routed to a separate repository.
+
+### Access 
 
 ## Recommendations
 
