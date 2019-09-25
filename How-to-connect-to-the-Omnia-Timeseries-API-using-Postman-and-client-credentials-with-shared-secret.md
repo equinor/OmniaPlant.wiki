@@ -1,4 +1,4 @@
-# How to connect to the Omnia Timeseries API using Postman
+# How to connect to the Omnia Timeseries API using Postman and client credentials with shared secret
 
 ## Connect to Postman with client credentials (service-to-service using a shared client secret)
 
