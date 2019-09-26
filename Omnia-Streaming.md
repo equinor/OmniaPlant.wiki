@@ -2,11 +2,19 @@
 
 There are two approaches to write timeseries data to the Omnia Plant Data Platform:
 
-1) Using the Omnia Timeseries API and write data using HTTP POST with async = true or async = false. This is described more in details here: https://github.com/equinor/OmniaPlant/wiki/Timeseries-Data#writing-timeseries-data
+1) Using the Omnia Timeseries API and write data using HTTPS POST with async = true or async = false. This is described more in details here: https://github.com/equinor/OmniaPlant/wiki/Timeseries-Data#writing-timeseries-data
 
 2) Streaming data to a message broker using IoT protocols. 
 
 This documentation will describe point number 2.
+
+## Omnia Timeseries API with HTTP POST versus streaming to broker with IoT Protocols
+
+So you have the option to write timeseries data to Omnia Plant Data Platform by using HTTPS or IoT protocols such as AMQP 1.0. What shall you use? It is difficult to give a final recommendation, but in general:
+
+* HTTP is well known and widely used by all developers, and is highly supported in all programming languages.
+* AMQP 1.0 connections are metered as brokered connections and are more appropriate in scenarios with frequent higher message volumes and lower latency requirements, as they provide a persistent messaging channel.
+* HTTP and HTTPS are always open on most enterprise firewalls, to gain the same benefit with AMQP we recommend binding it over Secure WebSockets and using port 443.
 
 ## Message broker
 
@@ -56,5 +64,5 @@ We will only process, store and make valid timeseries available in the Omnia Tim
 
 ## Recommendations
 
-* AMQP requires the establishment of a persistent bidirectional socket in addition to transport level security (TLS) or SSL/TLS. By experience, we don't recommend creating a new socket/connection for each published event.
+* AMQP requires the establishment of a persistent bidirectional socket in addition to transport level security (TLS) or SSL/TLS. By experience, we don't recommend creating a new socket/connection for each published event, especially if send many events continuously.
 * Send messages asynchronously. Sending asynchronously increases the rate at which a client is able to send events.
