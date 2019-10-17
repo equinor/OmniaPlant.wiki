@@ -60,7 +60,13 @@ The client will be assigned a policy and receive a token (SHA hash) from Omnia P
 
 We will only process, store and make valid timeseries available in the Omnia Timeseries API. Valid means that each timeseries object needs to be created in advance with the required metadata using the Omnia Timeseries API. Each object will be assigned a unique id (GUID) that must be included in the message payload. If the payload contains an invalid payload or a payload with an id that don't exist, it will routed to a separate repository.
 
-### Access 
+### Access
+
+When you stream data we will check that you have permissions to write to the timeseries object provided in the payload. If this validation fails, events will be sent to a failure hub assigned to each customer.
+
+## Failure message broker
+
+Messages that don't pass the validation (access, wrong schema, non-existing timeseries etc.) will be taken care of and a message notification consisting of a trace id, timeseries id, status code and message will be sent to a separate failure message broker assigned to each customer. This notification will also contain a link to a storage where the failed data is stored with a retention of 7 days.
 
 ## Recommendations
 
