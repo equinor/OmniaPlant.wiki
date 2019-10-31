@@ -13,6 +13,8 @@ Current timeseries metadata fields:
 * **assetId**: id of the asset this timeseries belongs to (optional free text string field until asset model service is in place - will be subject for change in the future)
 * **externalId**: id from another (external) system provided by client.
 
+Note: The value of all fields, except _description_, cannot start with whitespace characters.
+
 In addition, when reading timeseries metadata from the Timeseries API, you will also get three system-generated fields:
 * **changedTime**: The time when the timeseries metadata object was last changed in Omnia.
 * **createdTime**: The time when the timeseries metadata object was created in Omnia.
