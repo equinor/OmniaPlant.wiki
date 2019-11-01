@@ -54,7 +54,9 @@ The client will be assigned a policy and receive a token (SHA hash) from Omnia P
 
 ## Prerequisites to stream
 
-### Message format
+### Message schema
+
+The message schema currently supported for streaming timeseries data to the Omnia Plant Data Platform is documented here: https://github.com/equinor/OmniaPlant/tree/master/Omnia%20Streaming/schema
 
 ### Metadata
 
