@@ -24,3 +24,6 @@ By default, a processing interval with no data will report null as its value in 
 * **none:** Returns no timestamp and no value for processing intervals with no data.
 * **null:** Returns null for processing intervals with no data, but returns a timestamp (default behavior)
 * **forward:** Returns the value from the previous processing interval for intervals with no data.
+
+**Status:**\
+When requesting aggregated data you can apply a status filter. Filtering on e.g. status = 192 means that only values with that status will be included in the aggregation.
