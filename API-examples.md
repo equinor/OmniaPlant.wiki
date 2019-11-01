@@ -224,6 +224,70 @@ Response:
 }
 ```
 
+### Get data points from multiple timeseries in one request
+
+```http
+POST plant/timeseries/{version}/query/data
+Host: {host}
+Connection: keep-alive
+Authorization: Bearer {accessToken}
+Content-Type: application/json; charset=utf-8
+```
+
+Body:
+```json
+[{
+    "id": "9a690622-ba45-7445-986a-d538c05f5572",
+    "startTime": "2019-10-24T00:00:00.000Z",
+    "endTime": "2019-10-25T00:00:00.000Z",
+    "statusFilter": 192,
+    "limit": 1000,
+    "includeOutsidePoints": false
+},
+{
+    "id": "3a445646-ac45-7445-124p-d984c05f5566",
+    "startTime": "2019-10-24T00:00:00.000Z",
+    "endTime": "2019-10-25T00:00:00.000Z",
+    "statusFilter": 192,
+    "limit": 1000,
+    "includeOutsidePoints": false
+}]
+```
+Response:
+
+```json
+{
+    "data": {
+        "items": [
+            {
+                "id": "9a690622-ba45-7445-986a-d538c05f5572",
+                "name": "Pressure",
+                "unit": "barg",
+                "datapoints": [
+                    {
+                        "time": "2019-10-24T00:00:00.000Z",
+                        "value": 0.180469673390536,
+                        "status": 192
+                    }
+                ]
+            },
+            {
+                "id": "3a445646-ac45-7445-124p-d984c05f5566",
+                "name": "Temperature",
+                "unit": "C",
+                "datapoints": [
+                    {
+                        "time": "2019-10-24T00:00:00.000Z",
+                        "value": -0.25828,
+                        "status": 192
+                    }
+                ]
+            }
+        ]
+    }
+}
+```
+
 ### Retrieve the first data point of a timeseries
 
 ```http
