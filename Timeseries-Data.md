@@ -1,14 +1,16 @@
+## General
+
 The Omnia Timeseries API can be used to retrieve raw timeseries data points (raw = as they are processed/persisted in the source/publisher, i.e. the entity that streams and/or writes timeseries data to the Omnia Plant platform).
 
 To successfully retrieve timeseries data, the client must as a minimum specify the **unique id** of the timeseries (automatically assigned when creating metadata object), and a given **time window** (start and end time) in the API request. 
 
 The API currently supports the following methods:
-* Get raw data points (supports paging).
+* Get raw and aggregated data points (supports paging).
 * Get raw and aggregated data points from multiple timeseries in one request (supports paging).
-* Get the first data point of a timeseries.
-* Get the latest data point of a timeseries.
+* Get the first data point of either one timeseries or multiple.
+* Get the latest data point of either one timeseries or multiple.
 * Write new data points.
-* Delete data points (hard delete, no soft-delete on data-points).
+* Delete data points (hard delete, no soft-delete on datapoints).
 
 Get first and last data point of a timeseries gives the client information about the amount of historical data on a timeseries.
 
@@ -19,6 +21,8 @@ A single data point returned from the API will consist of a timestamp, value and
 | Bad   | 0  |
 | Good | 192 |
 | Questionable | 64 |
+
+When requesting timeseries data (both raw and aggregated) you filter on the status. If you e.g. filter on status = 192 only datapoints with status = 192 will be returned.
 
 The Omnia Timeseries API currently only supports values of type Double.
 
