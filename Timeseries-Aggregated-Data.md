@@ -1,6 +1,6 @@
 The Omnia Timeseries API can be used to retrieve aggregated timeseries data points.
-
 To read aggregates the following key parameters have to be specified.
+
 * **id**: The unique id of the timeseries you want to query for aggregated data.
 * **startTime**: Beginning of the period to calculate aggregated data.
 * **endTime**: End of the period to calculate aggregated data.
