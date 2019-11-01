@@ -6,7 +6,7 @@ To successfully retrieve timeseries data, the client must as a minimum specify t
 
 The API currently supports the following methods:
 * Get raw and aggregated data points (supports paging).
-* Get raw and aggregated data points from multiple timeseries in one request (supports paging).
+* Get raw and aggregated data points from multiple timeseries in one request (supports paging) with independent time windows and filter per timeseries.
 * Get the first data point of either one timeseries or multiple.
 * Get the latest data point of either one timeseries or multiple.
 * Write new data points.
