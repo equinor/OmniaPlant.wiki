@@ -3,11 +3,12 @@ The Omnia Timeseries API can be used to retrieve raw timeseries data points (raw
 To successfully retrieve timeseries data, the client must as a minimum specify the **unique id** of the timeseries (automatically assigned when creating metadata object), and a given **time window** (start and end time) in the API request. 
 
 The API currently supports the following methods:
-* Get raw data points within a given time window (supports paging).
+* Get raw data points (supports paging).
+* Get raw and aggregated data points from multiple timeseries in one request (supports paging).
 * Get the first data point of a timeseries.
 * Get the latest data point of a timeseries.
-* Write new data points
-* Delete data points (hard delete, no soft-delete on data-points)
+* Write new data points.
+* Delete data points (hard delete, no soft-delete on data-points).
 
 Get first and last data point of a timeseries gives the client information about the amount of historical data on a timeseries.
 
@@ -46,7 +47,7 @@ GET raw data points between 2019-02-05T15:00:05Z and 2019-02-05T15:00:15Z with i
 
 When requesting raw data points within a given time window, the default limit in the response is 1000. If a timeseries has 5000 data points in the database from time A to time B, the corresponding API request will return 1000 data points if not any other limit is specified. The response will also include a continuation token that indicates there are more data points on the given timeseries within the requested time window.
 
-The client can optionally specify a limit in the API request that is the limit of data points to retrieve within the given time window. For timeseries data, this specified limit must be between 1 and 10 000.
+The client can optionally specify a limit in the API request that is the limit of data points to retrieve within the given time window. For timeseries data, this specified limit must be between 1 and 100 000.
 
 The following query will return the first two data points with value = 1 and 2. The response will also include a continuation token that indicates more data on the timeseries within the given time window. If the client adds the continuation token as a query parameter in the next API request, the API will return the next two data points with value 3 and 4.
 ```
