@@ -26,13 +26,15 @@ If you are not familiar with setting up OAuth 2.0 authentication in postman, you
 6. In the following dialog, scroll to the bottom and click "Use Token"
 7. Click "Update" in the collection dialog to save the changes
 8. Create a new GET request in the collection and use one of these urls
-    - {{apiBaseUrl}}/plant/timeseries/v1.3/?limit=10
+    - {{apiBaseUrl}}/plant/timeseries/v1.5/?limit=10
 9. In the Authorization tab chose Type = Inherit auth from parent
 10. You should now be able to make requests using this setup
 
 Below you will find different request examples.
 Use the HTTP-method and URL and request bodies as specified in the examples.
 The authorization header is added automatically by the auth settings.
+
+## Metadata
 
 ### Get timeseries by id
 
@@ -181,6 +183,8 @@ Content-Type: application/json; charset=utf-8
   "description": "Flow Rate on Åsgard A"
 }
 ```
+
+## Datapoints
 
 ### Get data points (timeseries data) within a given time window
 
@@ -397,6 +401,7 @@ Content-Type: application/json; charset=utf-8
   ]
 }
 ```
+
 ### Delete a timeseries metadata object
 
 ```http
@@ -404,8 +409,8 @@ DELETE /plant/timeseries/{version}/{id} HTTP/1.1
 Host: {host}
 Connection: keep-alive
 Authorization: Bearer {accessToken}
-Content-Type: application/json; charset=utf-8
 ```
+
 ### Delete timeseries data points
 
 ```http
@@ -413,5 +418,53 @@ DELETE /plant/timeseries/{version}/{id}/data?startTime=2019-02-05T15:00:00Z&endT
 Host: {host}
 Connection: keep-alive
 Authorization: Bearer {accessToken}
+```
+
+### Query multiple timeseries in one request
+
+```http
+POST /plant/timeseries/{version}/query/data?excludeMetadata=true
+Host: {host}
+Connection: keep-alive
+Authorization: Bearer {accessToken}
 Content-Type: application/json; charset=utf-8
+```
+
+```json
+[
+  {
+    "id": "c1626d4b-7e62-48f8-98eb-fc0fca16e66c",
+    "startTime": "2019-11-01T00:00:00.000Z",
+    "endTime": "2019-12-01T00:00:00.000Z",
+    "limit": 1000,
+    "statusFilter": 192,
+    "aggregateFunctions": [
+        "avg",
+        "min",
+        "max",
+        "sum",
+        "stddev"
+    ],
+    "processingInterval": "1h",
+    "fill": "none",
+    "includeOutsidePoints": false
+  },
+  {
+    "id": "d1b21a84-172e-4a79-8388-4dc91907e84f",
+    "startTime": "2019-11-01T00:00:00.000Z",
+    "endTime": "2019-12-01T00:00:00.000Z",
+    "limit": 1000,
+    "statusFilter": 192,
+    "aggregateFunctions": [
+        "avg",
+        "min",
+        "max",
+        "sum",
+        "stddev"
+    ],
+    "processingInterval": "1h",
+    "fill": "none",
+    "includeOutsidePoints": false
+  }
+]
 ```
