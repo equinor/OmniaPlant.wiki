@@ -11,7 +11,7 @@ Here is how you can reach out to the team:
 
 ## Service status and known issues
 
-<b>2020.02.05 20:00 - 2020.02.06 07:00<b/><br/>
+**2020.02.05 20:00 - 2020.02.06 07:00**<br/>
 Export of timeseries from historians (IP21/PI) haulted. Backfill restarted at 07:00.
 
 2020.02.01 - 2020.02.03 09:00<br/>
