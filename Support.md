@@ -11,7 +11,7 @@ Here is how you can reach out to the team:
 
 ## Service status and known issues
 
-**2020.02.05 2000 - 2020.02.06 0700** *open*<br/>
+**2020.02.05 2000 - 2020.02.06 0700** *closed*<br/>
 Export of timeseries from historians (IP21/PI) haulted. Export and backfill restarted at 0700, gaps should be filled for most assets at 0930. 
 
 **2020.02.01 - 2020.02.03 0900** *closed* <br/>
