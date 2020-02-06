@@ -11,9 +11,9 @@ Here is how you can reach out to the team:
 
 ## Service status and known issues
 
-**2020.02.05 20:00 - 2020.02.06 07:00**<br/>
-Export of timeseries from historians (IP21/PI) haulted. Export and backfill restarted at 07:00.
+**2020.02.05 2000 - 2020.02.06 0700**<br/>
+Export of timeseries from historians (IP21/PI) haulted. Export and backfill restarted at 0700, gaps should be filled for most assets at 0930. 
 
-**2020.02.01 - 2020.02.03 09:00**<br/>
+**2020.02.01 - 2020.02.03 0900**<br/>
 Scaling issues in Timeseries API, would result in some errors for consumers. Mitigated by scaling up service at 0900.
 
