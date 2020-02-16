@@ -10,6 +10,8 @@ Here is how you can reach out to the team:
 * Send an e-mail to fg_IT.OMNIA.Plant.Team@equinor.com - If it is a bug, please include a description of the bug, a trace id (if relevant), how to reproduce, expected behavior, screenshots and something about urgency based on your usage. 
 
 ## Service status and known issues
+**2020.02.16 1200 - 2020.02.17 <br/>
+Timeseries API connections issues. Will be investigated 2020.02.18 0800.  
 
 **2020.02.05 2000 - 2020.02.06 0700** *closed*<br/>
 Export of timeseries from historians (IP21/PI) haulted. Export and backfill restarted at 0700, gaps should be filled for most assets at 0930. 
