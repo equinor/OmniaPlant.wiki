@@ -127,6 +127,15 @@ Connection: keep-alive
 Authorization: Bearer {accessToken}
 ```
 
+### Get timeseries by name and custom metadata property
+
+```http
+GET /plant/timeseries/{version}/?name=19E-FQI__014B&metadata.map=MA%20ProcVal HTTP/1.1
+Host: {host}
+Connection: keep-alive
+Authorization: Bearer {accessToken}
+```
+
 ### Get timeseries by externalId
 
 ```http
@@ -454,7 +463,7 @@ Content-Type: application/json; charset=utf-8
     "startTime": "2019-11-01T00:00:00.000Z",
     "endTime": "2019-12-01T00:00:00.000Z",
     "limit": 1000,
-    "statusFilter": 192,
+    "statusFilter": [0, 64, 192],
     "aggregateFunctions": [
         "avg",
         "min",
