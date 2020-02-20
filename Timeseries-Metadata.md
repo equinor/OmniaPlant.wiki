@@ -11,7 +11,7 @@ Current timeseries metadata fields:
 * **step**: whether the timeseries is step or not - true/false. When interpolating between data points, you can assume that for a stepped timeseries each value stays the same until the next measurement.
 * **unit**: units of measurement of the timeseries.
 * **assetId**: id of the asset this timeseries belongs to (optional free text string field until asset model service is in place - will be subject for change in the future).
-* **metadata**: A custom metadata object with key-value pairs where the customer can add additional data. 
+* **metadata**: A custom metadata object with key-value pairs (max 17) where the customer can add additional data. 
 * **externalId**: id from another (external) system provided by client.
 
 Note: The value of all fields, except _description_, cannot start with whitespace characters.
