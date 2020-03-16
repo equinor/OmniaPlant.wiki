@@ -4,13 +4,15 @@
 **Q:** I have a project where we are going to share timeseries ("sensor data") data externally, e.g. with partners and/or suppliers. Which solution do you recommend?<br>
 **A:** We need to understand the use case and needs, but in general we recommend the Omnia Timeseries API as a base case because:<br>
 * The API is secured by design and implemented according to our information security requirements.
-* The API is internet-facing and made for public use, it works equally for external as it does for internal customers. The API can be accessed from any platform and software environment as long as you have access to Internet. There is no need for proprietary point-to-point integrations over VPN etc. forcing both parties to implement licensed and vendor-specific software.
-* The API itself is managed as a key product. It means we put high focus on the customers of the API (e.g. developers) trying to make their user experience as best as possible and we are eager to get feedback that we can use to continuously improve it.
-* The API don't expose any inner workings, implementation details or internal vendor-specific name schemes from the underlying technology. We can then ensure a continuous optimization of the backend without breaking all clients using the API (agility). We can also start focusing on industry collaboration and interoperability, many companies have different software solutions, and you can't collaborate on common information models with the mindset "we use vendor software A, so it has to be like that", and "we use vendor software B, so it has to be like that".
-* In order to use the API, you don't need any detailed knowledge about the underlying software system. Different plants use different software systems and the Omnia Timeseries API will give you access to timeseries data in one interface independent of plant and software system used on the plant.
-* The API provides both data and operations (aggregations) in response to query parameters. The API supports queries where you e.g. only want to get a subset of the data at a certain granularity. This is out of the box. 
+* The API is internet-facing and made for public use, it works equally for external clients as it does for internal clients. The API can be accessed from any platform and software environment as long as you have access to Internet. There is no need for proprietary point-to-point integrations over VPN etc. forcing both parties to implement licensed and vendor-specific software.
+* The API itself is managed as a key product. It means we put high focus on the customers of the API (e.g. developers) trying to make their user experience as best as possible. The API is versioned and is continuously improved based on user feedback and needs.
+* The API don't expose any inner workings, implementation details or internal vendor-specific naming schemes from the underlying technology. We can then ensure a continuous optimization of the backend without breaking all clients using the API (agility). We can also start focusing on industry collaboration and interoperability, many companies have different software solutions, and you can't collaborate on common information models with the mindset "we use vendor software A, so it has to be like that", and "we use vendor software B, so it has to be like that".
+* To use the API, you don't need any detailed knowledge about the underlying software system. Different plants use different software systems and the Omnia Timeseries API will give you access to timeseries data in one interface independent of plant and software system.
+* The API is a full CRUD API, you can create, read, update and delete. The API supports operations like filtering, wildcard search, data aggregations out of the box.
 * APIs are a core element of any digital business platform. It is the interface between applications, data and services. Equinor is heading in a "API first" direction - we require software components to provide APIs to communicate with other components, share data and functionality - this is anchored in governing requirements and our API strategy available at https://github.com/equinor/api-strategy
 * APIs can be re-used across the organization, internally and externally, meaning that each development team don't have to build processing capabilities from scratch. APIs are increasing the efficiency in software development.
+* The API is discoverable in the Equinor API portal (api.equinor.com)
+* The API is specified/documented using OpenAPI.
 
 ### Access
 **Q:** How do I get access to the Omnia Timeseries API?<br>
@@ -35,6 +37,9 @@
 ### Timeseries Metadata
 **Q:** What happens in Omnia Timeseries API if timeseries metadata (name, description, unit) changes in the source system?<br>
 **A:** If a timeseries name ("tag name") is changed (renamed) in the on-premise Historians (OSISoft PI and AspenTech IP.21), the corresponding name will be updated in Omnia and be reflected in the Omnia Timeseries API. The same goes for description and unit. We are not able to automatically detect if someones decides to do the renaming by creating a new timeseries ("tag") in the on-premises Historian. This new tag must be treated as a new timeseries and work must be done to make it and its data available in Omnia. When customers write new timeseries data to Omnia Timeseries API, it is their responsibility to keep metadata updated. 
+
+**Q:** Will a timeseries have the same unique id in both Beta/Test and GA/Prod?<br>
+**A:** No, they will have separate id's.
 
 ### Omnia Timeseries API versus Data Lake
 **Q:** Do I get the exact same timeseries with data points in both the Omnia Timeseries API and the Data Lake?<br>
