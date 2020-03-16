@@ -146,6 +146,7 @@ Authorization: Bearer {accessToken}
 ```
 
 ### Search for timeseries (wildcard)
+
 The below example will search for all timeseries where either name, description or unit contains the word _pressure_ (case insensitive) and among all those timeseries return timeseries objects where the units contains _bar_ (case insensitive)
 
 ```http
@@ -248,6 +249,7 @@ Content-Type: application/json; charset=utf-8
 ```
 
 Body:
+
 ```json
 [{
     "id": "9a690622-ba45-7445-986a-d538c05f5572",
@@ -266,6 +268,7 @@ Body:
     "includeOutsidePoints": false
 }]
 ```
+
 Response:
 
 ```json
