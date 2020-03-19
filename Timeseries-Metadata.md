@@ -1,25 +1,28 @@
 ## General
 
-A customer of Omnia Plant Platform must first create timeseries metadata before we accept a live timeseries data stream, this is to ensure that Omnia don't provide data without metadata. A customer is at least required to include a name on the timeseries being created. 
+A timeseries consists of both metadata and data. A timeseries name is not used as a unique identifier, we automatically assign a unique identifier (GUID) for each timeseries that remains unchanged throughout the timeseries life cycle. The client can cache this identifier. 
 
-A timeseries name is not used as a unique identifier, the Omnia Plant Platform automatically assigns a unique identifier (GUID) for each timeseries that remains unchanged throughout the timeseries life cycle. The client can cache this identifier. However, we don't accept timeseries with the same name being linked to the same asset. As an example, on your computer file system you can have files with the same name, but not in the same folder. 
+We don't allow two timeseries with the same name linked to the exact same facility. As an example, on your computer file system you can have files with the same name, but not in the same folder. 
+
+A customer is at least required to provide a name and facility on the timeseries being created. 
 
 Current timeseries metadata fields:
 
-* **name**: name of the timeseries
-* **description**: description of the timeseries
-* **step**: whether the timeseries is step or not - true/false. When interpolating between data points, you can assume that for a stepped timeseries each value stays the same until the next measurement.
-* **unit**: units of measurement of the timeseries.
+* **name**: name of the timeseries (mandatory).
+* **description**: description of the timeseries (optional).
+* **step**: whether the timeseries is step or not - true/false. When interpolating between data points, you can assume that for a stepped timeseries each value stays the same until the next measurement (optional).
+* **unit**: units of measurement of the timeseries (optional).
 * **assetId**: id of the asset this timeseries belongs to (optional free text string field until asset model service is in place - will be subject for change in the future).
-* **metadata**: A custom metadata object with key-value pairs (max 17) where the customer can add additional data. 
-* **externalId**: id from another (external) system provided by client.
+* **facility**: Represent the facility code the timeseries belongs to. Only valid facility codes according to Equinor Common Library (master data) will be accepted. All valid codes (for Equinor personnel) can be found at https://commonlib.equinor.com/ (mandatory).
+* **metadata**: A custom metadata object with key-value pairs (max 17) where the customer can add additional data (optional).
+* **externalId**: id from another (external) system provided by client (optional).
 
-Note: The value of all fields, except _description_, cannot start with whitespace characters.
+Note: The values, except for _description_, cannot start with whitespace characters.
 
 In addition, when reading timeseries metadata from the Timeseries API, you will also get three system-generated fields:
+* **id**: The system-generated unique identifier (GUID) of the timeseries metadata object.
 * **changedTime**: The time when the timeseries metadata object was last changed in Omnia.
 * **createdTime**: The time when the timeseries metadata object was created in Omnia.
-* **id**: The system-generated unique identifier (GUID) of the timeseries metadata object.
 
 A customer is at least able to get timeseries metadata by the unique identifier, by name or by an external id. The external id is usually an internal system identifier provided by the customer.
 
