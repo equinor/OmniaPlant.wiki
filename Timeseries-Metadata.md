@@ -13,7 +13,7 @@ Current timeseries metadata fields:
 * **step**: whether the timeseries is step or not - true/false. When interpolating between data points, you can assume that for a stepped timeseries each value stays the same until the next measurement (optional).
 * **unit**: units of measurement of the timeseries (optional).
 * **assetId**: id of the asset this timeseries belongs to (optional free text string field until asset model service is in place - will be subject for change in the future).
-* **facility**: Represent the facility code the timeseries belongs to. Only valid facility codes according to Equinor Common Library (master data) will be accepted. All valid codes (for Equinor personnel) can be found at https://commonlib.equinor.com/ (mandatory).
+* **facility**: Represents the facility code the timeseries belongs to. Only valid facility codes according to Equinor Common Library (master data) will be accepted (STID code, SAP code, NPD id). All valid codes (for Equinor personnel) can be found at https://commonlib.equinor.com/. The facility code entered is the one you and all others will see in the facility field of that timeseries. The facility code is case-insensitive so e.g. ASGB / asgb is the same (mandatory).
 * **metadata**: A custom metadata object with key-value pairs (max 17) where the customer can add additional data (optional).
 * **externalId**: id from another (external) system provided by client (optional).
 
