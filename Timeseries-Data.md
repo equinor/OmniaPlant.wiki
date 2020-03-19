@@ -2,6 +2,8 @@
 
 The Omnia Timeseries API can be used to retrieve raw timeseries data points (raw = as they are processed/persisted in the source/publisher, i.e. the entity that streams and/or writes timeseries data to the Omnia Plant platform).
 
+Data point can be returned either in JSON or Protobuf. For protobuf see https://github.com/equinor/OmniaPlant/wiki/ProtoBuf.
+
 To successfully retrieve timeseries data, the client must as a minimum specify the **unique id** of the timeseries (automatically assigned when creating metadata object). You should also specify a given **time window** (start and end time) in the API request. If you don't include time parameters, the time window will be the full history available.
 
 The API currently supports the following methods:
