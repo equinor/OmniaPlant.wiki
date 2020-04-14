@@ -5,13 +5,13 @@ Here is how you can reach out to the team:
 
 * First, check frequently asked questions: https://github.com/equinor/OmniaPlant/wiki/FAQ
 
-* Create new issues at https://github.com/equinor/OmniaPlant/issues - here you find two templates: 1) Bug report and 2) Improvement propsal.
+* Create new issues at https://github.com/equinor/OmniaPlant/issues - here you find two templates: 1) Bug report and 2) Improvement proposal.
 
 * Send an e-mail to fg_IT.OMNIA.Plant.Team@equinor.com - If it is a bug, please include a description of the bug, a trace id (if relevant), how to reproduce, expected behavior, screenshots and something about urgency based on your usage. 
 
 **2020.04.14 0730 -**  <br/>
 Data export to Omnia Timeseries for Heidrun, Åsagard A/B, Kristin and Norne lagging.
-Root cause investigation on-going.
+Root cause investigation on-going. <br/>
 
 **2020.03.02 0730 - 0850** *closed* <br/>
 Timeseries API connections issues. 
