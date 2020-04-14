@@ -9,7 +9,7 @@ Here is how you can reach out to the team:
 
 * Send an e-mail to fg_IT.OMNIA.Plant.Team@equinor.com - If it is a bug, please include a description of the bug, a trace id (if relevant), how to reproduce, expected behavior, screenshots and something about urgency based on your usage. 
 
-**2020.04.14 0730 - **  <br/>
+**2020.04.14 0730 -**  <br/>
 Data export to Omnia Timeseries for Heidrun, Åsagard A/B, Kristin and Norne lagging.
 Root cause investigation on-going.
 
