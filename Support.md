@@ -13,6 +13,9 @@ Here is how you can reach out to the team:
 Timeseries API connections issues. 
 Error found, root cause investigation still on-going (see 2020.02.15).
 
+**2020.04.14 0730 - **  <br/>
+Data export to Omnia Timeseries for Heidrun, Åsagard A/B, Kristin and Norne lagging.
+
 **2020.02.16 1200 - 2020.02.17** *closed* <br/>
 Timeseries API connections issues. Will be investigated 2020.02.18 0800.  
 Error found, root cause investigation still on-going.
