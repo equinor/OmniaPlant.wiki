@@ -15,7 +15,7 @@ Root cause investigation on-going. <br/>
 
 **2020.03.02 0730 - 0850** *closed* <br/>
 Timeseries API connections issues. 
-Error found, root cause investigation still on-going (see 2020.02.15).
+Error found, root cause investigation still on-going (see 2020.02.16).
 
 **2020.02.16 1200 - 2020.02.17** *closed* <br/>
 Timeseries API connections issues. Will be investigated 2020.02.18 0800.  
