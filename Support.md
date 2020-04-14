@@ -9,12 +9,13 @@ Here is how you can reach out to the team:
 
 * Send an e-mail to fg_IT.OMNIA.Plant.Team@equinor.com - If it is a bug, please include a description of the bug, a trace id (if relevant), how to reproduce, expected behavior, screenshots and something about urgency based on your usage. 
 
+**2020.04.14 0730 - **  <br/>
+Data export to Omnia Timeseries for Heidrun, Åsagard A/B, Kristin and Norne lagging.
+Root cause investigation on-going.
+
 **2020.03.02 0730 - 0850** *closed* <br/>
 Timeseries API connections issues. 
 Error found, root cause investigation still on-going (see 2020.02.15).
-
-**2020.04.14 0730 - **  <br/>
-Data export to Omnia Timeseries for Heidrun, Åsagard A/B, Kristin and Norne lagging.
 
 **2020.02.16 1200 - 2020.02.17** *closed* <br/>
 Timeseries API connections issues. Will be investigated 2020.02.18 0800.  
