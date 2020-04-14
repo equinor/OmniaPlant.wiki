@@ -29,7 +29,7 @@
 **A:** No, timeseries ("tags") are made available in the Omnia Timeseries DB and Omnia Timeseries API case by case, so it is use-case driven. That said, in the Omnia Timeseries API you will also find data that don't exist in the on-premise Historians, such as new derived and calculated data from projects. 
 
 **Q:** How much history do you make available in the Omnia Timeseries API?<br>
-**A:** We currently don't have any retention policies in the Omnia Timeseries DB. For timeseries data coming from the on-premise Historians we backfill 120 days of history when we start streaming the microbatches to Omnia. The backfill is running every midnight.
+**A:** We currently don't have any retention policies in the Omnia Timeseries DB. For timeseries data coming from the on-premise Historians we backfill 730 days / 2 years of history when we start streaming the microbatches to Omnia. The backfill is running continuously.
 
 **Q:** Do the timeseries data need to be in Omnia and the Omnia Timeseries DB to get it from the Omnia Timeseries API?<br>
 **A:** Yes, the data must be in the Omnia Timeseries DB to get it from Omnia Timeseries API.
