@@ -9,6 +9,9 @@ Here is how you can reach out to the team:
 
 * Send an e-mail to fg_IT.OMNIA.Plant.Team@equinor.com - If it is a bug, please include a description of the bug, a trace id (if relevant), how to reproduce, expected behavior, screenshots and something about urgency based on your usage. 
 
+**2020.05.16 1000 -  <br/>
+No dataflow from Gullfaks A, Troll B and Grane. Possible because of source (historian), being investigated <br/>
+
 **2020.04.14 0730 - 2020.04.16 0900** *closed*  <br/>
 Data export to Omnia Timeseries for Heidrun, Åsagard A/B, Kristin and Norne lagging. <br/>
 
