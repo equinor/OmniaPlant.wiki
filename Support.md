@@ -9,6 +9,9 @@ Here is how you can reach out to the team:
 
 * Send an e-mail to fg_IT.OMNIA.Plant.Team@equinor.com - If it is a bug, please include a description of the bug, a trace id (if relevant), how to reproduce, expected behavior, screenshots and something about urgency based on your usage. 
 
+**2020.06.02 0300 - 2020.06.02 1000** *closed* <br/>
+Lag in dataflow from some assets<br/>
+
 **2020.05.16 1000 - 2020.05.15 1400** *closed* <br/>
 No dataflow from Gullfaks A, Troll B and Grane. Reason: Source (historian) unavailable. <br/>
 
