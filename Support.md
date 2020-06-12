@@ -9,8 +9,8 @@ Here is how you can reach out to the team:
 
 * Send an e-mail to fg_IT.OMNIA.Plant.Team@equinor.com - If it is a bug, please include a description of the bug, a trace id (if relevant), how to reproduce, expected behavior, screenshots and something about urgency based on your usage. 
 
-**2020.06.02 0300 - 2020.06.02 1400** * * <br/>
-Stability problem timeseries backend. Response / service level affected.<br/>
+**2020.06.12 1000 - **  <br/>
+Stability problem timeseries backend. Response / service level affected. Investigation ongoing. <br/>
 
 **2020.06.02 0300 - 2020.06.02 1400** *closed* <br/>
 Lag in dataflow from historian/IMS for some assets<br/>
