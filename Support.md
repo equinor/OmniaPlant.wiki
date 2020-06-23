@@ -9,8 +9,8 @@ Here is how you can reach out to the team:
 
 * Send an e-mail to fg_IT.OMNIA.Plant.Team@equinor.com - If it is a bug, please include a description of the bug, a trace id (if relevant), how to reproduce, expected behavior, screenshots and something about urgency based on your usage. 
 
-**2020.06.22 1400 -** <br/>
-Dataflow Johan Sverdrup interrupted. Investigation ongoing <br/>
+**2020.06.22 1400 - 2020.06.23 1545 *closed* <br/>
+Dataflow Johan Sverdrup interrupted. (Beta/Test still interrupted) <br/>
 
 **2020.06.12 1000 - 2020.06.15 1100** *closed*<br/>
 Stability problem time series backend. Response / service level affected. Solution: Backend scale up <br/>
