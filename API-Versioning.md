@@ -15,3 +15,5 @@ Minor releases have no breaking changes, but customers are recommended to look i
 * New optional query parameters
 * New API functionality
 * Non-breaking bug fixes
+
+Timeseries API changelog, [link](https://github.com/equinor/OmniaPlant/blob/master/Omnia%20Timeseries%20API/CHANGELOG.md).
