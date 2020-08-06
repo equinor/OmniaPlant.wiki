@@ -9,7 +9,7 @@ Here is how you can reach out to the team:
 
 * Send an e-mail to fg_IT.OMNIA.Plant.Team@equinor.com - If it is a bug, please include a description of the bug, a trace id (if relevant), how to reproduce, expected behavior, screenshots and something about urgency based on your usage. 
 
-**2020.08.05 - Statfjord C dataflow interrupted** <br/>
+**2020.08.05 -  Statfjord C dataflow interrupted** <br/>
 Random haults in availability for Statfjord C data. This is due to dataflow from plant through historian, investigation ongoing. <br/>
 
 
