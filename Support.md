@@ -9,6 +9,10 @@ Here is how you can reach out to the team:
 
 * Send an e-mail to fg_IT.OMNIA.Plant.Team@equinor.com - If it is a bug, please include a description of the bug, a trace id (if relevant), how to reproduce, expected behavior, screenshots and something about urgency based on your usage. 
 
+**2020.08.05 - Statfjord C dataflow interrupted** <br/>
+Random haults in availability for Statfjord C data. This is due to dataflow from plant through historian, investigation ongoing. <br/>
+
+
 **2020.07.13 - 2020.08.02 reduced support** *closed* <br/>
 During summer weeks 29-31 the Omnia Industrial IoT team will have reduced manning, and hence reduced support. <br/>
 All services and API's shall run and will be monitored, but no extended support as new data, new consumers etc will be delivered through this period. <br/>
