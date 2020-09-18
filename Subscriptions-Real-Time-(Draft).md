@@ -81,11 +81,29 @@ The stream destination is set using the endpoint:
 ```
 POST /streaming/destination
 ```
-With a request body:
+With request body:
 ```
 { "connectionString": "<connection-string-to-event-hub>" }
 ```
 
 #### Create real time subscription
+<Intro>
+
+##### Steps
+A subscription is made using the endpoint:
+```
+POST /streaming/subscriptions
+```
+With request body:
+```
+[
+    {
+        "id": "<timeseriesID-1>"
+    },
+    {
+        "id": "<timeseriesID-2>"
+    }
+]
+```
 
 ### Get stream data from event hub
