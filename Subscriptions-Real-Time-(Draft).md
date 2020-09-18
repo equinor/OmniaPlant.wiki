@@ -54,7 +54,7 @@ The timeseries which subscriptions should be created for should be specified wit
 ]
 ```
 
-### Listening to real-time stream data
+#### Listening to real-time stream data
 
 In the [Azure documentation](https://docs.microsoft.com/en-us/azure/event-hubs/event-hubs-dotnet-standard-getstarted-send), sample code for implementing Event Hub listeners is provided in several popular programming languages, including C# (.NET), Python and Java.
 
