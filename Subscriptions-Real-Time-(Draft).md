@@ -8,7 +8,7 @@ Customers will need a Subscriptions.Write permission to create real-time subscri
 
 ###  Data Formats
 #### Create Subscription request body
-When creating a subscription, the user will have to specify a list of timeseries ids for which a subscription should be creaed.
+When creating a subscription, the user will have to specify a list of timeseries ids for which a subscription should be created.
 
 ```
 [
