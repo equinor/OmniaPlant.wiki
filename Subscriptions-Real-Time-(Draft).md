@@ -1,7 +1,7 @@
 ### General
 Real time streaming provides a way for consuming applications to subscribe to real time streams of IMS timeseries data for specified tags.
 
-Before streaming can commence the customer must first use the SetRealTimeDestination (`/streaming/destination`) endpoint to register their Event Hub connection string. This connection string must contain a write policy which will permit the real-time routing function to write the data points to this hub. After the destination hub is set, data will be delivered in real-time to the customer hub. 
+Before streaming can commence the customer must first use the SetRealTimeDestination (`/streaming/destination`) endpoint to register their Event Hub connection string. This connection string must contain a write policy which will permit the real-time routing function to write the data points to this hub. After the destination hub is set, data will be delivered in real-time to the customer hub.
 
 ### Authorization
 Customers will need a Subscriptions.Write permission to create real-time subscriptions. A service principal with the required permissions will be delivered by the Plant Team during on-boarding.
