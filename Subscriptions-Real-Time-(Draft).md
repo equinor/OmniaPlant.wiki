@@ -72,6 +72,19 @@ The data will be delivered to the customers event hub on the following format.
 * Registered as customer with a customerID
 
 #### Set stream destination
+The stream destination is where the timeseries event data will be sent to. 
+A single stream destination can be set for each customer.
+Azure Event Hub is the only type of destination supported.
+
+##### Steps
+The stream destination is set using the endpoint:
+```
+POST /streaming/destination
+```
+With a request body:
+```
+{ "connectionString": "<connection-string-to-event-hub>" }
+```
 
 #### Create real time subscription
 
