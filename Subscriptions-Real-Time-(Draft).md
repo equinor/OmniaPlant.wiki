@@ -3,12 +3,14 @@ Real time streaming provides a way for consuming applications to subscribe to re
 
 Before streaming can commence the customer must first use the SetRealTimeDestination (`/streaming/destination`) endpoint to register their Event Hub connection string. This connection string must contain a write policy which will permit the real-time routing function to write the data points to this hub. After the destination hub is set, data will be delivered in real-time to the customer hub.
 
+***
+
 ### Authorization
 Customers will need a Subscriptions.Write permission to create real-time subscriptions. A service principal with the required permissions will be delivered by the Plant Team during on-boarding.
 
 ###  Data Formats
-#### Create Subscription request body
-When creating a subscription, the user will have to specify a list of timeseries ids for which a subscription should be created.
+~~#### Create Subscription request body
+When creating a subscription, the user will have to specify a list of timeseries ids for which a subscription should be created.~~
 
 ```
 [
@@ -94,14 +96,14 @@ A subscription is made using the endpoint:
 ```
 POST /streaming/subscriptions
 ```
-With request body:
+The timeseries which subscriptions should be created for should be specified with their ids in the request body as follows:
 ```
 [
     {
-        "id": "<timeseriesID-1>"
+        "id": "4ec07552-7334-47f8-ac9f-666e65304b1a"
     },
     {
-        "id": "<timeseriesID-2>"
+        "id": "ebe027bd-38d1-40ee-adeb-3e275b073d5d"
     }
 ]
 ```
