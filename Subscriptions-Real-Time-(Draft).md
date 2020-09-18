@@ -1,32 +1,68 @@
 ### General
 Real time streaming provides a way for consuming applications to subscribe to real time streams of IMS timeseries data for specified tags.
 
-Before streaming can commence the customer must first use the SetRealTimeDestination (`/streaming/destination`) endpoint to register their Event Hub connection string. This connection string must contain a write policy which will permit the real-time routing function to write the data points to this hub. After the destination hub is set, data will be delivered in real-time to the customer hub.
+The subscriptions, which the users create for themselves using the Timeseries API, are stored in an Azure table storage.
 
-***
+Every time new timeseries data is transmitted from the IMS systems, a routing function will identify the customers with registered subscriptions to the timeseries in question. Next, it will forward the event to their respective destination hubs using the connection strings are registered for the customers.
 
-### Authorization
-Customers will need a Subscriptions.Write permission to create real-time subscriptions. A service principal with the required permissions will be delivered by the Plant Team during on-boarding.
+Then, by listening to their destination hub, the users are able to receive, process and react to new timeseries data in real time.
 
-###  Data Formats
-~~#### Create Subscription request body
-When creating a subscription, the user will have to specify a list of timeseries ids for which a subscription should be created.~~
+#### Overview of real time subscription architecture
 
+[ ![Streaming Architecture](https://github.com/equinor/OmniaPlant/blob/master/.attachments/streaming-architecture-simple-link.PNG) ](https://github.com/equinor/OmniaPlant/blob/master/.attachments/streaming-architecture-simple.png?raw=true)
+![]()
+
+### Setup
+
+#### Prerequisites
+* Customers will need a Subscriptions.Write permission to create real-time subscriptions. A service principal with the required permissions will be delivered by the Plant Team during on-boarding.
+* Customers will need an Azure Event Hub to serve as their destination hub for the stream data.
+* Customers will need an Azure Blog storage container for their receiver application.
+
+#### Setting stream destination
+The stream destination is where the timeseries event data will be sent to. 
+A single stream destination can be set for each customer.
+Currently, Azure Event Hubs is the only type of destination supported.
+
+The stream destination is set for the user's customer instance using the endpoint
+```http
+POST /streaming/destination
 ```
+with request body
+```json
+{
+    "connectionString": "<connection-string-to-event-hub-with-write-access>"
+}
+```
+
+#### Subscribing to timeseries
+
+A real-time subscription is created using the endpoint
+```http
+POST /streaming/subscriptions
+```
+The timeseries which subscriptions should be created for should be specified with their ids in the request body as follows:
+```json
 [
     {
         "id": "4ec07552-7334-47f8-ac9f-666e65304b1a"
     },
     {
         "id": "ebe027bd-38d1-40ee-adeb-3e275b073d5d"
-    }
+    },
+    ...
 ]
 ```
 
-#### Event hub output data
-The data will be delivered to the customers event hub on the following format.
+### Listening to real-time stream data
 
-```
+In the [Azure documentation](https://docs.microsoft.com/en-us/azure/event-hubs/event-hubs-dotnet-standard-getstarted-send), sample code for implementing Event Hub listeners is provided in several popular programming languages, including C# (.NET), Python and Java.
+
+As described in the documentation, the user should provide an Azure Blob storage container for the receiver application to store checkpoints so that it continues "where it left off" when restarted. 
+
+The data will be delivered to the destination event hubs in the following format:
+
+```json
 {
     "data": {
         "items": [
@@ -66,46 +102,21 @@ The data will be delivered to the customers event hub on the following format.
 }
 ```
 
-### Setup
-<Describe>
+In Python, the following event handler will retrieve and print the timeseries values included in the events received by the listener.
 
-#### Prerequisites
-* Azure Event Hub
-* Registered as customer with a customerID
+```python 
+...
 
-#### Set stream destination
-The stream destination is where the timeseries event data will be sent to. 
-A single stream destination can be set for each customer.
-Azure Event Hub is the only type of destination supported.
-
-##### Steps
-The stream destination is set using the endpoint:
+import pandas as pd
+async def on_event(partition_context, event):
+    event_data = event.body_as_json()['data']['items']
+    print(f'New event from partition {partition_context.partition_id}')
+    for data_item in event_data:
+        tag_id = data_item['id']
+        datapoints = data_item['datapoints']
+        df = pd.DataFrame(datapoints)
+        print(f'Received data item from tag {tag_id}:')
+        print(df)
+    print()
+    await partition_context.update_checkpoint(event)
 ```
-POST /streaming/destination
-```
-With request body:
-```
-{ "connectionString": "<connection-string-to-event-hub>" }
-```
-
-#### Create real time subscription
-<Intro>
-
-##### Steps
-A subscription is made using the endpoint:
-```
-POST /streaming/subscriptions
-```
-The timeseries which subscriptions should be created for should be specified with their ids in the request body as follows:
-```
-[
-    {
-        "id": "4ec07552-7334-47f8-ac9f-666e65304b1a"
-    },
-    {
-        "id": "ebe027bd-38d1-40ee-adeb-3e275b073d5d"
-    }
-]
-```
-
-### Get stream data from event hub
