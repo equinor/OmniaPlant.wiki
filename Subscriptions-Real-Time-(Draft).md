@@ -12,7 +12,7 @@ Then, by listening to their destination hub, the users are able to receive, proc
 [ ![Streaming Architecture](https://github.com/equinor/OmniaPlant/blob/master/.attachments/streaming-architecture-simple-link.PNG) ](https://github.com/equinor/OmniaPlant/blob/master/.attachments/streaming-architecture-simple.png?raw=true)
 ![]()
 
-### Setup
+### Usage
 
 #### Prerequisites
 * Customers will need a Subscriptions.Write permission to create real-time subscriptions. A service principal with the required permissions will be delivered by the Plant Team during on-boarding.
