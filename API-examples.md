@@ -480,3 +480,73 @@ Content-Type: application/json; charset=utf-8
   }
 ]
 ```
+
+## Streaming Subscriptions
+
+### Retrieve all streaming subscriptions registered to your customer instance
+```http
+GET /plant/timeseries/{version}/streaming/subscriptions HTTP/1.1
+Host: {host}
+Connection: keep-alive
+Authorization: Bearer {accessToken}
+```
+
+Response:
+
+```json
+[
+    {
+        "id": "27d99202-c273-4d49-b3b5-9d03176d0078"
+    },
+    {
+        "id": "672088f6-412d-41f6-b1fb-b2050baaed76"
+    },
+    {
+        "id": "764fbd7d-18a1-4780-a81a-25da73e6b3ca"
+    },
+    {
+        "id": "dfdefc98-1ae4-428b-a6d7-55656cc54033"
+    }
+]
+```
+
+### Create streaming subscription to two timeseries tags for your customer instance
+```http
+POST /plant/timeseries/{version}/streaming/subscriptions HTTP/1.1
+Host: {host}
+Connection: keep-alive
+Authorization: Bearer {accessToken}
+```
+
+```json
+[
+    {
+        "id": "4ec07552-7334-47f8-ac9f-666e65304b1a"
+    },
+    {
+        "id": "ebe027bd-38d1-40ee-adeb-3e275b073d5d"
+    }
+]
+```
+
+### Delete timeseries subscription for your customer instance
+```http
+DELETE /plant/timeseries/{version}/streaming/subscriptions/{id} HTTP/1.1
+Host: {host}
+Connection: keep-alive
+Authorization: Bearer {accessToken}
+```
+
+### Set Event Hub streaming destination for your customer instance
+```http
+POST /plant/timeseries/{version}/streaming/destination HTTP/1.1
+Host: {host}
+Connection: keep-alive
+Authorization: Bearer {accessToken}
+```
+
+```json
+{
+    "connectionString": "Endpoint=sb://{EventHubNameSpace}.servicebus.windows.net/;SharedAccessKeyName={SharedAccessKeyName};SharedAccessKey={SharedAccessKey};EntityPath={EventHubName}"
+}
+```
