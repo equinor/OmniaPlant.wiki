@@ -63,3 +63,16 @@ The data will be delivered to the customers event hub on the following format.
     "schema":"equinor/plant/schemas/ingest/datapoints_v2"
 }
 ```
+
+### Setup
+<Describe>
+
+#### Prerequisites
+* Azure Event Hub
+* Registered as customer with a customerID
+
+#### Set stream destination
+
+#### Create real time subscription
+
+### Get stream data from event hub
