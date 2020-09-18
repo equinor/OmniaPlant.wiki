@@ -7,7 +7,7 @@ Every time new timeseries data is transmitted from the IMS systems, a routing fu
 
 Then, by listening to their destination hub, the users are able to receive, process and react to new timeseries data in real time.
 
-#### Overview of real time subscription architecture
+#### Overview of real time streaming architecture
 
 [ ![Streaming Architecture](https://github.com/equinor/OmniaPlant/blob/master/.attachments/streaming-architecture-simple-link.PNG) ](https://github.com/equinor/OmniaPlant/blob/master/.attachments/streaming-architecture-simple.png?raw=true)
 ![]()
