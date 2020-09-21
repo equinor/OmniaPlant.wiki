@@ -9,8 +9,8 @@ Here is how you can reach out to the team:
 
 * Send an e-mail to fg_IT.OMNIA.Plant.Team@equinor.com - If it is a bug, please include a description of the bug, a trace id (if relevant), how to reproduce, expected behavior, screenshots and something about urgency based on your usage. 
 
-**2020.09.18 1830 -**<br/>
-Reduced performance due to issues with one of the nodes in TSDB cluster. Being investigated<br/>
+**2020.09.18 1830 - 2020.09.21 1200** *closed*<br/>
+Reduced performance due to issues with one of the nodes in TSDB cluster.<br/>
 
 **2020.09.03 - 2020.09.03** *closed*<br/>
 Timeseries DB TEST will be upgraded. Timeseries API BETA performance may be reduced during some periods of day.<br/>
