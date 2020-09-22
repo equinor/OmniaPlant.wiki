@@ -7,8 +7,8 @@ The users register the timeseries ids of their desired subscriptions, as well as
 
 #### Prerequisites
 * Customers will need a Subscriptions.Write permission to create real-time subscriptions. A client with the required permissions will be delivered by the Plant Team during on-boarding.
-* Customers will need an Azure Event Hub to serve as their destination message brokers for the stream data.
-* Customers will need an Azure Blob storage container for their listener application to store stream checkpoints.
+* Customers will need an Azure Event Hub to serve as their destination message brokers for the stream data. If the customer does not have access to an Azure subscription for hosting the Event Hub, this can be delivered by the Plant Team during on-boarding.
+* Customers will need an Azure Blob storage container for their listener application to store stream checkpoints. As for the Event Hub, this can be set up by the Plant Team during on-boarding if needed.
 
 #### Setting stream destination
 The stream destination is where the timeseries event data will be sent to. 
