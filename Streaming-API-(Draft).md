@@ -129,3 +129,24 @@ Every time new timeseries data is transmitted to the common ingestion hub, be it
 
 [ ![Streaming Architecture](https://github.com/equinor/OmniaPlant/blob/master/.attachments/streaming-architecture-simple-link.PNG) ](https://github.com/equinor/OmniaPlant/blob/master/.attachments/streaming-architecture-simple.png?raw=true)
 ![]()
+
+### Service failure modes
+
+There are four potential failure modes that would put the streaming to a halt. An important question is to what extent the "lost" streaming data will be sent to the user after service recovery.
+
+#### Listening application failure
+
+Should the user's listening application (i.e. the service that pulls data from the destination Event Hub) fail, the retention policy of the Event Hub (1-7 days, as specified by customer) ensures that historic streaming data from this period will be accessible to the listening application when it restarts.
+
+#### Data transmission failure to customer's Event Hub
+
+Azure Event Hubs has a built-in retry functionality to ensure that unsuccessful transmissions will not get lost.
+However, if the transmission of an event continues to fail, due to for instance the customer Event Hub being offline, or the connection string having expired, there is currently no mechanism for resending the data at later time.
+
+#### Routing function failure
+
+If the routing function responsible for forwarding the events to customers fails, the retention policy of the common ingestion hub ensures that data from the last 7 days will be streamed to customers as soon as the routing function is running again.
+
+#### Common ingestion hub failure
+
+We expect this failure to not occur given Azure's service-level agreement.
