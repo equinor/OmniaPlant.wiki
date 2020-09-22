@@ -1,7 +1,11 @@
 ### General
 The Streaming API provides an interface for consuming applications to subscribe to real-time streams timeseries data for specified tags.
 
-The users register the timeseries ids of their desired subscriptions, as well as the connection string to a message broker to which the streaming data will be delivered. Then, by listening to their specified destination message brokers, the users are able to receive, process and react to new timeseries data in real time.
+The API is a supplement to the Omnia Timeseries API. Customer need to use the Omnia Timeseries API to find the timeseries IDs they want to subscribe to, as well as the corresponding metadata.
+
+In order to enable the data stream, the users are required to set a connection string to an Azure Event Hub (with write access) to which the streaming data will be delivered. 
+
+By listening to this (which can be implemented without much effort in various popular programming languages, see [below](#-listening-to-destination-event-hub)), the users are able to receive, process and react to new timeseries data in real time.
 
 ### Usage
 
@@ -32,7 +36,7 @@ A real-time subscription is created using the endpoint
 ```http
 POST /streaming/subscriptions
 ```
-The timeseries which subscriptions should be created for should be specified with their ids in the request body as follows:
+The timeseries which subscriptions should be created for should be specified with their IDs in the request body as follows:
 ```jsonc
 [
     {
@@ -45,7 +49,7 @@ The timeseries which subscriptions should be created for should be specified wit
 ]
 ```
 
-#### Listening to real-time stream data from destination Event Hub
+#### Listening to destination Event Hub
 
 In the [Azure documentation](https://docs.microsoft.com/en-us/azure/event-hubs/event-hubs-dotnet-standard-getstarted-send), sample code for implementing Event Hub listeners is provided in several popular programming languages, including C# (.NET), Python and Java.
 
