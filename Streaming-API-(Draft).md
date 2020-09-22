@@ -1,28 +1,19 @@
 ### General
-Real time streaming provides a way for consuming applications to subscribe to real time streams of IMS timeseries data for specified tags.
+The Streaming API provides an interface for consuming applications to subscribe to real-time streams timeseries data for specified tags.
 
-The subscriptions, which the users create for themselves using the Timeseries API, are stored in an Azure table storage.
-
-Every time new timeseries data is transmitted from the IMS systems, a routing function will identify the customers with registered subscriptions to the timeseries in question. Next, it will forward the event to their respective destination hubs using the connection strings are registered for the customers.
-
-Then, by listening to their destination hub, the users are able to receive, process and react to new timeseries data in real time.
-
-#### Overview of real time streaming architecture
-
-[ ![Streaming Architecture](https://github.com/equinor/OmniaPlant/blob/master/.attachments/streaming-architecture-simple-link.PNG) ](https://github.com/equinor/OmniaPlant/blob/master/.attachments/streaming-architecture-simple.png?raw=true)
-![]()
+The users register the timeseries ids of their desired subscriptions, as well as the connection string to a message broker to which the streaming data will be delivered. Then, by listening to their specified destination message brokers, the users are able to receive, process and react to new timeseries data in real time.
 
 ### Usage
 
 #### Prerequisites
 * Customers will need a Subscriptions.Write permission to create real-time subscriptions. A client with the required permissions will be delivered by the Plant Team during on-boarding.
-* Customers will need an Azure Event Hub to serve as their destination hub for the stream data.
-* Customers will need an Azure Blob storage container for their receiver application.
+* Customers will need an Azure Event Hub to serve as their destination message brokers for the stream data.
+* Customers will need an Azure Blob storage container for their listener application to store stream checkpoints.
 
 #### Setting stream destination
 The stream destination is where the timeseries event data will be sent to. 
 A single stream destination can be set for each customer.
-Currently, Azure Event Hubs is the only type of destination supported.
+Currently, Azure Event Hubs is the only type of destination message broker supported.
 
 The stream destination is set for the user's customer instance using the endpoint
 ```http
@@ -31,7 +22,7 @@ POST /streaming/destination
 with request body
 ```json
 {
-    "connectionString": "<connection-string-to-event-hub-with-write-access>"
+    "connectionString": "<connection-string-to-destination-event-hub-with-write-access>"
 }
 ```
 
@@ -54,13 +45,13 @@ The timeseries which subscriptions should be created for should be specified wit
 ]
 ```
 
-#### Listening to real-time stream data
+#### Listening to real-time stream data from destination Event Hub
 
 In the [Azure documentation](https://docs.microsoft.com/en-us/azure/event-hubs/event-hubs-dotnet-standard-getstarted-send), sample code for implementing Event Hub listeners is provided in several popular programming languages, including C# (.NET), Python and Java.
 
 As described in the documentation, the user should provide an Azure Blob storage container for the receiver application to store checkpoints so that it continues "where it left off" when restarted. 
 
-The data will be delivered to the destination event hubs in the following format:
+The data will be delivered to the destination message brokers in the following format:
 
 ```json
 {
@@ -120,3 +111,12 @@ async def on_event(partition_context, event):
     print()
     await partition_context.update_checkpoint(event)
 ```
+
+### Technical overview
+
+The subscriptions, which the users create for themselves using the Timeseries API, are stored in a cloud-hosted database.
+
+Every time new timeseries data is transmitted to the common ingestion hub, be it from IMS systems or from third party data sources, a routing function will identify the customers with registered subscriptions to the timeseries in question. Next, it will forward the event to their respective destination message brokers (Azure Event Hubs) using the connection strings are registered for the customers.
+
+[ ![Streaming Architecture](https://github.com/equinor/OmniaPlant/blob/master/.attachments/streaming-architecture-simple-link.PNG) ](https://github.com/equinor/OmniaPlant/blob/master/.attachments/streaming-architecture-simple.png?raw=true)
+![]()
