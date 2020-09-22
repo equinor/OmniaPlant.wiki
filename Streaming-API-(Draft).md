@@ -15,7 +15,7 @@ Then, by listening to their destination hub, the users are able to receive, proc
 ### Usage
 
 #### Prerequisites
-* Customers will need a Subscriptions.Write permission to create real-time subscriptions. A service principal with the required permissions will be delivered by the Plant Team during on-boarding.
+* Customers will need a Subscriptions.Write permission to create real-time subscriptions. A client with the required permissions will be delivered by the Plant Team during on-boarding.
 * Customers will need an Azure Event Hub to serve as their destination hub for the stream data.
 * Customers will need an Azure Blob storage container for their receiver application.
 
