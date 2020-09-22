@@ -5,21 +5,20 @@ The API is a supplement to the Omnia Timeseries API. Customer need to use the Om
 
 In order to enable the data streaming, the users are required to register (through the API) a connection string (with write access) to a designated Azure Event Hub to which the streaming data will be delivered. 
 
-Then, by listening to this (which can be implemented without much effort in various popular programming languages, see [below](#-listening-to-destination-event-hub)), the users are able to receive, process and react to new timeseries data.
+Then, by listening to this (which can be implemented without much effort in various popular programming languages, see [below](#-listening-to-destination-event-hub)), the users will be able to receive, process and react to new timeseries data.
 
-Note that the streaming solely consists of live data, i.e. historical timeseries data will not be sent to the customer's stream destination Event Hub. For this functionality, the user is referred to the [Omnia Timeseries API](https://github.com/equinor/OmniaPlant/wiki/Timeseries-Data). However, data that has already been delivered to the customer's specified Event Hub, will be available for a certain number of days according to the Event Hub's retention policy. This means that, even if a the user's listener application was inactive at some given time with streaming activity, it will be able to "catch up" to recent event history when restarted.
+Note that the streaming solely consists of live data, meaning that historical timeseries data will not be sent to the customer's stream destination Event Hub. For such a service, the user is referred to the [Omnia Timeseries API](https://github.com/equinor/OmniaPlant/wiki/Timeseries-Data). However, data that has already been delivered to the customer's specified Event Hub, will be available for a certain number of days according to the Event Hub's retention policy. This means that, even if the user's listener application was inactive at some given time with streaming activity, it will be able to "catch up" to the recent event history when restarted.
 
 ### Usage
 
 #### Prerequisites
 * Customers will need a Subscriptions.Write permission to create subscriptions. A client with the required permissions will be delivered by the Plant Team during on-boarding.
-* Customers will need an Azure Event Hub to serve as their destination message brokers for the stream data. If the customer does not have access to an Azure subscription for hosting the Event Hub, this can be delivered by the Plant Team during on-boarding. With regards to the Event Hub configuration, the recommended settings is to use 1 throughput unit (TU), 32 partitions and having auto-scaling enabled.
+* Customers will need an Azure Event Hub to serve as their message broker for the incoming stream data. If the customer does not have access to an Azure subscription for hosting the Event Hub, this can be delivered by the Plant Team during on-boarding. With regards to the Event Hub configuration, the recommended settings is to use 1 throughput unit (TU), 32 partitions and having auto-scaling enabled.
 * Customers will need an Azure Blob storage container for their listener application to store stream checkpoints. As for the Event Hub, this can be set up by the Plant Team during on-boarding if needed.
 
 #### Setting stream destination
-The stream destination is where the timeseries event data will be sent to. 
-A single stream destination can be set for each customer.
-Currently, Azure Event Hubs is the only type of destination message broker supported.
+The stream destination is where the timeseries event data (that has been subscribed to) will be sent to. 
+A single stream destination must be set for each customer. Currently, Azure Event Hubs is the only type of message broker supported.
 
 The stream destination is set for the user's customer instance using the endpoint
 ```http
@@ -38,7 +37,7 @@ A subscription is created using the endpoint
 ```http
 POST /streaming/subscriptions
 ```
-The timeseries which subscriptions should be created for should be specified with their IDs in the request body as follows:
+The timeseries IDs that should be subscribed to must be specified in the request body in the following manner:
 ```jsonc
 [
     {
@@ -57,7 +56,7 @@ In the [Azure documentation](https://docs.microsoft.com/en-us/azure/event-hubs/e
 
 As described in the documentation, the user should provide an Azure Blob storage container for the receiver application to store checkpoints so that it continues "where it left off" when restarted. 
 
-The data will be delivered to the destination message brokers in the following format:
+The data will be delivered to the Event Hub in the following format:
 
 ```jsonc
 {
@@ -129,9 +128,11 @@ Depending on the application, the user should implement de-duplication functiona
 
 ### Overview of system architecture
 
-The tag subscriptions, which the users create for themselves using the API, are stored in a cloud-hosted database.
+The time series subscriptions, which the users create for themselves using the Omnia Streaming API, are stored in a cloud-hosted database.
 
-Every time new timeseries data is transmitted to the common ingestion hub, be it from IMS systems or from third party data sources, a routing function will identify the customers with registered subscriptions to the timeseries in question. Next, it will forward the event to their respective destination message brokers using the connection strings that are registered for the customers.
+Every time new timeseries data is transmitted to the common ingestion hub, whether it be from IMS systems or from third party data sources, a routing function will identify the customers with registered subscriptions to the timeseries in question. Based on that, it will forward the event to the customers' respective Event Hubs using the connection strings that are saved for each customer in a cryptographic key storage.
+
+The following (clickable) architecture diagram provides an overview of the data flow:
 
 [ ![Streaming Architecture](https://github.com/equinor/OmniaPlant/blob/master/.attachments/streaming-architecture-simple-link.PNG) ](https://github.com/equinor/OmniaPlant/blob/master/.attachments/streaming-architecture-simple.png?raw=true)
 ![]()
