@@ -7,13 +7,13 @@ In order to enable the data streaming, the users are required to register (throu
 
 Then, by listening to this (which can be implemented without much effort in various popular programming languages, see [below](#-listening-to-destination-event-hub)), the users are able to receive, process and react to new timeseries data.
 
-Note that the streaming solely consists of live data, i.e. historical timeseries data will not be sent to the customer's Event Hub. For this functionality, the user is referred to the [Omnia Timeseries API](https://github.com/equinor/OmniaPlant/wiki/Timeseries-Data).
+Note that the streaming solely consists of live data, i.e. historical timeseries data will not be sent to the customer's stream destination Event Hub. For this functionality, the user is referred to the [Omnia Timeseries API](https://github.com/equinor/OmniaPlant/wiki/Timeseries-Data). However, data that has already been delivered to the customer's specified Event Hub, will be available for a certain number of days according to the Event Hub's retention policy. This means that, even if a the user's listener application was inactive at some given time with streaming activity, it will be able to "catch up" to recent event history when restarted.
 
 ### Usage
 
 #### Prerequisites
 * Customers will need a Subscriptions.Write permission to create subscriptions. A client with the required permissions will be delivered by the Plant Team during on-boarding.
-* Customers will need an Azure Event Hub to serve as their destination message brokers for the stream data. If the customer does not have access to an Azure subscription for hosting the Event Hub, this can be delivered by the Plant Team during on-boarding.
+* Customers will need an Azure Event Hub to serve as their destination message brokers for the stream data. If the customer does not have access to an Azure subscription for hosting the Event Hub, this can be delivered by the Plant Team during on-boarding. With regards to the Event Hub configuration, the recommended settings is to use 1 throughput unit (TU), 32 partitions and having auto-scaling enabled.
 * Customers will need an Azure Blob storage container for their listener application to store stream checkpoints. As for the Event Hub, this can be set up by the Plant Team during on-boarding if needed.
 
 #### Setting stream destination
