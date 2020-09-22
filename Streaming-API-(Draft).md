@@ -5,7 +5,7 @@ The API is a supplement to the Omnia Timeseries API. Customer need to use the Om
 
 In order to enable the data streaming, the users are required to register (through the API) a connection string (with write access) to a designated Azure Event Hub to which the streaming data will be delivered. 
 
-Then, by listening to this (which can be implemented without much effort in various popular programming languages, see [below](#-listening-to-destination-event-hub)), the users will be able to receive, process and react to new timeseries data.
+Then, by listening to this (which can be implemented without much effort in various popular programming languages, see [below](#-listening-to-destination-event-hub)), the users will be able to continuously receive, process and react to new timeseries data.
 
 Note that the streaming solely consists of live data, meaning that historical timeseries data will not be sent to the customer's stream destination Event Hub. For such a service, the user is referred to the [Omnia Timeseries API](https://github.com/equinor/OmniaPlant/wiki/Timeseries-Data). However, data that has already been delivered to the customer's specified Event Hub, will be available for a certain number of days according to the Event Hub's retention policy. This means that, even if the user's listener application was inactive at some given time with streaming activity, it will be able to "catch up" to the recent event history when restarted.
 
