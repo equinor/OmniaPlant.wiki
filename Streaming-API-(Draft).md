@@ -138,7 +138,7 @@ There are four potential failure modes that would put the streaming to a halt. A
 
 Should the user's listening application (i.e. the service that pulls data from the destination Event Hub) fail, the retention policy of the Event Hub (1-7 days, as specified by customer) ensures that historic streaming data from this period will be accessible to the listening application when it restarts.
 
-#### Data transmission failure to customer's Event Hub
+#### Failure of data transmission to customer's Event Hub
 
 Azure Event Hubs has a built-in retry functionality to ensure that unsuccessful transmissions will not get lost.
 However, if the transmission of an event continues to fail, due to for instance the customer Event Hub being offline, or the connection string having expired, there is currently no mechanism for resending the data at later time.
