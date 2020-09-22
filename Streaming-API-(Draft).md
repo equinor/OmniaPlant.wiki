@@ -123,7 +123,7 @@ async def on_event(partition_context, event):
 
 ### Overview of system architecture
 
-The subscriptions, which the users create for themselves using the Timeseries API, are stored in a cloud-hosted database.
+The tag subscriptions, which the users create for themselves using the API, are stored in a cloud-hosted database.
 
 Every time new timeseries data is transmitted to the common ingestion hub, be it from IMS systems or from third party data sources, a routing function will identify the customers with registered subscriptions to the timeseries in question. Next, it will forward the event to their respective destination message brokers using the connection strings that are registered for the customers.
 
