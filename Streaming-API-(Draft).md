@@ -33,7 +33,7 @@ A real-time subscription is created using the endpoint
 POST /streaming/subscriptions
 ```
 The timeseries which subscriptions should be created for should be specified with their ids in the request body as follows:
-```json
+```jsonc
 [
     {
         "id": "4ec07552-7334-47f8-ac9f-666e65304b1a"
@@ -41,7 +41,7 @@ The timeseries which subscriptions should be created for should be specified wit
     {
         "id": "ebe027bd-38d1-40ee-adeb-3e275b073d5d"
     },
-    ...
+    // ...
 ]
 ```
 
@@ -53,7 +53,7 @@ As described in the documentation, the user should provide an Azure Blob storage
 
 The data will be delivered to the destination message brokers in the following format:
 
-```json
+```jsonc
 {
     "data": {
         "items": [
@@ -70,6 +70,7 @@ The data will be delivered to the destination message brokers in the following f
                         "value": 124.6,
                         "status": 192
                     }
+                    // ...
                 ]
             },
             {
@@ -84,9 +85,11 @@ The data will be delivered to the destination message brokers in the following f
                         "time": "2018-11-30T10:01:00.000Z",
                         "value": 224.6,
                         "status": 192
-                    }
+                    },
+                    // ...
                 ]
-            }
+            },
+            // ...
         ]
     },
     "schema":"equinor/plant/schemas/ingest/datapoints_v2"
