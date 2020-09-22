@@ -1,16 +1,16 @@
 ### General
-The Streaming API provides an interface for consuming applications to subscribe to real-time streams timeseries data for specified tags.
+The Streaming API provides an interface for consuming applications to subscribe to timeseries streams for specified tags.
 
 The API is a supplement to the Omnia Timeseries API. Customer need to use the Omnia Timeseries API to find the timeseries IDs they want to subscribe to, as well as the corresponding metadata.
 
 In order to enable the data stream, the users are required to set a connection string to an Azure Event Hub (with write access) to which the streaming data will be delivered. 
 
-By listening to this (which can be implemented without much effort in various popular programming languages, see [below](#-listening-to-destination-event-hub)), the users are able to receive, process and react to new timeseries data in real time.
+By listening to this (which can be implemented without much effort in various popular programming languages, see [below](#-listening-to-destination-event-hub)), the users are able to receive, process and react to new timeseries data.
 
 ### Usage
 
 #### Prerequisites
-* Customers will need a Subscriptions.Write permission to create real-time subscriptions. A client with the required permissions will be delivered by the Plant Team during on-boarding.
+* Customers will need a Subscriptions.Write permission to create subscriptions. A client with the required permissions will be delivered by the Plant Team during on-boarding.
 * Customers will need an Azure Event Hub to serve as their destination message brokers for the stream data. If the customer does not have access to an Azure subscription for hosting the Event Hub, this can be delivered by the Plant Team during on-boarding.
 * Customers will need an Azure Blob storage container for their listener application to store stream checkpoints. As for the Event Hub, this can be set up by the Plant Team during on-boarding if needed.
 
@@ -32,7 +32,7 @@ with request body
 
 #### Subscribing to timeseries
 
-A real-time subscription is created using the endpoint
+A subscription is created using the endpoint
 ```http
 POST /streaming/subscriptions
 ```
