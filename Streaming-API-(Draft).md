@@ -7,7 +7,7 @@ In order to enable the data streaming, the users are required to register (throu
 
 Then, by listening to this (which can be implemented without much effort in various popular programming languages, see [below](#-listening-to-destination-event-hub)), the users will be able to continuously receive, process and react to new timeseries data.
 
-Note that the streaming solely consists of live data, meaning that historical timeseries data will not be sent to the customer's stream destination Event Hub. For such a service, the user is referred to the [Omnia Timeseries API](https://github.com/equinor/OmniaPlant/wiki/Timeseries-Data). However, data that has already been delivered to the customer's specified Event Hub, will be available for a certain number of days according to the Event Hub's retention policy. This means that, even if the user's listener application was inactive at some given time with streaming activity, it will be able to "catch up" to the recent event history when restarted.
+Note that the streaming solely consists of live data, meaning that historical timeseries data will not be sent to the customer's stream destination Event Hub. For such a service, the user is referred to the [Omnia Timeseries API](https://github.com/equinor/OmniaPlant/wiki/Timeseries-Data), which allows for historical data queries.
 
 ### Usage
 
@@ -143,7 +143,7 @@ There are four potential failure modes that would put the streaming to a halt. A
 
 #### Listening application failure
 
-Should the user's listening application (i.e. the service that pulls data from the user's destination Event Hub) fail, the retention policy of the Event Hub (1-7 days, as specified by customer when creating the Event Hub) ensures that historic streaming data from this period will be accessible to the listening application as soon as it restarts.
+Should the user's listening application (i.e. the service that pulls data from the user's destination Event Hub) fail, the retention policy of the Event Hub (1-7 days, as specified by customer when creating the Event Hub) ensures that historic streaming data from this period will be accessible to the listening application as soon as it restarts. This means that, even if the user's listener application was inactive at some given time with streaming activity, it will be able to "catch up" to the events it missed out on.
 
 #### Failure of data transmission to customer's Event Hub
 
