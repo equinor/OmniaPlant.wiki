@@ -112,7 +112,7 @@ async def on_event(partition_context, event):
     await partition_context.update_checkpoint(event)
 ```
 
-### Technical overview
+### Overview of system architecture
 
 The subscriptions, which the users create for themselves using the Timeseries API, are stored in a cloud-hosted database.
 
