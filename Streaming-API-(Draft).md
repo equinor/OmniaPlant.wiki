@@ -121,6 +121,12 @@ async def on_event(partition_context, event):
     await partition_context.update_checkpoint(event)
 ```
 
+#### Note on duplicates
+
+Duplicates, originating for instance from the IMS exporter, may easily appear on the common ingestion hub and thus, in the end, end up in the user's listening service.
+
+Depending on the application, the user should implement de-duplication functionality as a part of their listening application to handle this.
+
 ### Overview of system architecture
 
 The tag subscriptions, which the users create for themselves using the API, are stored in a cloud-hosted database.
@@ -132,11 +138,11 @@ Every time new timeseries data is transmitted to the common ingestion hub, be it
 
 ### Service failure modes
 
-There are four potential failure modes that would put the streaming to a halt. An important question is to what extent the "lost" streaming data will be sent to the user after service recovery.
+There are four potential failure modes that would put the streaming to a halt. An important question is to what extent the streaming data that is missed out on during the downtime period will be sent to the user after service recovery, so that it is not lost.
 
 #### Listening application failure
 
-Should the user's listening application (i.e. the service that pulls data from the destination Event Hub) fail, the retention policy of the Event Hub (1-7 days, as specified by customer) ensures that historic streaming data from this period will be accessible to the listening application when it restarts.
+Should the user's listening application (i.e. the service that pulls data from the user's destination Event Hub) fail, the retention policy of the Event Hub (1-7 days, as specified by customer when creating the Event Hub) ensures that historic streaming data from this period will be accessible to the listening application as soon as it restarts.
 
 #### Failure of data transmission to customer's Event Hub
 
