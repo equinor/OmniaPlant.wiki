@@ -1,11 +1,13 @@
 ### General
-The Streaming API provides an interface for consuming applications to subscribe to timeseries streams for specified tags.
+The Omnia Streaming API provides an interface for consuming applications to subscribe to timeseries streams for specified tags.
 
 The API is a supplement to the Omnia Timeseries API. Customer need to use the Omnia Timeseries API to find the timeseries IDs they want to subscribe to, as well as the corresponding metadata.
 
-In order to enable the data stream, the users are required to set a connection string to an Azure Event Hub (with write access) to which the streaming data will be delivered. 
+In order to enable the data streaming, the users are required to register (through the API) a connection string (with write access) to a designated Azure Event Hub to which the streaming data will be delivered. 
 
-By listening to this (which can be implemented without much effort in various popular programming languages, see [below](#-listening-to-destination-event-hub)), the users are able to receive, process and react to new timeseries data.
+Then, by listening to this (which can be implemented without much effort in various popular programming languages, see [below](#-listening-to-destination-event-hub)), the users are able to receive, process and react to new timeseries data.
+
+Note that the streaming solely consists of live data, i.e. historical timeseries data will not be sent to the customer's Event Hub. For this functionality, the user is referred to the [Omnia Timeseries API](https://github.com/equinor/OmniaPlant/wiki/Timeseries-Data).
 
 ### Usage
 
