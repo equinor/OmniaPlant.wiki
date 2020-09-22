@@ -22,7 +22,7 @@ POST /streaming/destination
 with request body
 ```json
 {
-    "connectionString": "<connection-string-to-destination-event-hub-with-write-access>"
+    "connectionString": "Endpoint=sb://<FQDN>/;SharedAccessKeyName=<KeyName>;SharedAccessKey=<KeyValue>;EntityPath=<EventhubName>"
 }
 ```
 
