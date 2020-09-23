@@ -126,6 +126,10 @@ Duplicates, originating for instance from the IMS exporter, may easily appear on
 
 Depending on the application, the user should implement de-duplication functionality as a part of their listening application to handle this.
 
+#### Note on encryption
+
+Azure Event Hubs requires the use of TLS at all times. This ensure the safety and security of data streamed to the user.
+
 ### Overview of system architecture
 
 The time series subscriptions, which the users create for themselves using the Omnia Streaming API, are stored in a cloud-hosted database.
