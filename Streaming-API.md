@@ -143,7 +143,7 @@ The following (clickable) architecture diagram provides an overview of the data 
 
 ### Service failure modes
 
-There are four potential failure modes that would put the streaming to a halt. An important question is to what extent the streaming data that is missed out on during the downtime period will be sent to the user after service recovery, so that it is not lost.
+There are three potential failure modes that would put the streaming to a halt. An important question is to what extent the streaming data that is missed out on during the downtime period will be sent to the user after service recovery, so that it is not lost.
 
 #### Listening application failure
 
