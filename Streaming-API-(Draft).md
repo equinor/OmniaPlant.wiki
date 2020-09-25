@@ -134,7 +134,7 @@ Azure Event Hubs requires the use of TLS at all times. This ensure the safety an
 
 The time series subscriptions, which the users create for themselves using the Omnia Streaming API, are stored in a cloud-hosted database.
 
-Every time new timeseries data is transmitted to the common ingestion hub, whether it be from IMS systems or from third party data sources, a routing function will identify the customers with registered subscriptions to the timeseries in question. Based on that, it will forward the event to the customers' respective Event Hubs using the connection strings that are saved for each customer in a cryptographic key storage.
+Every time new timeseries data is transmitted to the common ingestion hub, whether it be from Historians or from third-party data sources, a routing function will identify the customers with registered subscriptions to the timeseries in question. Based on that, it will forward the event to the customers' respective Event Hubs using the connection strings that are saved for each customer in a cryptographic key storage.
 
 The following (clickable) architecture diagram provides an overview of the data flow:
 
@@ -157,7 +157,3 @@ However, if the transmission of an event continues to fail, due to for instance 
 #### Routing function failure
 
 If the routing function responsible for forwarding the events to customers fails, the retention policy of the common ingestion hub ensures that data from the last 7 days will be streamed to customers as soon as the routing function is running again.
-
-#### Common ingestion hub failure
-
-We expect this failure to not occur given Azure's service-level agreement.
