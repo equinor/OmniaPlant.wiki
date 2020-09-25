@@ -12,7 +12,7 @@ Note that the streaming solely consists of live data, meaning that historical ti
 ### Usage
 
 #### Prerequisites
-* Customers will need a Subscriptions.Write permission to create subscriptions. A client with the required permissions will be delivered by the Plant Team during on-boarding.
+* Customers will need a Timeseries.Read permission to create subscriptions. A client with the required permissions will be delivered by the Plant Team during on-boarding.
 * Customers will need an Azure Event Hub to serve as their message broker for the incoming stream data. If the customer does not have access to an Azure subscription for hosting the Event Hub, this can be delivered by the Plant Team during on-boarding. With regards to the Event Hub configuration, the recommended settings is to use 1 throughput unit (TU), 32 partitions and having auto-scaling enabled.
 * Customers will need an Azure Blob storage container for their listener application to store stream checkpoints. As for the Event Hub, this can be set up by the Plant Team during on-boarding if needed.
 
