@@ -5,7 +5,7 @@ Here is how you can reach out to the team:
 
 * First, check frequently asked questions: https://github.com/equinor/OmniaPlant/wiki/FAQ
 
-* Equinor, use Services@Equinor, CI: OMNIA INDUSTRIAL IOT PLATFORM
+* Equinor, use Services@Equinor, Application "OMNIA INDUSTRIAL IOT PLATFORM"
 
 * Externals, create new issues at https://github.com/equinor/OmniaPlant/issues - here you find two templates: 1) Bug report and 2) Improvement proposal.
 
