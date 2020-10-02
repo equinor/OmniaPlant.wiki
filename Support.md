@@ -9,8 +9,8 @@ Here is how you can reach out to the team:
 
 * Send an e-mail to fg_IT.OMNIA.Plant.Team@equinor.com - If it is a bug, please include a description of the bug, a trace id (if relevant), how to reproduce, expected behavior, screenshots and something about urgency based on your usage. 
 
-**2020.09.30-**<br/>
-Dataflow issues from Peregrino.<br/>
+**2020.09.29-**<br/>
+Dataflow issues from Peregrino, this is du to communication issues on asset.<br/>
 
 **2020.09.23 1500 - 2020.09.25** *closed*<br/>
 Dataflow Johan Sverdrup randomly interrupted due to issues in data pipelines on plant.<br/>
