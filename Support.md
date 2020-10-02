@@ -11,7 +11,7 @@ Here is how you can reach out to the team:
 
 ## Operational status 
 **2020.09.29-**<br/>
-Dataflow from Peregrino interrupted, this is du to communication issues on asset.<br/>
+Dataflow from Peregrino interrupted, this is due to communication issues on asset.<br/>
 
 **2020.09.23 1500 - 2020.09.25** *closed*<br/>
 Dataflow Johan Sverdrup randomly interrupted due to issues in data pipelines on plant.<br/>
