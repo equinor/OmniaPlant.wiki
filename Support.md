@@ -9,6 +9,7 @@ Here is how you can reach out to the team:
 
 * Send an e-mail to fg_IT.OMNIA.Plant.Team@equinor.com - If it is a bug, please include a description of the bug, a trace id (if relevant), how to reproduce, expected behavior, screenshots and something about urgency based on your usage. 
 
+**Operational status info**<br/>
 **2020.09.29-**<br/>
 Dataflow from Peregrino interrupted, this is du to communication issues on asset.<br/>
 
