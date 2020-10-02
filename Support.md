@@ -5,7 +5,9 @@ Here is how you can reach out to the team:
 
 * First, check frequently asked questions: https://github.com/equinor/OmniaPlant/wiki/FAQ
 
-* Create new issues at https://github.com/equinor/OmniaPlant/issues - here you find two templates: 1) Bug report and 2) Improvement proposal.
+* Equinor, use Services@Equinor, CI: OMNIA INDUSTRIAL IOT PLATFORM
+
+* Externals, create new issues at https://github.com/equinor/OmniaPlant/issues - here you find two templates: 1) Bug report and 2) Improvement proposal.
 
 * Send an e-mail to fg_IT.OMNIA.Plant.Team@equinor.com - If it is a bug, please include a description of the bug, a trace id (if relevant), how to reproduce, expected behavior, screenshots and something about urgency based on your usage. 
 
