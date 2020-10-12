@@ -15,7 +15,7 @@ Here is how you can reach out to the team:
 **2020.10.10-**<br/>
 Delay in timeseries data ingest from IMS/Historians.<br/>
 
-**2020.09.29 - 2020.10.05***closed*<br/>
+**2020.09.29 - 2020.10.05** *closed*<br/>
 Dataflow from Peregrino interrupted, this is due to communication issues on asset.<br/>
 
 **2020.09.23 1500 - 2020.09.25** *closed*<br/>
