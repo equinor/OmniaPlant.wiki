@@ -12,7 +12,7 @@ Here is how you can reach out to the team:
 * Send an e-mail to fg_IT.OMNIA.Plant.Team@equinor.com - If it is a bug, please include a description of the bug, a trace id (if relevant), how to reproduce, expected behavior, screenshots and something about urgency based on your usage. 
 
 ## Operational status 
-**2020.10.10 1300 -**<br/>
+**2020.10.10 1300 - 2020.10.12 1200** *closed*<br/>
 Delay in timeseries data ingest from IMS/Historians. Started to catch up 2020.10.11<br/>
 
 **2020.09.29 - 2020.10.05** *closed*<br/>
