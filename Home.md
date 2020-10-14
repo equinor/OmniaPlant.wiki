@@ -17,7 +17,7 @@ The APIs use OAuth 2.0 for authentication and supports both user authentication 
 See [Authentication & Authorization](https://github.com/equinor/OmniaPlant/wiki/Authentication-&-Authorization) for details.
 
 ## Date and time format
-All date and time information (i.e. timestamps) are based on UTC (Universal Time Coordinated) and formatted according to RFC3339 (<https://www.ietf.org/rfc/rfc3339.txt>). The highest precision supported in Omnia Plant Data Platform is 100 nanoseconds (10^-7 s). The format is then "yyyy'-'MM'-'dd'T'HH':'mm':'ss.fffFFFFZ". The API will return the same precision as you find in the data ingested into the platform.
+All date and time information (i.e. timestamps) are based on UTC (Universal Time Coordinated) and formatted according to RFC3339 (<https://www.ietf.org/rfc/rfc3339.txt>). The highest precision supported in OMNIA Industrial IoT Platform is 100 nanoseconds (10^-7 s). The format is then "yyyy'-'MM'-'dd'T'HH':'mm':'ss.fffFFFFZ". The API will return the same precision as you find in the data ingested into the platform.
 
 * If a timeseries only have seconds as the highest precision, the timestamp returned will e.g. be '2019-02-19T15:00:05.000Z'.
 * If a timeseries only have milliseconds (10^-3s) as the highest precision, the timestamp returned will e.g. be '2019-02-19T15:00:05.852Z'
