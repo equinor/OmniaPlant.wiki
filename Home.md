@@ -1,4 +1,4 @@
-# Introduction to the Omnia Plant APIs
+# Introduction to the OMNIA Industrial IoT APIs
 
 The OMNIA Industrial IoT APIs are a set of APIs where developers can access timeseries metadata, data and functionality from Omnia. A timeseries consists of a sequence of data points, such as a heat exchanger having a pressure timeseries that records a data point in units of bar every second.
 
