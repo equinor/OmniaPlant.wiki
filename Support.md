@@ -1,6 +1,6 @@
 # Do you need help?
 
-The Omnia Plant team is available Monday to Friday from 08:00 - 16:00 CEST for support, assistance and advisory.
+The Omnia Industrial IoT team is available Monday to Friday from 08:00 - 16:00 CEST for support, assistance and advisory.
 Here is how you can reach out to the team:
 
 * First, check frequently asked questions: https://github.com/equinor/OmniaPlant/wiki/FAQ
