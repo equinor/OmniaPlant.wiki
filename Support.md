@@ -13,6 +13,9 @@ Here is how you can reach out to the team:
 
 ## Operational status 
 
+**2020.11.08 0800 - 2020.11.09** *closed*<br/>
+One node in timeseries DB not performing as expected, leading to somewhat reduced performance in Timeseries API<br/>
+
 **2020.10.10 1300 - 2020.10.12 1200** *closed*<br/>
 Delay in timeseries data ingest from IMS/Historians. Started to catch up 2020.10.11<br/>
 
