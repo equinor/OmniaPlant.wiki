@@ -13,6 +13,13 @@ Here is how you can reach out to the team:
 
 ## Operational status 
 
+**2021.01.06 0800 -**<br/>
+From some consumers of the Omnia Timeseries API we observe that there are some references to:<br/>
+https://omnia.azure-api.net/plant/timeseries/v1.6<br/> 
+This URL is not “supported”, and should not be used.<br/>
+Please ensure that your code use this URL:<br/>
+https://api.gateway.equinor.com/plant/timeseries/v1.6<br/>
+
 **2020.11.08 0800 - 2020.11.09 0930** *closed*<br/>
 One node in timeseries DB not performing as expected, leading to somewhat reduced performance in Timeseries API<br/>
 
@@ -45,26 +52,4 @@ Dataflow Johan Sverdrup interrupted. <br/>
 
 **2020.06.12 1000 - 2020.06.15 1100** *closed*<br/>
 Stability problem time series backend. Response / service level affected. Solution: Backend scale up <br/>
-
-**2020.06.02 0300 - 2020.06.02 1400** *closed* <br/>
-Lag in dataflow from historian/IMS for some assets<br/>
-
-**2020.05.16 1000 - 2020.05.15 1400** *closed* <br/>
-No dataflow from Gullfaks A, Troll B and Grane. Reason: Source (historian) unavailable. <br/>
-
-**2020.04.14 0730 - 2020.04.16 0900** *closed*  <br/>
-Data export to Omnia Timeseries for Heidrun, Åsagard A/B, Kristin and Norne lagging. <br/>
-
-**2020.03.02 0730 - 0850** *closed* <br/>
-Timeseries API connections issues. 
-Error found, root cause investigation still on-going (see 2020.02.16).
-
-**2020.02.16 1200 - 2020.02.17** *closed* <br/>
-Timeseries API connections issues. Will be investigated 2020.02.18 0800.  
-
-**2020.02.05 2000 - 2020.02.06 0700** *closed*<br/>
-Export of timeseries from historians (IP21/PI) haulted. Export and backfill restarted at 0700, gaps should be filled for most assets at 0930. 
-
-**2020.02.01 - 2020.02.03 0900** *closed* <br/>
-Scaling issues in Timeseries API, would result in some errors for consumers querying for data. Mitigated by scaling up service at 0900.
 
