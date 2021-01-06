@@ -13,7 +13,7 @@ Here is how you can reach out to the team:
 
 ## Operational status 
 
-**2021.01.06 0800 -**<br/>
+**2021.01.04 0800 -**<br/>
 From some consumers of the Omnia Timeseries API we observe that there are some references to:<br/>
 https://omnia.azure-api.net/plant/timeseries/v1.6<br/> 
 This URL is not “supported”, and should not be used.<br/>
