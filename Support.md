@@ -13,6 +13,12 @@ Here is how you can reach out to the team:
 
 ## Operational status 
 
+**2021.02.10 -**<br/>
+A change in the Timeseries Beta backend is planned for **15.02.2021**.<br/>
+The change in the API is minor, meaning that consumers should not be affected.<br/>
+The change backend is more comprehensive, as we are moving the timeseries database and metadata components from one subscription to another.<br/>
+Againm consumers should not be affected, but please make us aware if you expect missing data or unexpected behavior.<br/>
+
 **2021.01.04 0800 -**<br/>
 From some consumers of the Omnia Timeseries API we observe that there are some references to:<br/>
 https://omnia.azure-api.net/plant/timeseries/v1.6<br/> 
