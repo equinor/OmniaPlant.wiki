@@ -14,7 +14,7 @@ Here is how you can reach out to the team:
 ## Operational status 
 
 **2021.02.10 -**<br/>
-A change in the Timeseries API Beta is planned for **15.02.2021**.<br/>
+A change in the Timeseries API Beta is planned for **2021.02.14**.<br/>
 The change in the API is minor, meaning that consumers should not be affected.<br/>
 The change backend is more comprehensive, as we are moving the timeseries database and metadata components from one subscription to another.<br/>
 Again, consumers should not be affected, but please make us aware if you expect missing data or other unexpected behavior.<br/>
