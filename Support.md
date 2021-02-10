@@ -17,7 +17,7 @@ Here is how you can reach out to the team:
 A change in the Timeseries API Beta is planned for **2021.02.15**.<br/>
 The change in the API is minor, meaning that consumers should not be affected.<br/>
 The change backend is more comprehensive, as we are moving the timeseries database and metadata components from one subscription to another.<br/>
-Again, consumers should not be affected, but please make us aware if you expect missing data or other unexpected behavior.<br/>
+Again, consumers should not be affected, but please let us know if you expect missing data or other unexpected behavior.<br/>
 
 **2021.01.04 0800 -**<br/>
 From some consumers of the Omnia Timeseries API we observe that there are some references to:<br/>
