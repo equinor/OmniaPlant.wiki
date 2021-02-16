@@ -13,6 +13,10 @@ Here is how you can reach out to the team:
 
 ## Operational status 
 
+**2021.02.16 10:00**<br/>
+Timeseries API ingest and read disturbed due to networking issues between API frontend and backend.<br/> 
+Multiple teams involved in problem fixing.<br/>
+
 **2021.02.10 - 2021.02.18**<br/>
 A change in the Timeseries API Beta is planned for **2021.02.15**.<br/>
 The change in the API is minor, meaning that consumers should not be affected.<br/>
