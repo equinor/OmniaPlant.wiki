@@ -13,9 +13,9 @@ Here is how you can reach out to the team:
 
 ## Operational status 
 
-**2021.02.16 10:00**<br/>
+**2021.02.16 1000 - 2021.02.17 1200**<br/>
 Timeseries API ingest and read disturbed due to networking issues between API frontend and backend.<br/> 
-Multiple teams involved in problem fixing.<br/>
+Networking issue fixed 16.02 1400, but a consequence is lag in ingest from data sources (IMS/historians), assumed to be on par 17.02 1200 <br/>
 
 **2021.02.10 - 2021.02.18**<br/>
 A change in the Timeseries API Beta is planned for **2021.02.15**.<br/>
