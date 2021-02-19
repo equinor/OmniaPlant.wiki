@@ -17,7 +17,7 @@ Here is how you can reach out to the team:
 Timeseries API ingest and read disturbed due to networking issues between API frontend and backend.<br/> 
 Networking issue fixed 16.02 1400, but a consequence is lag in ingest from data sources (IMS/historians), assumed to be on par 17.02 1200 <br/>
 
-**2021.02.10 - 2021.02.18**<br/>
+**2021.02.10 - 2021.02.18** *closed*<br/>
 A change in the Timeseries API Beta is planned for **2021.02.15**.<br/>
 The change in the API is minor, meaning that consumers should not be affected.<br/>
 The change backend is more comprehensive, as we are moving the timeseries database and metadata components from one subscription to another.<br/>
