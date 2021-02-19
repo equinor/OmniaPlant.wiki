@@ -13,7 +13,7 @@ Here is how you can reach out to the team:
 
 ## Operational status 
 
-**2021.02.16 1000 - 2021.02.17 1200**<br/>
+**2021.02.16 1000 - 2021.02.17 1700** *closed*<br/>
 Timeseries API ingest and read disturbed due to networking issues between API frontend and backend.<br/> 
 Networking issue fixed 16.02 1400, but a consequence is lag in ingest from data sources (IMS/historians), assumed to be on par 17.02 1200 <br/>
 
