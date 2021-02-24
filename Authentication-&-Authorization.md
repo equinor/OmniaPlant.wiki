@@ -29,7 +29,7 @@ We support the following access control in our authorization layer:
 
 The overall process
 
-1. Send an e-mail to fg_IT.OMNIA.Plant.Team@equinor.com describing your project, what you need access to and why.
+1. Send an e-mail to OmniaIndIoT@equinor.com describing your project, what you need access to and why.
 2. Customers will be registered in the platform and be assigned the appropriate roles and API permissions.
 3. A customer can have one or many client applications that want to access the API, and each client application will be registered in Omnia Plant Platform and automatically be assigned a client id and client secret (for web apps and service-to-service). These credentials will be provided to the customer in a secure channel, and the customer must take necessary actions to secure the secret in their application.
 4. The customer client application must ask for an access token from Azure AD by providing the required parameters (i.e. client id, client secret, resource id and tenant id of the Omnia Timeseries API for Client Credentials Grant Flow using shared secret).
