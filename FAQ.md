@@ -23,7 +23,7 @@
 
 ### Timeseries Data
 **Q:** What is the publishing rate on the timeseries data in the Omnia Timeseries API, i.e. how often is the data refreshed?<br>
-**A:** For timeseries data originating from the on-premise Historians, the publishing rate is 5 minutes, i.e. data is refreshed every 5 minutes. For the Peregrino plant, the publishing rate is 1 minute.
+**A:** For timeseries data originating from the on-premise Historians, the publishing rate is 2 minutes, i.e. data is refreshed every 5 minutes. For the Peregrino plant, the publishing rate is 1 minute.
 
 **Q:** In the Omnia Timeseries API, will I find all timeseries ("tags") that exist in the on-premise Historians?<br>
 **A:** No, timeseries ("tags") are made available in the Omnia Timeseries DB and Omnia Timeseries API case by case, so it is use-case driven. That said, in the Omnia Timeseries API you will also find data that don't exist in the on-premise Historians, such as new derived and calculated data from projects. 
