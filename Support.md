@@ -23,7 +23,7 @@ The change in the API is minor, meaning that consumers should not be affected.<b
 The change backend is more comprehensive, as we are moving the timeseries database and metadata components from one subscription to another.<br/>
 Again, consumers should not be affected, but please let us know if you expect missing data or other unexpected behavior.<br/>
 
-**2021.01.04 0800 -**<br/>
+**2021.01.04 0800 - 2021.02.15** *closed*<br/>
 From some consumers of the Omnia Timeseries API we observe that there are some references to:<br/>
 https://omnia.azure-api.net/plant/timeseries/v1.6<br/> 
 This URL is not “supported”, and should not be used. Please ensure that your code use this URL:<br/>
