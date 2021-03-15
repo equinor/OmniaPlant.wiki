@@ -20,7 +20,7 @@ The change backend is more comprehensive, as we are moving the timeseries databa
 Again, consumers should not be affected, but please let us know if you expect missing data or other unexpected behavior.<br/>
 
 **2021.03.15 0730-0830** *closed*<br/>
-Dataflow from some assets Halten/Nord stopped, investigating. ASG, HDR, KRID, NOR affected.
+Dataflow from some assets Halten/Nord stopped. ASG, HDR, KRID, NOR affected.
 Root cause found, data being backfilled.
 
 **2021.02.16 1000 - 2021.02.17 1700** *closed*<br/>
