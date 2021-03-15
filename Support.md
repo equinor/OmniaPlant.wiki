@@ -14,6 +14,7 @@ Here is how you can reach out to the team:
 ## Operational status 
 
 **2021.03.11 - 2021.03.18**<br/>
+**Timeseries API where switched over to API and timeseries DB backend in new Azure subscription 2021.03.15 0940**.<br/>
 A change in the Timeseries API is planned for **2021.03.15**.<br/>
 The change in the API is minor, meaning that consumers should not be affected.<br/>
 The change backend is more comprehensive, as we are moving the timeseries database and metadata components from one Azure subscription to another.<br/>
