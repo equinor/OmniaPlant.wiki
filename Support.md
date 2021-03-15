@@ -13,15 +13,15 @@ Here is how you can reach out to the team:
 
 ## Operational status 
 
-**2021.03.15 0730**<br/>
-Dataflow from some assets Halten/Nord stopped, investigating. ASG, HDR, KRID, NOR affected.
-Root cause found, data being backfilled.
-
 **2021.03.11 - 2021.03.18**<br/>
 A change in the Timeseries API is planned for **2021.03.15**.<br/>
 The change in the API is minor, meaning that consumers should not be affected.<br/>
 The change backend is more comprehensive, as we are moving the timeseries database and metadata components from one Azure subscription to another.<br/>
 Again, consumers should not be affected, but please let us know if you expect missing data or other unexpected behavior.<br/>
+
+**2021.03.15 0730-0830** *closed*<br/>
+Dataflow from some assets Halten/Nord stopped, investigating. ASG, HDR, KRID, NOR affected.
+Root cause found, data being backfilled.
 
 **2021.02.16 1000 - 2021.02.17 1700** *closed*<br/>
 Timeseries API ingest and read disturbed due to networking issues between API frontend and backend.<br/> 
