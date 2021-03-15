@@ -13,6 +13,9 @@ Here is how you can reach out to the team:
 
 ## Operational status 
 
+**2021.03.15**<br/>
+Dataflow from some assets Halten/Nord stopped, investigating. ASG, HDR, KRID, NOR affected.
+
 **2021.03.11 - 2021.03.18**<br/>
 A change in the Timeseries API is planned for **2021.03.15**.<br/>
 The change in the API is minor, meaning that consumers should not be affected.<br/>
