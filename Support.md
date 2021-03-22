@@ -13,6 +13,9 @@ Here is how you can reach out to the team:
 
 ## Operational status 
 
+**2021.03.22 1200**<br/>
+Issues with dataflow from Snorre A historian. Probably caused by IP21 issues, being investigated.<br/>
+
 **2021.03.11 - 2021.03.18** *closed*<br/>
 **Timeseries API where switched over to API and timeseries DB backend in new Azure subscription 2021.03.15 0940**.<br/>
 A change in the Timeseries API is planned for **2021.03.15**.<br/>
