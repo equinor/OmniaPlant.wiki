@@ -13,7 +13,7 @@ Here is how you can reach out to the team:
 
 ## Operational status 
 
-**2021.03.22 1200**<br/>
+**2021.03.22 1200-1400** *closed*<br/>
 Issues with dataflow from Snorre A historian, probably caused by IP21 issues. Investigation ongoing.<br/>
 
 **2021.03.11 - 2021.03.18** *closed*<br/>
