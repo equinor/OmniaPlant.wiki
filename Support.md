@@ -14,7 +14,7 @@ Here is how you can reach out to the team:
 ## Operational status 
 
 **2021.03.29 1000-1200**<br/>
-Timeseries API, a hotfix will be applied today, you may experience some seconds (<60) unavailability. Schedule for patch application, TEST ca. 10.00, PROD ca 11.00. <br/>
+Timeseries API, a hotfix will be applied today, you may experience some seconds (1-60) unavailability. Schedule for patch application, TEST ca. 10.00, PROD ca 11.00. <br/>
 Ingestion pipeline IMS/historian data PROD, a new version will be deployed during the day. API clients should not be affected, but please keep us informed if you see abnormal behavior.<br/>
 
 **2021.03.22 1200-1400** *closed*<br/>
