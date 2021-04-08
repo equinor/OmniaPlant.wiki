@@ -13,7 +13,11 @@ Here is how you can reach out to the team:
 
 ## Operational status 
 
-**2021.03.29 1000-1200**<br/>
+**2021.04.08**<br/>
+For the Timeseries API (service) Beta, a hard retention on 2 years will be applied to the Timeseries database.<br/>
+The consequence of this is that no data older than 2 years will be kept and available through API.<br/>
+
+**2021.03.29 1000-1200** *closed*<br/>
 Timeseries API, a hotfix will be applied today, you may experience some seconds (1-60) unavailability. Schedule for patch application, TEST ca. 10.00, PROD ca 11.00. <br/>
 Ingestion pipeline IMS/historian data PROD, a new version will be deployed during the day. API clients should not be affected, but please keep us informed if you see abnormal behavior.<br/>
 
