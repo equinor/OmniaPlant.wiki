@@ -13,11 +13,10 @@ Here is how you can reach out to the team:
 
 ## Operational status 
 
-**2021.04.12**<br/>
+**2021.04.12** *closed*<br/>
 **Timeseries API v1.5 shut down.** As Timeseries API v1.6 where introduced one year ago, v1.5 was announced deprecated, according to our API versioning strategy. This shut down will now be effected this week, so all clients need to switch to v1.6.<br/>
 
-
-**2021.04.12**<br/>
+**2021.04.12** *closed*<br/>
 For the Timeseries API (service) Beta, a hard retention on 2 years will be applied to the Timeseries database.<br/>
 The consequence of this is that no data older than 2 years will be kept and made available through Omnia Timeseries API.<br/>
 This action does of course not affect timeseries data stored other places, as Timeseries PROD, Data Lake and on premise historians.<br/>
