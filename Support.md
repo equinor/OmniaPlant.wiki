@@ -13,9 +13,6 @@ Here is how you can reach out to the team:
 
 ## Operational status 
 
-**2021.06.07**<br/>
-Issues in **Timeseries API Beta**, being investigated.<br/>
-
 **2021.04.12** *closed*<br/>
 **Timeseries API v1.5 shut down.** As Timeseries API v1.6 where introduced one year ago, v1.5 was announced deprecated, according to our API versioning strategy. This shut down will now be effected this week, so all clients need to switch to v1.6.<br/>
 
