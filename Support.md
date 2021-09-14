@@ -14,7 +14,7 @@ Here is how you can reach out to the team:
 ## Operational status 
 
 **2021.09.14**<br/>
-A minor upgrade of Timeseries API backend (timeseries DB) will be performed after lunch. Clients should not notice, except for a small performance decrease while each of the nodes are restarted.<br/>
+A **minor upgrade of Timeseries API backend (timeseries DB)** will be performed after lunch. Clients should not notice, except for a small performance decrease while each of the nodes are restarted.<br/>
 
 **2021.09.12** *closed*<br/>
 For the Timeseries API (service) Beta, a hard retention on 1 years will be applied to the Timeseries database.<br/>
