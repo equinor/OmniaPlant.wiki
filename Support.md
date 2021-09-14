@@ -16,7 +16,7 @@ Here is how you can reach out to the team:
 **2021.09.14**<br/>
 A **minor upgrade of Timeseries API backend (timeseries DB)** will be performed after lunch. Clients should not notice, except for a small performance decrease while each of the nodes are restarted.<br/>
 
-**2021.09.12** *closed*<br/>
+**2021.08.31** *closed*<br/>
 For the Timeseries API (service) Beta, a hard retention on 1 years will be applied to the Timeseries database.<br/>
 The consequence of this is that no data older than 1 years will be kept and made available through Omnia Timeseries API.<br/>
 This action does of course not affect timeseries data stored other places, as Timeseries PROD, Data Lake and on premise historians.<br/>
