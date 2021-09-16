@@ -79,6 +79,7 @@ Federation shall be used with care, typical use cases will be:
 
 ### **Federation, limitations** 
 - limit on data/aggregates not supported
+- fill on data/aggregates not supported, will act as fill none
 - filter on status when federated source is PI historian
 - time span limitations, 7 days for raw, 30 days for aggregated
 - compact (protobuf) not supported
