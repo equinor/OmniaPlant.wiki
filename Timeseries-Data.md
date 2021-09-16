@@ -70,14 +70,22 @@ GET raw data points between 2019-02-05T15:00:05Z and 2019-02-05T15:00:15Z with l
 ```
 When the client adds the continuation token as a parameter in the next request, the API will return the data point with value = 4 (timestamp: 2019-02-05T15:00:15.000Z) which is the last data point within the requested time window. Since the request asks for outside data points as well, this second response will also include the right outside data point which is the one with value = 5 (timestamp: 2019-02-05T15:00:20.000Z)
 
-## **Federation (introduced in version 1.7)**
-The federation concept allows the consumer to read data that is not replicated into the Omnia Timeseries DB. Different sources may be used, currently access to data from "on premise" process historians is the one available, federationSource = "IMS".  
+## **Federation (introduced in version 1.7 Beta)**
+The federation concept allows the consumer to read data that is not replicated into the Omnia Timeseries container. Different sources may be provided, currently access to data from "on premise" process historians is the one available, federationSource = "IMS".  
+
+Federation shall be used with care, typical use cases will be:
+- Read data older than those provided in Omnia Timeseries container (typically older that 2 years).
+- Read data from timeseries that is currently not replicated to Omnia Timeseries container.
 
 ### **Federation, limitations** 
-.... todo ....
+- limit on data/aggregates not supported
+- filter on status when federated source is PI historian
+- time span limitations, 7 days for raw, 30 days for aggregated
+- compact (protobuf) not supported
+- first and last when federated source is IP21 historian, time range must be given
 
 ### **Federation, examples** 
-.... todo ....
+.... to be announced ....
 
 ## **Writing Timeseries data**
 With the Omnia Timeseries API you can use HTTP POST to add new or update existing timeseries data, if you have been granted access to do so. The API supports writing data to a single or multiple timeseries in one API request. If you write data on exact timestamps that already exist for that timeseries in the Omnia Timeseries DB, the data will be overwritten. 
