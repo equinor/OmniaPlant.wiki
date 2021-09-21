@@ -87,7 +87,11 @@ Federation shall be used with care, typical use cases will be:
 - first and last when federated source is IP21 historian, time range must be given
 
 ### **Federation, examples** 
-.... to be announced ....
+.... 
+to be announced 
+federationSource = "IMS"
+give facility, name opposed to timeseriesid
+....
 
 ## **Writing Timeseries data**
 With the Omnia Timeseries API you can use HTTP POST to add new or update existing timeseries data, if you have been granted access to do so. The API supports writing data to a single or multiple timeseries in one API request. If you write data on exact timestamps that already exist for that timeseries in the Omnia Timeseries DB, the data will be overwritten. 
