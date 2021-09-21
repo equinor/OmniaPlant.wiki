@@ -87,8 +87,8 @@ Federation shall be used with care, typical use cases will be:
 - first and last when federated source is IP21 historian, time range must be given
 
 ### **Federation, examples** 
-.... to be announced ....
-federationSource = "IMS"
+.... to be announced ....  
+federationSource = "IMS"  
 give facility, name opposed to timeseriesid
 
 
