@@ -12,8 +12,8 @@ Here is how you can reach out to the team:
 * Send an e-mail to OmniaIndIoT@equinor.com - If it is a bug, please include a description of the bug, a trace id (if relevant), how to reproduce, expected behavior, screenshots and something about urgency based on your usage. 
 
 ## Operational status 
-**2021.10.21 1600**<br/>
-Issues in Timeseries API, the team is working on it.
+**2021.10.21 1600-1730** *closed*<br/>
+Issues in Timeseries API, not responding.
 
 **2021.09.14** *closed*<br/>
 A **minor upgrade of Timeseries API backend (timeseries DB)** will be performed after lunch. Clients should not notice, except for a small performance decrease while each of the nodes are restarted.<br/>
