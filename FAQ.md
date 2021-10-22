@@ -23,16 +23,16 @@
 
 ### Timeseries Data
 **Q:** What is the publishing rate on the timeseries data in the Omnia Timeseries API, i.e. how often is the data refreshed?<br>
-**A:** For timeseries data originating from the on-premise Historians, the publishing rate is 2 minutes, i.e. data is refreshed every 5 minutes. For the Peregrino plant, the publishing rate is 1 minute.
+**A:** For timeseries data originating from the on-premise Historians, the publishing rate is less than 2 minutes, i.e. data is refreshed every 2 minutes. For the Peregrino plant, the publishing rate is 1 minute.
 
 **Q:** In the Omnia Timeseries API, will I find all timeseries ("tags") that exist in the on-premise Historians?<br>
 **A:** No, timeseries ("tags") are made available in the Omnia Timeseries DB and Omnia Timeseries API case by case, so it is use-case driven. That said, in the Omnia Timeseries API you will also find data that don't exist in the on-premise Historians, such as new derived and calculated data from projects. 
 
 **Q:** How much history do you make available in the Omnia Timeseries API?<br>
-**A:** We currently don't have any retention policies in the Omnia Timeseries DB. For timeseries data coming from the on-premise Historians we backfill 730 days / 2 years of history when we start streaming the microbatches to Omnia. The backfill is running continuously.
+**A:** We currently don't have any retention policies in the Omnia Timeseries DB. For timeseries data coming from the on-premise Historians we backfill 730 days / 2 years of history when we start streaming the micro batches to Omnia. The backfill is running continuously.
 
 **Q:** Do the timeseries data need to be in Omnia and the Omnia Timeseries DB to get it from the Omnia Timeseries API?<br>
-**A:** Yes, the data must be in the Omnia Timeseries DB to get it from Omnia Timeseries API.
+**A:** Yes, the data must be in the Omnia Timeseries DB to get it from Omnia Timeseries API. In version 1.7 the federation concept was introduced. This allow access to timeseries data not stored in Omnia, reading directly from on-premise historians.
 
 ### Timeseries Metadata
 **Q:** What happens in Omnia Timeseries API if timeseries metadata (name, description, unit) changes in the source system?<br>
