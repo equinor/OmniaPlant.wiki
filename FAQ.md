@@ -35,7 +35,7 @@
 **A:** Yes, the data must be in the Omnia Timeseries DB to get it from Omnia Timeseries API. In version 1.7 the federation concept was introduced. This allow access to timeseries data not stored in Omnia, reading directly from on-premise historians.
 
 **Q:** What is timeseries federation?<br>
-**A:**The federation concept allows the consumer to read data that is not replicated into the Omnia Timeseries container/database. It was introduced in version 1.7.
+**A:** The federation concept allows the consumer to read data that is not replicated into the Omnia Timeseries container/database. It was introduced in version 1.7.
 
 ### Timeseries Metadata
 **Q:** What happens in Omnia Timeseries API if timeseries metadata (name, description, unit) changes in the source system?<br>
