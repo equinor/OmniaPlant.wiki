@@ -70,7 +70,7 @@ GET raw data points between 2019-02-05T15:00:05Z and 2019-02-05T15:00:15Z with l
 ```
 When the client adds the continuation token as a parameter in the next request, the API will return the data point with value = 4 (timestamp: 2019-02-05T15:00:15.000Z) which is the last data point within the requested time window. Since the request asks for outside data points as well, this second response will also include the right outside data point which is the one with value = 5 (timestamp: 2019-02-05T15:00:20.000Z)
 
-## **Federation (introduced in version 1.7 Beta)**
+## **Federation (introduced in version 1.7)**
 The federation concept allows the consumer to read data that is not replicated into the Omnia Timeseries container. Different sources may be provided, currently access to data from "on premise" process historians is the one available, federationSource = "IMS".  
 
 Federation shall be used with care, typical use cases will be:
