@@ -65,36 +65,4 @@ https://omnia.azure-api.net/plant/timeseries/v1.6<br/>
 This URL is not “supported”, and should not be used. Please ensure that your code use this URL:<br/>
 https://api.gateway.equinor.com/plant/timeseries/v1.6<br/>
 
-**2020.11.08 0800 - 2020.11.09 0930** *closed*<br/>
-One node in timeseries DB not performing as expected, leading to somewhat reduced performance in Timeseries API<br/>
-
-**2020.10.10 1300 - 2020.10.12 1200** *closed*<br/>
-Delay in timeseries data ingest from IMS/Historians. Started to catch up 2020.10.11<br/>
-
-**2020.09.29 - 2020.10.05** *closed*<br/>
-Dataflow from Peregrino interrupted, this is due to communication issues on asset.<br/>
-
-**2020.09.23 1500 - 2020.09.25** *closed*<br/>
-Dataflow Johan Sverdrup randomly interrupted due to issues in data pipelines on plant.<br/>
-
-**2020.09.18 1830 - 2020.09.21 1200** *closed*<br/>
-Reduced performance due to issues with one of the nodes in TSDB cluster.<br/>
-
-**2020.09.03 - 2020.09.03** *closed*<br/>
-Timeseries DB TEST will be upgraded. Timeseries API BETA performance may be reduced during some periods of day.<br/>
-
-**2020.08.05 - 2020.08.10** *closed*<br/>
-Statfjord C dataflow interrupted.<br/>
-Random haults in availability for Statfjord C data. This is due to dataflow from plant through historian, investigation ongoing. <br/>
-
-**2020.07.13 - 2020.08.02** *closed* <br/>
-Reduced support<br/>
-During summer weeks 29-31 the Omnia Industrial IoT team will have reduced manning, and hence reduced support. <br/>
-All services and API's shall run and will be monitored, but no extended support as new data, new consumers etc will be delivered through this period. <br/>
-
-**2020.06.22 1400 - 2020.06.23 1545** *closed* <br/>
-Dataflow Johan Sverdrup interrupted. <br/>
-
-**2020.06.12 1000 - 2020.06.15 1100** *closed*<br/>
-Stability problem time series backend. Response / service level affected. Solution: Backend scale up <br/>
 
