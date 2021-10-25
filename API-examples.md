@@ -525,8 +525,8 @@ Response:
         ]
       }
     ]
-    "federated": true
-  }
+  },
+  "federated": true
 }
 ```
 
