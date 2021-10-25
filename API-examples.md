@@ -481,6 +481,50 @@ Content-Type: application/json; charset=utf-8
 ]
 ```
 
+## Federation
+
+### Get data points (timeseries data) within a given time window by facility, name and/or terminal.
+
+```http
+GET /plant/timeseries/{version}/query/data?facility={facility}&name={name}&{terminal_if_supported}&startTime=2021-10-05T15:00:00Z&endTime=2021-10-05T15:04:05Z HTTP/1.1
+Host: {host}
+Connection: keep-alive
+Authorization: Bearer {accessToken}
+```
+
+Response:
+
+```json
+{
+  "data": {
+    "items": [
+      {
+        "facility": "{facility}",
+        "name": "{name}",
+        "terminal": "{terminal}",
+        "datapoints": [
+          {
+            "status": "192",
+            "time": "2019-02-05T15:03:56.876Z",
+            "value": "0.79"
+          },
+          {
+            "status": "192",
+            "time": "2019-02-05T15:04:00.652Z",
+            "value": "0.79"
+          },
+          {
+            "status": "192",
+            "time": "2019-02-05T15:04:02.029Z",
+            "value": "0.79"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
 ## Streaming Subscriptions
 
 ### Retrieve all streaming subscriptions registered to your customer instance
