@@ -86,10 +86,8 @@ Federation shall be used with care, typical use cases will be:
 - compact (protobuf) not supported
 - first and last when federated source is IP21 historian, time range must be given
 
-### **Federation, examples** 
-.... to be announced ....  
-federationSource = "IMS"  
-give facility, name opposed to timeseriesid
+[federation examples](https://github.com/equinor/OmniaPlant/wiki/API-examples#federation)
+
 
 
 ## **Writing Timeseries data**
