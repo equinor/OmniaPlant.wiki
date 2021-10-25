@@ -13,7 +13,7 @@ Here is how you can reach out to the team:
 
 ## Operational status 
 **2021.10.26**<br/>
-A **minor upgrade of Timeseries API Beta backend (timeseries DB)** will be performed after lunch. Clients should not notice, except for a small performance decrease while each of the nodes are restarted.<br/>
+A **minor upgrade of Timeseries API Beta backend (timeseries DB)** will be performed before lunch. Clients should not notice, except for a small performance decrease while each of the nodes are restarted.<br/>
 
 **2021.10.21 1600-1730** *closed*<br/>7
 Issues in Timeseries API, not responding.
