@@ -435,7 +435,7 @@ Authorization: Bearer {accessToken}
 ### Query multiple timeseries in one request
 
 ```http
-POST /plant/timeseries/{version}/query/data?excludeMetadata=true
+POST /plant/timeseries/{version}/query/data
 Host: {host}
 Connection: keep-alive
 Authorization: Bearer {accessToken}
@@ -482,6 +482,8 @@ Content-Type: application/json; charset=utf-8
 ```
 
 ## Federation
+
+### All endpoints in data request supported. Use parameter federationSource=IMS
 
 ### Get data points (timeseries data) within a given time window by facility, name and/or terminal.
 
