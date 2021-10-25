@@ -483,11 +483,9 @@ Content-Type: application/json; charset=utf-8
 
 ## Federation
 
-### All endpoints in [datapoints](https://github.com/equinor/OmniaPlant/wiki/API-examples#datapoints) supported with limitations. 
+### All endpoints in [datapoints](https://github.com/equinor/OmniaPlant/wiki/API-examples#datapoints) supported with [limitations](https://github.com/equinor/OmniaPlant/wiki/Timeseries-Data#federation-introduced-in-version-17). 
 
 Use parameter federationSource=IMS
-
-Federation queries have some [limitations](https://github.com/equinor/OmniaPlant/wiki/Timeseries-Data#federation-introduced-in-version-17). 
 
 ### Get data points (timeseries data) within a given time window by facility, name and/or terminal.
 
