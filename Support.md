@@ -15,7 +15,7 @@ Here is how you can reach out to the team:
 **2021.10.26** *closed*<br/>
 A **minor upgrade of Timeseries API Beta backend (timeseries DB)** will be performed before lunch. Clients should not notice, except for a small performance decrease while each of the nodes are restarted.<br/>
 
-**2021.10.21 1600-1730** *closed*<br/>7
+**2021.10.21 1600-1730** *closed*<br/>
 Issues in Timeseries API, not responding.
 
 **2021.09.14** *closed*<br/>
