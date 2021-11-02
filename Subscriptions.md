@@ -3,3 +3,10 @@ The subscriptions API allows customers to create timeseries data subscriptions t
 From version 1.2 and onwards the API also supports creating subscriptions for the datalake. The data will be exported to the data lake daily. Creating a subscription for the Omnia Timeseries DB will automatically create a subscription for the datalake. The converse however, does not apply. The idea being that all Omnia Timeseries DB IMS data should be accompanied by data in the data lake extending further back in history. This backfilling is timeconsuming. Therefore it might take some time before the historical data is accessible.
 
 Before subscriptions can be made to a specific IMS source. This source will have to be setup and initialized by the Plant Team. The source will be given a source quota. When this is done customers can subscribe to specific tags on that IMS. When the source quota has been met, no more subscriptions to that source will be allowed. The Plant Team will have to review the export performance and subsequently increase the quota.
+
+## Realtime Subscriptions
+
+Similar to [Streaming API](https://github.com/equinor/OmniaPlant/wiki/Streaming-API), the IMS Subscriptions API also supports streaming tag data to a customer specified event-hub.
+Customers can specify the output event-hub using the [Set real-time destination](https://api.equinor.com/docs/services/ims-export-subscriptions-v1-2/operations/SetRealTimeDestination?&groupBy=tag) endpoint, and then add temporary realtime subscriptions by using the [Create real-time subscription](https://api.equinor.com/docs/services/ims-export-subscriptions-v1-2/operations/CreateRealTimeSubscription?&groupBy=tag) endpoint. Existing subscriptions can be viewed using the [List real-time subscriptions](https://api.equinor.com/docs/services/ims-export-subscriptions-v1-2/operations/ListRealTimeSubscriptions?&groupBy=tag) endpoint.
+
+Real-time subscriptions by default have a 10 minute duration, but this can be overidden using the `lifeTime` query parameter.
