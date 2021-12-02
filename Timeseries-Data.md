@@ -78,7 +78,7 @@ Federation shall be used with care, typical use cases will be:
 - Read data older than those provided in Omnia Timeseries container (typically older that 2 years).
 - Read data from timeseries that is currently not replicated to Omnia Timeseries container.
 
-### **Federtion IMS**
+### **Federation IMS**
 
 Data from "on premise" historians.
 
@@ -91,7 +91,7 @@ Data from "on premise" historians.
 - compact (protobuf) not supported
 - first and last when federated source is IP21 historian, time range must be given
 
-### **Federtion DataLake**
+### **Federation DataLake**
 
 Data from DataLake.
 
