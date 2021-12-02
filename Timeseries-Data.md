@@ -99,7 +99,6 @@ Data from DataLake.
 - Aggregates
   - only count aggregates supported
   - limit on aggregates not supported  
-  - only one aggregate per request supported
 - fill on data/aggregates not supported, will act as fill none
 - filter on status not supported
 - time span limitations, 7 days for raw, 30 days for aggregated
