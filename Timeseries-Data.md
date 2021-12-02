@@ -80,7 +80,7 @@ Federation shall be used with care, typical use cases will be:
 
 ### **Federtion IMS**
 
-Access to data from "on premise" historians.
+Data from "on premise" historians.
 
 #### **Federation IMS limitations** 
 - limit on data/aggregates not supported
@@ -93,7 +93,7 @@ Access to data from "on premise" historians.
 
 ### **Federtion DataLake**
 
-Access to data from DataLake.
+Data from DataLake.
 
 #### **Federation DataLake limitations** 
 - Aggregates
