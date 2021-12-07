@@ -20,9 +20,9 @@ A single data point returned from the API will consist of a timestamp, value and
 
 | Status  | API Value | mapping from: | PI | IP21  |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| Bad   | 0  | | 0  | 2  |
 | Good | 192 | | 192 | 0 |
 | Questionable | 64 | | 64 | 1 |
+| Bad   | 0  | | 0  | 2  |
 | Substituted | 24 | | 24 | 4 |
 | UncertainSubstituteValue | 8 | | 8 | 5 |
 | BadSubstituteValue  | 60 | | 60 | 6 |
