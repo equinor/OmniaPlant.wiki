@@ -18,7 +18,7 @@ Get first and last data point of a timeseries gives the client information about
 
 A single data point returned from the API will consist of a timestamp, value and status. The status flag represents the quality state for a data point. The reliability of this status flag depends on the reliability and how this value is handled in the sources publishing timeseries data to Omnia Plant Data Platform. See status values and mapping from main source values below.
 
-| Status  | API Value | mapping | PI | IP21  |
+| Status  | API Value | mapping from: | PI | IP21  |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
 | Bad   | 0  | | 0  | 2  |
 | Good | 192 | | 192 | 0 |
