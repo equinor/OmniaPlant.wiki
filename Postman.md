@@ -19,6 +19,6 @@
 ### For service to service
 
 * Please read [Service-to-service using a shared secret](https://github.com/equinor/OmniaPlant/wiki/Authentication-&-Authorization#service-to-service-using-a-shared-secret)
-* Update clientId and clientSecret values in the environment
 * Edit Environment by clicking the Environment quick view button in upper right corner and select edit.
+* Update clientId and clientSecret values in the environment
 * Select the "Authorization" tab on collection "Timeseries", add {{clientSecret}} to Client Secret
