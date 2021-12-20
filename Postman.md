@@ -5,8 +5,6 @@
 * Download and install Postman from https://www.getpostman.com/
 * Create a new collection and a GET request in Postman
 
-![Screenshot](https://github.com/equinor/OmniaPlant/blob/master/.attachments/pre-request-script-postman.JPG)
-
 * Create a new Environment by clicking the button for managing environments as shown with a red arrow below.
 
 ![Screenshot](https://github.com/equinor/OmniaPlant/blob/master/.attachments/manage-environments-postman.JPG)
