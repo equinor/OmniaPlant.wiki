@@ -7,7 +7,7 @@
 * Edit Environment by clicking the Environment quick view button in upper right corner and select edit.
 * Update clientId and clientSecret values. 
 
-* Now, in the upper right corner, make sure you have selected your new environment as marked below.
+* Now, in the upper right corner, make sure you have selected correct Omnia Timeseries environment as marked below.
 
 ![Screenshot](https://github.com/equinor/OmniaPlant/blob/master/.attachments/select-environment-postman.JPG)
 
