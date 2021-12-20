@@ -1,0 +1,1 @@
+How to connect to the Omnia Timeseries API using Postman
