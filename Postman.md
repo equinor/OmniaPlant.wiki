@@ -5,8 +5,7 @@
  and [Production](https://raw.githubusercontent.com/equinor/OmniaPlant/master/.attachments/Omnia%20Timeseries%20Production.postman_environment.json)
 * Download and import [Omnia Timeseries Collection](https://raw.githubusercontent.com/equinor/OmniaPlant/master/.attachments/Timeseries.postman_collection.json)
 * Edit Environment by clicking the Environment quick view button in upper right corner and select edit.
-* Insert you're client secret in variable "clientSecret" and value.
-
+* Update clientId and clientSecret values. 
 
 * Now, in the upper right corner, make sure you have selected your new environment as marked below.
 
