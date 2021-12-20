@@ -11,6 +11,10 @@
 * The last step is to choose an endpoint URL with parameters if necessary (check out api.equinor.com) and then press "Send".
 
 
+### For impersonation
+
+* clear the clientSecret 
+
 ### For service to service
 
 * Update clientId and clientSecret values in the environment
