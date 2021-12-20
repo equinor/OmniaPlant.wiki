@@ -1,8 +1,8 @@
 # How to request
 
-## Using postman
+## Setup postman
 
- [Setup Postman](https://github.com/equinor/OmniaPlant/wiki/Postman)
+ [Using Postman](https://github.com/equinor/OmniaPlant/wiki/Postman)
 
 ## Metadata
 
