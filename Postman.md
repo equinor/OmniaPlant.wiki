@@ -8,10 +8,6 @@
 * Insert you're client secret in variable "clientSecret" and value.
 
 
-* In the new environment, add the variables **clientId, clientSecret** and **resource** where current value is the values you have received by the Omnia Plant Team. Press "persist all" and update. 
-
-![Screenshot](https://github.com/equinor/OmniaPlant/blob/master/.attachments/environment-variables-postman.JPG)
-
 * Now, in the upper right corner, make sure you have selected your new environment as marked below.
 
 ![Screenshot](https://github.com/equinor/OmniaPlant/blob/master/.attachments/select-environment-postman.JPG)
