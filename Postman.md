@@ -15,6 +15,7 @@
 
 * Please read [Authenticating by user impersonation without any shared secret (For people with Equinor accounts)](https://github.com/equinor/OmniaPlant/wiki/Authentication-&-Authorization#authenticating-by-user-impersonation-without-any-shared-secret-for-people-with-equinor-accounts)
 * Edit Environment by clicking the Environment quick view button in upper right corner and select edit.
+
 ** Clear the clientSecret if any
 
 ### For service to service
