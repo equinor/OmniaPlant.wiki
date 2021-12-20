@@ -5,7 +5,7 @@
  and [Production](https://raw.githubusercontent.com/equinor/OmniaPlant/master/.attachments/Omnia%20Timeseries%20Production.postman_environment.json)
 * Download and import [Omnia Timeseries Collection](https://raw.githubusercontent.com/equinor/OmniaPlant/master/.attachments/Timeseries.postman_collection.json)
 
-* Create a new Environment by clicking the button for managing environments as shown with a red arrow below.
+* Edit Environment by clicking the button for managing environments as shown with a red arrow below.
 
 ![Screenshot](https://github.com/equinor/OmniaPlant/blob/master/.attachments/manage-environments-postman.JPG)
 
