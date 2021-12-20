@@ -12,10 +12,12 @@
 * You can edit the requests parameters/body or create new ones. Check out other endpoints in [Equinor API Management](https://api.equinor.com)
 
 
-### For impersonation
+### For user impersonation
 
+* Please read [Authenticating by user impersonation without any shared secret (For people with Equinor accounts)](https://github.com/equinor/OmniaPlant/wiki/Authentication-&-Authorization#authenticating-by-user-impersonation-without-any-shared-secret-for-people-with-equinor-accounts)
 * Clear the clientSecret if any
 
 ### For service to service
 
+* Please read [Service-to-service using a shared secret](https://github.com/equinor/OmniaPlant/wiki/Authentication-&-Authorization#service-to-service-using-a-shared-secret)
 * Update clientId and clientSecret values in the environment
