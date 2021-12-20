@@ -2,7 +2,7 @@
 
 * Download and install Postman from https://www.getpostman.com/
 * Download and import Environments  [Beta](https://raw.githubusercontent.com/equinor/OmniaPlant/master/.attachments/Omnia%20Timeseries%20Beta.postman_environment.json)
- and [Production] (https://raw.githubusercontent.com/equinor/OmniaPlant/master/.attachments/Omnia%20Timeseries%20Production.postman_environment.json)
+ and [Production](https://raw.githubusercontent.com/equinor/OmniaPlant/master/.attachments/Omnia%20Timeseries%20Production.postman_environment.json)
 * Create a new collection and a GET request in Postman
 
 * Create a new Environment by clicking the button for managing environments as shown with a red arrow below.
