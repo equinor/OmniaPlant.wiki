@@ -11,9 +11,7 @@
 
 ![Screenshot](https://github.com/equinor/OmniaPlant/blob/master/.attachments/select-environment-postman.JPG)
 
-* Select the "Authorization" tab, select "Bearer Token" as Type and insert {{currentAccessToken}} in the Token field as shown below.
-
-![Screenshot](https://github.com/equinor/OmniaPlant/blob/master/.attachments/auth-token-postman.JPG)
+* Select the "Authorization" tab on collection "Timeseries", click "Get New Access Token"
 
 * The last step is to choose an endpoint URL with parameters if necessary (check out api.equinor.com) and then press "Send".
 
