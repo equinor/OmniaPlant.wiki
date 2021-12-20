@@ -2,7 +2,7 @@
 
 ## Using postman
 
-
+ [Postman](https://github.com/equinor/OmniaPlant/wiki/Postman)
 
 ## Metadata
 
