@@ -4,7 +4,6 @@
 * Download and import Environments  [Beta](https://raw.githubusercontent.com/equinor/OmniaPlant/master/.attachments/Omnia%20Timeseries%20Beta.postman_environment.json)
  and [Production](https://raw.githubusercontent.com/equinor/OmniaPlant/master/.attachments/Omnia%20Timeseries%20Production.postman_environment.json)
 * Download and import [Omnia Timeseries Collection](https://raw.githubusercontent.com/equinor/OmniaPlant/master/.attachments/Timeseries.postman_collection.json)
-* Edit Environment by clicking the Environment quick view button in upper right corner and select edit.
 * Now, in the upper right corner, make sure you have selected correct Omnia Timeseries environment as shown below.
 ![Screenshot](https://github.com/equinor/OmniaPlant/blob/master/.attachments/environment-selection.png)
 * Select the "Authorization" tab on collection "Timeseries", click "Get New Access Token"
@@ -21,4 +20,5 @@
 
 * Please read [Service-to-service using a shared secret](https://github.com/equinor/OmniaPlant/wiki/Authentication-&-Authorization#service-to-service-using-a-shared-secret)
 * Update clientId and clientSecret values in the environment
+* Edit Environment by clicking the Environment quick view button in upper right corner and select edit.
 * Select the "Authorization" tab on collection "Timeseries", add {{clientSecret}} to Client Secret
