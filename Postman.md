@@ -5,7 +5,7 @@
  and [Production](https://raw.githubusercontent.com/equinor/OmniaPlant/master/.attachments/Omnia%20Timeseries%20Production.postman_environment.json)
 * Download and import [Omnia Timeseries Collection](https://raw.githubusercontent.com/equinor/OmniaPlant/master/.attachments/Timeseries.postman_collection.json)
 * Edit Environment by clicking the Environment quick view button in upper right corner and select edit.
-* Now, in the upper right corner, make sure you have selected correct Omnia Timeseries environment as marked below.
+* Now, in the upper right corner, make sure you have selected correct Omnia Timeseries environment as shown below.
 ![Screenshot](https://github.com/equinor/OmniaPlant/blob/master/.attachments/environment-selection.png)
 * Select the "Authorization" tab on collection "Timeseries", click "Get New Access Token"
 * The last step is to choose an endpoint URL with parameters if necessary (check out api.equinor.com) and then press "Send".
