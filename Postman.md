@@ -1,6 +1,7 @@
 ## Connect to Postman with client credentials (service-to-service using a shared client secret)
 
 * Download and install Postman from https://www.getpostman.com/
+* Download and import Environments  [Beta](https://github.com/equinor/OmniaPlant/blob/master/.attachments/Omnia%20Timeseries%20Beta.postman_environment.json)
 * Create a new collection and a GET request in Postman
 
 * Create a new Environment by clicking the button for managing environments as shown with a red arrow below.
