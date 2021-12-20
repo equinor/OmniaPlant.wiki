@@ -13,7 +13,7 @@
 
 ### For impersonation
 
-* clear the clientSecret 
+* Clear the clientSecret if any
 
 ### For service to service
 
