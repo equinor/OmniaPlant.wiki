@@ -2,7 +2,7 @@ The subscriptions API allows customers to create timeseries data subscriptions t
 
 From version 1.2 and onwards the API also supports creating subscriptions for the data lake. The data will be exported to the data lake daily. Creating a subscription for the Omnia Timeseries DB will automatically create a subscription for the data lake. The converse however, does not apply. The idea being that all Omnia Timeseries DB IMS data should be accompanied by data in the data lake extending further back in history. This backfilling is timeconsuming. Therefore it might take some time before the historical data is accessible.
 
-Before subscriptions can be made to a specific IMS source. This source will have to be setup and initialized by the Omnia Ind IoT Team. The source will be given a source quota. When this is done customers can subscribe to specific tags on that IMS. When the source quota has been met, no more subscriptions to that source will be allowed. The Plant Team will have to review the export performance and subsequently increase the quota.
+Before subscriptions can be made to a specific IMS source. This source will have to be setup and initialized by the Omnia Ind IoT Team. The source will be given a source quota. When this is done customers can subscribe to specific tags on that IMS. When the source quota has been met, no more subscriptions to that source will be allowed. The Omnia Ind IoT Team will have to review the export performance and subsequently increase the quota.
 
 ## Realtime Subscriptions
 
