@@ -8,7 +8,7 @@
 ![Screenshot](https://github.com/equinor/OmniaPlant/blob/master/.attachments/environment-selection.png)
 * Select the "Authorization" tab on collection "Timeseries", click "Get New Access Token"
 * Select from the requests in collection then press "Send".
-* You can edit the requests parameters/body or create new ones. Check out other endpoints in [Equinor API Management](https://api.equinor.com)
+* You can edit the requests parameters/body or create new ones. Checkout other endpoints in [Equinor API Management](https://api.equinor.com)
 
 
 ### For user impersonation (default)
