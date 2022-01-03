@@ -23,3 +23,4 @@
 * Edit Environment by clicking the Environment quick view button in upper right corner and select edit.
 * Update clientId and clientSecret values in the environment
 * Select the "Authorization" tab on collection "Timeseries", add {{clientSecret}} to Client Secret
+* Change grant type to Client Credentials
