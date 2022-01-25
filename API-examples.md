@@ -425,7 +425,9 @@ Content-Type: application/json; charset=utf-8
         "min",
         "max",
         "sum",
-        "stddev"
+        "stddev",
+        "first",
+        "last"
     ],
     "processingInterval": "1h",
     "fill": "none",
@@ -442,7 +444,9 @@ Content-Type: application/json; charset=utf-8
         "min",
         "max",
         "sum",
-        "stddev"
+        "stddev",
+        "first",
+        "last"
     ],
     "processingInterval": "1h",
     "fill": "none",
