@@ -14,7 +14,7 @@ Here is how you can reach out to the team:
 ## Operational status 
 **2022.02.01 - 2022.02.02** *closed*<br/>
 A minor version 1.7.2 of Timeseries API (prod) will be deployed Wednesday 2nd February before lunch. Version 1.7 and 1.6 are based on same backend, but the clients should notice only minor disturbance and no change in behavior due to the change.<br/>
-Unfortunately we had some issues restarting API service after deploy, so API was out of service 0930-1050, we apologize for any inconviences.<br/>
+Unfortunately we had some issues restarting API service after deploy, so API was out of service 0930-1050, we apologize for any inconveniences.<br/>
 
 **2021.11.30** *closed*<br/>
 A minor version 1.7.1 of Timeseries API (prod) will be deployed Tuesday Dec 12th before lunch. Version 1.7 and 1.6 are based on same backend, but the clients should notice only minor disturbance and no change in behavior due to the change.<br/>
