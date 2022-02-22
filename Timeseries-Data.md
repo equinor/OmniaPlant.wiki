@@ -45,7 +45,7 @@ The sample data points in the below table are used to describe and exemplify the
 
 ## **Outside points**
 
-When requesting raw data points within a given time window, the client can optionally specify a _includeOutsidePoints_ boolean (true or false) that determines whether or not the data points immediately before (left outside) and after (right outside) the time window shall be included in the result. This can be useful for interpolating data.
+When requesting raw data points within a given time window, the client can optionally specify a _includeOutsidePoints_ boolean (true or false) that determines whether or not the data points immediately before (left outside) and after (right outside) the time window shall be included in the result. When querying with outside points, we limit how far outside we search to 90 days before and after the request time-window. This can be useful for interpolating data.
 
 The following request will return the data points with value = 2, 3 and 4 which are within the time window. Since includeOutsidePoints is set to true, the API will also return the data point with value = 1 since it is the first data point **before** the given time window, and it will return the data point with value = 5 since it is the first data point **after** the given time window.
 
