@@ -58,12 +58,14 @@ Example on search:
 
 * API request /search?source=X&changedTime=>2022-02-07T12:15:31.5790000Z will return all items where source is X and changeTime is greater than 2022-02-07T12:15:31.5790000Z
 * API request /search?source=X&createdTime=>2022-02-07T12:15:31.5790000Z will return all items where source is X and createdTime is greater than 2022-02-07T12:15:31.5790000Z
+* API request /search?source=X&createdTime=<2022-02-07T12:15:31.5790000Z will return all items where source is X and createdTime is less than 2022-02-07T12:15:31.5790000Z
 * API request /search?source=X&facility=Y will return all items where source is X and facility is Y
 
 Example on list:
 
 * API request /?source=X&changedTime=>2022-02-07T12:15:31.5790000Z will return all items where source is X and changeTime is greater than 2022-02-07T12:15:31.5790000Z
-* API request /?source=X&createdTime=>2022-02-07T12:15:31.5790000Z will return all items where source is X and createdTime is greater than 2022-02-07T12:15:31.5790000Z
+* API request /?source=X&createdTime=>2022-02-07T12:15:31.5790000Z will return all items where source is X and createdTime is greater than 2022-02-
+* API request /?source=X&createdTime=<2022-02-07T12:15:31.5790000Z will return all items where source is X and createdTime is less than 2022-02-07T12:15:31.5790000Z07T12:15:31.5790000Z
 * API request /?source=X&facility=Y will return all items where source is X and facility is Y
 
 ## Paging
