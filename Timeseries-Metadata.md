@@ -50,6 +50,22 @@ Timeseries B = [name: _Temperature_Transmitter_, description: _Measuring the tem
 * API request /search/\*Measuring\* will return Timeseries A and Timeseries B
 * API request /search/\*Measuring\*?unit=deg\* will return Timeseries B
 
+### Filter
+
+Both the search and list endpoints supports filtering on metdata properties.
+
+Example on search:
+
+* API request /search?source=X&changedTime=>2022-02-07T12:15:31.5790000Z will return all items where source is X and changeTime is greater than 2022-02-07T12:15:31.5790000Z
+* API request /search?source=X&createdTime=>2022-02-07T12:15:31.5790000Z will return all items where source is X and createdTime is greater than 2022-02-07T12:15:31.5790000Z
+* API request /search?source=X&facility=Y will return all items where source is X and facility is Y
+
+Example on list:
+
+* API request /?source=X&changedTime=>2022-02-07T12:15:31.5790000Z will return all items where source is X and changeTime is greater than 2022-02-07T12:15:31.5790000Z
+* API request /?source=X&createdTime=>2022-02-07T12:15:31.5790000Z will return all items where source is X and createdTime is greater than 2022-02-07T12:15:31.5790000Z
+* API request /?source=X&facility=Y will return all items where source is X and facility is Y
+
 ## Paging
 
 When the client asks for a list of timeseries objects in return, the client can optionally specify a limit (integer) that will limit the number of results to retrieve. For timeseries metadata this limit must be between 1 and 1000. Note that the total result set size of a query cannot exceed 100.000 items.
