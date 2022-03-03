@@ -1,4 +1,4 @@
-# Omnia Streaming
+# Streaming to Omnia Timeseries
 
 There are two approaches to write timeseries data to the Omnia Plant Data Platform:
 
