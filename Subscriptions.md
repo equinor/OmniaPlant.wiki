@@ -11,4 +11,4 @@ Customers can specify the output event-hub using the [Set real-time destination]
 
 Real-time subscriptions by default have a 10 minute duration, but this can be overridden using the `lifeTime` query parameter. 
 
-Use cases for this type of streaming is end user applications where users initiate need for showing live data from a sensor/equipment, eg in a Field app or digital twin app. Data is streamed from the main source for Omnia Industrial IoT, for most assets the process historian (IMS) on corporate network.
+Use cases for this type of streaming is end user applications where user initiate need for showing live data from a sensor/equipment, eg in a Field app or digital twin app. Data is streamed from the main source for Omnia Industrial IoT, for most assets the process historian (IMS) on corporate network.
