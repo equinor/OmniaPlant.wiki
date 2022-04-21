@@ -326,12 +326,12 @@ Content-Type: application/json; charset=utf-8
     {
         "time": "2019-04-12T08:13:44.154Z",
         "value": 0.5,
-        "status": 2147483843
+        "status": 192
     },
     {
         "time": "2019-04-12T08:15:45.232Z",
         "value": 0.51,
-        "status": 2147483857
+        "status": 192
     }
   ]
 }
@@ -356,12 +356,12 @@ Content-Type: application/json; charset=utf-8
         {
           "time": "2019-04-11T11:17:11.023Z",
           "value": 0.88,
-          "status": 2147483654
+          "status": 192
         },
         {
           "time": "2019-04-11T11:18:21.310Z",
           "value": 0.89,
-          "status": 2147483743
+          "status": 192
         }
       ]
     },
@@ -371,12 +371,12 @@ Content-Type: application/json; charset=utf-8
         {
           "time": "2019-04-11T11:15:01.011Z",
           "value": 1,
-          "status": 2147483652
+          "status": 192
         },
         {
           "time": "2019-04-11T11:16:32.855Z",
           "value": 2,
-          "status": 2147483930
+          "status": 192
         }
       ]
     }
