@@ -125,6 +125,6 @@ Request with **async=true** means that you will only get a 202 Accepted response
 
 If you are using this API to add/update data continuously or add/update large amounts of data we recommend using async=true to avoid waiting on the commit confirmation. If it is important for you to wait on the response and see if the write was success or not, we recommend using async=false. 
 
-**Status* codes, see top of this page for valid codes (Good = 192). 
+**Status** codes, see top of this page for valid codes (Good = 192). 
 
 The API currently only supports writing values of type **Double**.
