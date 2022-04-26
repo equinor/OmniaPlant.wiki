@@ -5,9 +5,9 @@
 The Omnia Timeseries API uses OAuth 2.0 and Azure AD as identity provider. The following OAuth 2.0 flows have been tested and verified towards the API:
 
 - OAuth 2.0 Client Credentials Grant Flow for service-to-service using shared secret:
-  <https://docs.microsoft.com/en-us/azure/active-directory/develop/v1-oauth2-client-creds-grant-flow>
+  <https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-oauth2-client-creds-grant-flow>
 - OAuth 2.0 Authorization Code Flow for user impersonation without any secret (client = native app):
-  <https://docs.microsoft.com/en-us/azure/active-directory/develop/v1-protocols-oauth-code>
+  <https://docs.microsoft.com/en-us/azure/active-directory/develop/v2-oauth2-auth-code-flow>
 
 The client can be a web app or a native app. A client secret cannot be used in a native app (public client), because client secrets cannot be reliably stored on devices. It is required for web apps and web APIs (all confidential clients), which have the ability to store the client secret securely on the server side.
 
@@ -52,6 +52,16 @@ Example:
 
 - plant-timeseries-api-public-plant-production with clientId = 67da184b-6bde-43fd-a155-30ed4ff162d2 for Omnia Timeseries API in production with resource id = 141369bd-3dca-4b55-825b-56ad4a69b1fc
 - plant-timeseries-api-public-plant-non-production with clientId = 675bd975-260f-498e-82cd-65f67b34fe7d for Omnia Timeries API in beta with resource id = 32f2a909-8a98-4eb8-b22d-1208d9350cb0
+
+### Managed Service Identity (For Equinor applications in Azure)
+
+If you have a system in Equinor tenant in Azure that supports Managed Service Identity, this identity can be granted access to the Omnia Timeseries API.
+
+To request this
+
+1. Send an e-mail to OmniaIndIoT@equinor.com or create a request here ([link](https://equinor.service-now.com/selfservice?id=sc_cat_item&sys_id=10b937fcdb405810ced996d8db9619ad)) to apply for timeseries access for your identity. Describe the use case, and which identity to use. This _must_ be a Managed Service Identity. It cannot be an app registration.
+2. Omnia IIoT Team will review request and request the required roles for the identity
+3. The identity can now be used to request access tokens for accessing the API
 
 ### Code examples
 
