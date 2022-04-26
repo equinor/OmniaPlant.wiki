@@ -27,7 +27,7 @@
 **Q:** Can I use my own app registration to access the API?<br>
 **A:** You can request `user_impersonation` for your app registration to access the Timeseries API with your own user permissions. For service-to-service access, you can only use app registrations provided by the Omnia IIoT Team.
 
-**Q:** I'm having trouble authenticating with the API. Where can I find help?
+**Q:** I'm having trouble authenticating with the API. Where can I find help?<br>
 **A:** The Omnia Timeseries API uses OAuth 2 for authentication and authorization. The easiest way to use it is using a library such as [MSAL](https://docs.microsoft.com/en-us/azure/active-directory/develop/) which has SDKs for most programming languages. A few examples are also given in [Authentication & Authorization](https://github.com/equinor/OmniaPlant/wiki/Authentication-&-Authorization#code-examples). Also, make sure that you are using one of the [supported flows](https://github.com/equinor/OmniaPlant/wiki/Authentication-&-Authorization#introduction), and using the correct app registration information.
 
 ### Timeseries Data
