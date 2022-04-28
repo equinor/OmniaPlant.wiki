@@ -76,7 +76,7 @@ using Microsoft.Identity.Client;
 var resource = "<resource-id>";
 // Substitute below values with values received from Omnia IIoT Team when registering your project
 var clientId = "<client-id>";
-var clientSecret = "<client-secret>";
+var clientSecret = "<client-secret>"; // IMPORTANT: The client secret must NOT be checked into source code version control system
 var tenantId = "<tenant-id>";
 
 var scope = new string[] { $"{resource}/.default" };
