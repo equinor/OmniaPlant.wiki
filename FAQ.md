@@ -32,7 +32,7 @@
 
 ### Timeseries Data
 
-**Q:** To get data, I need an id for a timeseries, but where can I find it?
+**Q:** To get data, I need an id for a timeseries, but where can I find it?<br>
 **A:** To find timeseries you have access to, use the [list timeseries](https://api.equinor.com/docs/services/Timeseries-api-v1-7/operations/Getall) or [search timeseries](https://api.equinor.com/docs/services/Timeseries-api-v1-7/operations/GetSearchByQuery) endpoints.
 
 **Q:** What is the publishing rate on the timeseries data in the Omnia Timeseries API, i.e. how often is the data refreshed?<br>
