@@ -15,7 +15,7 @@ Here is how you can reach out to the team:
 **2022.04.28 0100 -**<br/>
 Issues with dataflow from on-premise historian to Omnia for several assets.<br/>
 
-**2022.03.31**<br/>
+**2022.03.31** *closed*<br/>
 A minor version 1.7.4 of Timeseries API (prod) will be deployed Thursday March 31st after lunch. Version 1.7 and 1.6 are based on same backend, the clients should notice only minor disturbance and no change in behavior due to the change.<br/>
 
 **2022.02.22** *closed*<br/>
