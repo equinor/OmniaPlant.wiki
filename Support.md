@@ -12,7 +12,10 @@ Here is how you can reach out to the team:
 * Send an e-mail to OmniaIndIoT@equinor.com - If it is a bug, please include a description of the bug, a trace id (if relevant), how to reproduce, expected behavior, screenshots and something about urgency based on your usage. 
 
 ## Operational status 
-**2022.08.15**<br/>
+**2022.08.29**<br/>
+A minor version 1.7.7 of Timeseries API (prod) will be deployed Tuesday Aug 30th after lunch. The clients should notice only minor disturbance and no change in behavior due to the change.<br/>
+
+**2022.08.15** *closed*<br/>
 **Timeseries API v1.6 sunset.** 
 Timeseries API v1.6 (test and prod) will be removed / made unavailable from week 34.2022. Current supported version is 1.7, all consumers should be on this version now.<br/>
 
