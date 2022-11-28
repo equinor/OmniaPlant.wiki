@@ -15,7 +15,7 @@ Here is how you can reach out to the team:
 **2022.11.29 1100**<br/>
 A **minor upgrade of Timeseries API backend (timeseries DB)** will be performed after lunch. Clients should not notice, except for a small performance decrease while each of the nodes are restarted.<br/>
 
-**2022.08.29**m*closed*<br/>
+**2022.08.29** *closed*<br/>
 A minor version 1.7.7 of Timeseries API (prod) will be deployed Tuesday Aug 30th after lunch. The clients should notice only minor disturbance and no change in behavior due to the change.<br/>
 
 **2022.08.15** *closed*<br/>
