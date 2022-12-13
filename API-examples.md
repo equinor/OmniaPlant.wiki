@@ -142,7 +142,8 @@ Content-Type: application/json; charset=utf-8
   "description": "Flow Rate",
   "step": true,
   "unit": "m3/s",
-  "assetId": "Åsgard A",
+  "assetId": "ASGA",
+  "facility": "1190",
   "externalId": ""
 }
 ```
