@@ -33,7 +33,7 @@
 ### Timeseries Data
 
 **Q:** To get data, I need an id for a timeseries, but where can I find it?<br>
-**A:** To find timeseries you have access to, use the [list timeseries](https://api.equinor.com/docs/services/Timeseries-api-v1-7/operations/Getall) or [search timeseries](https://api.equinor.com/docs/services/Timeseries-api-v1-7/operations/GetSearchByQuery) endpoints.
+**A:** To find timeseries you have access to, use the list timeseries or search timeseries endpoints, see [API examples](https://github.com/equinor/OmniaPlant/wiki/API-examples#get-all-timeseries-metadata-objects-with-a-limit-on-two-objects-per-response).
 
 **Q:** What is the publishing rate on the timeseries data in the Omnia Timeseries API, i.e. how often is the data refreshed?<br>
 **A:** For timeseries data originating from the on-premise Historians, the publishing rate is less than 2 minutes, i.e. data is refreshed every 2 minutes. For the Peregrino plant, the publishing rate is 1 minute.
