@@ -88,6 +88,7 @@ Federation shall be used with care, typical use cases will be:
 Data from "on premise" historians.
 
 #### **Federation IMS limitations** 
+- federation is not implemented on plants using Bazefield as IMS/historian
 - limit on data/aggregates not supported
 - fill on data/aggregates not supported, will act as fill none
 - data/aggregates, only one aggregate per request supported
