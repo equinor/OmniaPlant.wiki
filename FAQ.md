@@ -59,7 +59,7 @@
 **A:** No, they will have separate id's.
 
 **Q:** What does the attribute "terminal" mean?<br>
-**A:** On some facilities using IP21 as process historian, tags may contain multiple datasets, where each dataset must be identified with the attribute "terminal". Inside IP21 this attribute is similar to "map". This extra attribute is needed to identify datasets on tags on Snorre A, Snorre B, and data from electro-system at Kårstø. If no terminal is indicated, a "default" terminal, if set on source (IP21), will be used.
+**A:** On some facilities using IP21 as process historian, tags may contain multiple datasets, where each dataset must be identified with the attribute "terminal". Inside IP21 this attribute is similar to "map". This extra attribute is needed to identify datasets on tags from Snorre A, Snorre B, and  electro-system at Kårstø. If no terminal is indicated, the "default" terminal, if set on source (IP21), will be used.
 
 
 ### Omnia Timeseries API versus Data Lake
