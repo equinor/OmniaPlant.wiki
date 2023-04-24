@@ -36,7 +36,7 @@
 **A:** To find timeseries you have access to, use the list timeseries or search timeseries endpoints, see [API examples](https://github.com/equinor/OmniaPlant/wiki/API-examples#get-all-timeseries-metadata-objects-with-a-limit-on-two-objects-per-response).
 
 **Q:** What is the publishing rate on the timeseries data in the Omnia Timeseries API, i.e. how often is the data refreshed?<br>
-**A:** For timeseries data originating from the on-premise Historians, the publishing rate is less than 2 minutes, i.e. data is refreshed every 2 minutes. For the Peregrino plant, the publishing rate is 1 minute.
+**A:** For timeseries data originating from the on-premise Historians, the publishing rate is less than 2 minutes, i.e. data is refreshed every 2 minutes.
 
 **Q:** In the Omnia Timeseries API, will I find all timeseries ("tags") that exist in the on-premise Historians?<br>
 **A:** No, timeseries ("tags") are made available in the Omnia Timeseries DB and Omnia Timeseries API case by case, so it is use-case driven. That said, in the Omnia Timeseries API you will also find data that don't exist in the on-premise Historians, such as new derived and calculated data from projects.
@@ -48,7 +48,7 @@
 **A:** Yes, the data must be in the Omnia Timeseries DB to get it from Omnia Timeseries API. In version 1.7 the federation concept was introduced. This allow access to timeseries data not stored in Omnia, reading directly from on-premise historians.
 
 **Q:** What is timeseries federation?<br>
-**A:** The federation concept allows the consumer to read data that is not replicated into the Omnia Timeseries container/database. It was introduced in version 1.7.
+**A:** The federation concept allows the consumer to read data that is not replicated into the Omnia Timeseries container/database. It was introduced in version 1.7. Federation is supported for plants that use PI or IP21 as process historian.
 
 ### Timeseries Metadata
 
