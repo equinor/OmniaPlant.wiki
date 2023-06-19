@@ -12,7 +12,10 @@ Here is how you can reach out to the team:
 * Send an e-mail to OmniaIndIoT@equinor.com - If it is a bug, please include a description of the bug, a trace id (if relevant), how to reproduce, expected behavior, screenshots and something about urgency based on your usage. 
 
 ## Operational status 
-**2023.03.17**<br/>
+**2023.06.19**<br/>
+A minor version release of Timeseries API (prod) will be deployed Monday March 20th after lunch. The clients should not notice any disturbance, nor no change in behavior due to the change. The main new feature in this version is improved caching of "latest" values.<br/>
+
+**2023.03.17** *closed*<br/>
 A minor version release of Timeseries API (prod) will be deployed Monday March 20th after lunch. The clients should not notice any disturbance, nor no change in behavior due to the change.<br/>
 
 **2022.11.29 1100** *closed*<br/>
