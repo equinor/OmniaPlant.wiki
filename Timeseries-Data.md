@@ -29,7 +29,7 @@ A single data point returned from the API will consist of a timestamp, value and
 | BadSubstituteValue  | 60 | | 60 | 6 |
 | Good but Null  | 256 | | n/a | 0 with null value |
 
-When requesting timeseries data (both raw and aggregated) you filter on the status. If you e.g. filter on status = 192 only datapoints with status = 192 will be returned.
+When requesting timeseries data (both raw and aggregated) you filter on the status. If you e.g. filter on status = 192 only datapoints with status = 192 will be returned. Use filter on status with care, as it reduces the request performance.
 
 The Omnia Timeseries API currently only supports values of type Double.
 
@@ -46,7 +46,7 @@ The sample data points in the below table are used to describe and exemplify the
 
 ## **Outside points**
 
-When requesting raw data points within a given time window, the client can optionally specify a _includeOutsidePoints_ boolean (true or false) that determines whether or not the data points immediately before (left outside) and after (right outside) the time window shall be included in the result. When querying with outside points. We limit how far outside we search equal to the size of the time window used in query, ie when searching for 1 hr of data, we look 1 hr before for first left outside point, and 1 hr after for first right outside point. This can be useful for interpolating data.
+When requesting raw data points within a given time window, the client can optionally specify a _includeOutsidePoints_ boolean (true or false) that determines whether or not the data points immediately before (left outside) and after (right outside) the time window shall be included in the result. When querying with outside points. We limit how far outside we search equal to the size of the time window used in query, ie when searching for 1 hr of data, we look 1 hr before for first left outside point, and 1 hr after for first right outside point. This can be useful for interpolating data. Use _includeOutsidePoints_ with care, as it reduces the performance of the request.
 
 The following request will return the data points with value = 2, 3 and 4 which are within the time window. Since includeOutsidePoints is set to true, the API will also return the data point with value = 1 since it is the first data point **before** the given time window, and it will return the data point with value = 5 since it is the first data point **after** the given time window.
 
