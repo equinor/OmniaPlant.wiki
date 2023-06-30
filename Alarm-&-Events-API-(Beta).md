@@ -6,11 +6,11 @@ TODO: < Data lineage description >
 
 ## Facilities supported
 
-The API is released before dataflow from all facilities is implemented. Use the GetSources end point to se which facilities are available in the API.
+The API is released before data from all facilities is implemented, use the GetSources end point to se which facilities are available in the API.
 
 ## Access regime
 
-The acess is restricterd per facility. Perons and/or systems having access to Timeseries for a certain facility, will have access to Alarms & Events for the same facility.
+The access is restricted per facility. Systems and/or persons having access to Timeseries for a certain facility, will have access to Alarms & Events for the same facility.
 
 ## Data set - short description
 
@@ -20,6 +20,10 @@ TODO:
 < basis for harminization - TR1494 >
 
 ## Filtering
+
+In order to ensure effective use of the API, limiting the result set to what is actually of interest, the filtering capabilities should be used.
+This table shows how you can utilize filters to limit the result.
+
 
 TODO:
 < list the fields that can be filtered, and how to use the filter options >
