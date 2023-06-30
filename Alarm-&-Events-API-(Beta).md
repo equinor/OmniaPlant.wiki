@@ -27,9 +27,9 @@ This table shows how you can utilize filters on parameters to limit the result. 
 |Parameter         | Description      | Example |
 |-------------------|------------------|----------------|
 | **Facility** |Facility code, as fetched from GetSources. |  |
-| **sourceName**     | The source for the data you want to query. It may be equal to a "tag" / functional location, but this is not standardized. Will differ from facility to facility.    | 19* : To get all A&E from system 19           |
+| **sourceName**     | The source for the data you want to query. It may be equal to a "tag" / functional location, but this is not standardized. Will differ from facility to facility.    | "19*" -  To get all A&E from system 19           |
 | startTime |The start time for events you will retrieve, should be used in most cases to reduce the result set returned. Format - date-time (as date-time in RFC3339).|2023-06-29T00:00:00|
-| endTime |Format - date-time (as date-time in RFC3339).| 2023-06-30T00:00:00
+| endTime |Format - date-time (as date-time in RFC3339).| 2023-06-30T23:59:59
 
 TODO:
 < list the fields that can be filtered, and how to use the filter options >
