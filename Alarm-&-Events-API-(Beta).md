@@ -27,7 +27,7 @@ This table shows how you can utilize filters on parameters to limit the result. 
 |Parameter         | Description      | Example |
 |-------------------|------------------|----------------|
 | **Facility** |Facility code, as fetched from GetSources. |  |
-| **Sourcename**     | The source for the data you want to query. It may be equal to a "tag" / functional location, but this is not standardized. Will differ from facility to facility.    |           |
+| **sourceName**     | The source for the data you want to query. It may be equal to a "tag" / functional location, but this is not standardized. Will differ from facility to facility.    | 19* : To get all A&E from system 19           |
 
 TODO:
 < list the fields that can be filtered, and how to use the filter options >
