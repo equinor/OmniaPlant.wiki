@@ -22,8 +22,12 @@ TODO:
 ## Filtering
 
 In order to ensure effective use of the API, limiting the result set to what is actually of interest, the filtering capabilities should be used.
-This table shows how you can utilize filters to limit the result.
+This table shows how you can utilize filters on parameters to limit the result. Bold parameters are mandatory.
 
+| Parameter         | Description      | Example |
+|-------------------|------------------|----------------|
+| **Facility** |  |  |
+| **Sourcename**     |   |           |
 
 TODO:
 < list the fields that can be filtered, and how to use the filter options >
