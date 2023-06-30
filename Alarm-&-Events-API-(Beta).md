@@ -24,9 +24,9 @@ TODO:
 In order to ensure effective use of the API, limiting the result set to what is actually of interest, the filtering capabilities should be used.
 This table shows how you can utilize filters on parameters to limit the result. Bold parameters are mandatory.
 
-| Parameter         | Description      | Example |
+|Parameter         | Description      | Example |
 |-------------------|------------------|----------------|
-| **Facility** |  |  |
+| **Facility** |Facility code, as fetched from GetSources. |  |
 | **Sourcename**     |   |           |
 
 TODO:
