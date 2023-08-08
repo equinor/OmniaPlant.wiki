@@ -8,7 +8,7 @@ The APIs shall speak the same language as its users, the user shall know what fu
 
 ## Documentation
 
-You can find some [examples](https://github.com/equinor/OmniaPlant/wiki/API-examples) and description on usage here on this wiki, while more details on all the endpoints and description of their parameters can be found in the [APIM API browser](https://api.equinor.com/docs/services/).
+You can find some [examples](https://github.com/equinor/OmniaPlant/wiki/API-examples) and description on usage here on this wiki, while more details on all the endpoints and description of their parameters can be found in the [APIM API browser](https://api.equinor.com/apis).
 
 ## Authentication
 
