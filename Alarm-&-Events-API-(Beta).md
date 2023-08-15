@@ -36,10 +36,53 @@ TODO:
 < list the fields that can be filtered, and how to use the filter options >
 
 
-# API Examples
+## API Examples (Beta)
 
-## List all facilities with data available in API
+### List all facilities with data available in API
 
-## Get all from xx from source yy
+```http
+GET https://api-test.gateway.equinor.com/iiot/ae/v1/sources HTTP/1.1
+Host: {host}
+Connection: keep-alive
+Authorization: Bearer {accessToken}
+```
+
+Response:
+
+```json
+{
+    "items": [{
+        "facility": "AHA"
+    }, {
+        "facility": "ASGA"
+    }, {
+        "facility": "ASGB"
+    }, {
+        "facility": "GFA"
+    }, {
+        "facility": "GFB"
+    }, {
+        "facility": "GFC"
+    }, {
+        "facility": "GKR"
+    }, {
+        "facility": "HD"
+    }, {
+        "facility": "KRIS"
+    }, {
+        "facility": "MLA"
+    }, {
+        "facility": "NOR"
+    }, {
+        "facility": "OSF"
+    }, {
+        "facility": "TROA"
+    }, {
+        "facility": "VIS"
+    }]
+}
+```
+
+### Get all from xx from source yy
 
 
