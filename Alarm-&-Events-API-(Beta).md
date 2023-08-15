@@ -34,3 +34,12 @@ This table shows how you can utilize filters on parameters to limit the result. 
 
 TODO:
 < list the fields that can be filtered, and how to use the filter options >
+
+
+# API Examples
+
+## List all facilities with data available in API
+
+## Get all from xx from source yy
+
+
