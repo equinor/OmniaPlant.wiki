@@ -13,8 +13,7 @@ Here is how you can reach out to the team:
 
 ## Operational status 
 **2023.08.18** *closeD*Æ<br/>
-Dataflow from Snorre A temporarily on pause. This is due to a change on IP21, enforcing a need for time consuming updates on Omnia metadata / indexes.
-Data pipelines re-established and data from Snorre A up to date 22.08 15:00.<br/>
+Dataflow from Snorre A temporarily on pause. This is due to a change on IP21, enforcing a need for time consuming updates on Omnia metadata / indexes. <br> Data pipelines re-established and data from Snorre A up to date 22.08 15:00.<br/>
 
 
 **2023.06.19** *closed*<br/>
