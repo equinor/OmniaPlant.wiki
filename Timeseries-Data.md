@@ -96,6 +96,8 @@ Data from "on premise" historians.
 - time span limitations, 7 days for raw, 30 days for aggregated
 - compact (protobuf) not supported
 - first and last when federated source is IP21 historian, time range must be given
+- start and end time should be aligned to aggregate interval
+- misaligned aggregate window can produce unexpected results
 
 ### **Federation DataLake**
 
