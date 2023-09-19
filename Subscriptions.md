@@ -15,7 +15,7 @@ Use cases for this type of streaming is end user applications where user initiat
 
 Applications must be granted Subscriptions.Realtime on omnia-iiot-subscriptions-api-production to be able to use this function.
 
-Realtime subscriptions are available for data from historians on these plants:
-Johan Sverdrup<br>
-Snorre A. NB, only default map/terminal supported<br>
-Visund
+Realtime subscriptions are available for data from historians on these plants:<br>
+- Johan Sverdrup<br>
+- Snorre A. NB, only default map/terminal supported<br>
+- Visund<br>
