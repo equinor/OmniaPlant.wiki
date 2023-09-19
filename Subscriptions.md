@@ -16,6 +16,19 @@ Use cases for this type of streaming is end user applications where user initiat
 Applications must be granted Subscriptions.Realtime on omnia-iiot-subscriptions-api-production to be able to use this function.
 
 Realtime subscriptions are available for data from historians on these plants:<br>
+- Aasta Hansteen<br>
+- Gina Krog<br>
+- Gudrun<br>
+- Heidrun<br>
 - Johan Sverdrup<br>
+- Kristin<br>
+- Mariner<br>
+- Martin Linge<br>
+- Norne<br>
+- Sleipner<br>
 - Snorre A. NB, only default map/terminal supported<br>
+- Statfjord A, B, C<br>
+- Valemon<br>
 - Visund<br>
+- Åsgard A<br>
+- Åsgard B<br>
