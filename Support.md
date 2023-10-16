@@ -13,7 +13,7 @@ Here is how you can reach out to the team:
 
 ## Operational status 
 **2023.10.16** *closed*<br/>
-Omnia Timeseries API unavailable since 20231014 afternoon<br> Error fixed 20231016 0740.<br/>
+Omnia Timeseries API unavailable since 20231014 afternoon.<br> Error fixed 20231016 0740.<br/>
 
 **2023.08.18** *closed*<br/>
 Dataflow from Snorre A temporarily on pause. This is due to a change on IP21, enforcing a need for time consuming updates on Omnia metadata / indexes. <br> Data pipelines re-established and data from Snorre A up to date 22.08 15:00.<br/>
