@@ -12,6 +12,10 @@ Here is how you can reach out to the team:
 * Send an e-mail to OmniaIndIoT@equinor.com - If it is a bug, please include a description of the bug, a trace id (if relevant), how to reproduce, expected behavior, screenshots and something about urgency based on your usage. 
 
 ## Operational status 
+**2023.11.06**<br/>
+Issues with dataflow from many facilities since 04.11, will be investigated.<br/>
+
+
 **2023.10.16** *closed*<br/>
 Omnia Timeseries API unavailable since 20231014 afternoon.<br> Error fixed 20231016 0740.<br/>
 
