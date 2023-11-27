@@ -4,6 +4,8 @@ Alarm & Events API, exposing A&E data from SAS/SCADA systems, released to prod u
 
 Original data source is SAS/SCADA system on facility, but source for pipelines to Omnia is copy of these data provided in databases on office/corporate network, as show in the [EA Architecture Diagram](https://ea.equinor.com/companyea/?oid=3c12be71-3715-450e-8d67-96164807dcf5). 
 
+The API is found in Equinor API portal, [here](https://api.equinor.com/api-details#api=iiot-ae-api-v1) (sign in required).
+
 ## Facilities supported
 
 The API is released before data from all facilities is implemented, use the GetSources end point to se which facilities are available in the API.
@@ -12,6 +14,8 @@ Per November 2023 data is provided for 16 facilities (Norway, UK), work will be 
 ## Access regime
 
 The access is restricted per facility. Systems and/or persons having access to Timeseries for a certain facility, will have access to Alarms & Events for the same facility.
+
+Teams that intend to utilize the Alarm & Events data through the API, please make a request to Omnia Industrial IoT via Services@Equinor, [here](https://equinor.service-now.com/selfservice?id=sc_cat_item&table=sc_cat_item&sys_id=10b937fcdb405810ced996d8db9619ad). Until further note, tick the "Timeseries in Omnia" check box.
 
 ## Data set - short description
 
