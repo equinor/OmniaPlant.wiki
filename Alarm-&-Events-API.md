@@ -15,7 +15,7 @@ Per November 2023 data is provided for 16 facilities (Norway, UK), work will be 
 
 The access is restricted per facility. Systems and/or persons having access to Timeseries for a certain facility, will have access to Alarms & Events for the same facility.
 
-Teams that intend to utilize the Alarm & Events data through the API, please make a request to Omnia Industrial IoT via Services@Equinor, [here](https://equinor.service-now.com/selfservice?id=sc_cat_item&table=sc_cat_item&sys_id=10b937fcdb405810ced996d8db9619ad). Until further note, tick the "Timeseries in Omnia" check box.
+Teams that intend to utilize the Alarm & Events data through the API, please make a request to Omnia Industrial IoT via Services@Equinor, [here](https://equinor.service-now.com/selfservice?id=sc_cat_item&table=sc_cat_item&sys_id=10b937fcdb405810ced996d8db9619ad). Until further notice, tick the "Timeseries in Omnia" check box.
 
 ## Data set - short description
 
