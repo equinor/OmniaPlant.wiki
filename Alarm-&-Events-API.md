@@ -1,12 +1,13 @@
-# Alarm & Events API (Beta)
+# Alarm & Events API
 
-Alarm & Events API, exposing A&E data from SAS/SCADA systems, will be relased autumn 2023. Data is available in the API with a few (2-5) minutes delay after the event has happened in the source system.
+Alarm & Events API, exposing A&E data from SAS/SCADA systems, released to prod ultimo November 2023. Data is available in the API with a few (2-5) minutes delay after the event has happened in the source system.
 
-TODO: < Data lineage description >
+Original data source is SAS/SCADA system on facility, but source for pipelines to Omnia is copy of these data provided in databases on office/corporate network, as show in the [EA Architecture Diagram](https://ea.equinor.com/companyea/?oid=3c12be71-3715-450e-8d67-96164807dcf5). 
 
 ## Facilities supported
 
 The API is released before data from all facilities is implemented, use the GetSources end point to se which facilities are available in the API.
+Per November 2023 data is provided for 16 facilities (Norway, UK), work will be continued to add further facilities.
 
 ## Access regime
 
