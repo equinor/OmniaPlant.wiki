@@ -17,6 +17,8 @@ The access is restricted per facility. Systems and/or persons having access to T
 
 Teams that intend to utilize the Alarm & Events data through the API, please make a request to Omnia Industrial IoT via Services@Equinor, [here](https://equinor.service-now.com/selfservice?id=sc_cat_item&table=sc_cat_item&sys_id=10b937fcdb405810ced996d8db9619ad). Until further notice, tick the "Timeseries in Omnia" check box.
 
+In order to access the API, this API permission is needed. API: omnia-iiot-ae-api-production, Permission: AE.Read. The Omnia Ind IoT will provide that, ref bullet above.
+
 ## Data set - short description
 
 TODO:
