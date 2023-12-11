@@ -148,6 +148,39 @@ Content-Type: application/json; charset=utf-8
 }
 ```
 
+### Get or Add timeseries metadata objects
+
+The example below will get the first item as the metadata already exists and will create the second item as it doesn't exists in the database. If the same request is posted at a later time both metadata will exists and they will be returned.
+
+```http
+POST /plant/timeseries/{version}/getoradd HTTP/1.1
+Host: {host}
+Connection: keep-alive
+Authorization: Bearer {accessToken}
+Content-Type: application/json; charset=utf-8
+```
+
+```json
+[
+  {
+  "name": "MY_EXISTING_TAG",
+  "description": "Flow Rate",
+  "step": false,
+  "unit": "m3/s",
+  "facility": "1190",
+  "externalId": "1234"
+  },
+  {
+  "name": "MY_NEW_TAG",
+  "description": "Flow Rate",
+  "step": false,
+  "unit": "m3/s",
+  "facility": "1190",
+  "externalId": "5678"
+  }
+]
+```
+
 ### Partial update of a timeseries metadata object
 
 ```http
@@ -458,9 +491,9 @@ Content-Type: application/json; charset=utf-8
 
 ## Federation
 
-### All endpoints in [datapoints](https://github.com/equinor/OmniaPlant/wiki/API-examples#datapoints) supported with [limitations](https://github.com/equinor/OmniaPlant/wiki/Timeseries-Data#federation-introduced-in-version-17). 
+### All endpoints in [datapoints](https://github.com/equinor/OmniaPlant/wiki/API-examples#datapoints) supported with [limitations](https://github.com/equinor/OmniaPlant/wiki/Timeseries-Data#federation-introduced-in-version-17).
 
-Use parameter federationSource=IMS for on premise" historians or federationSource=DataLake for DataLake 
+Use parameter federationSource=IMS for on premise" historians or federationSource=DataLake for DataLake
 
 ### Get data points (timeseries data) within a given time window by facility, name and/or terminal.
 
