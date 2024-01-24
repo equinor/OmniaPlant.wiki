@@ -46,7 +46,7 @@ This table shows how you can utilize filters on parameters to limit the result. 
 | ackedState | Acked, Acknowledged,Unacknowledged etc.|
 | alarmState | New, Active, Acked, Hidden, Shelved, Normal, Return, Inactive |
 
-## API Examples (Beta)
+## API Examples 
 
 ### List all facilities with data available in API
 
@@ -93,7 +93,8 @@ Response:
 }
 ```
 
-### Get first event from source "19DP2154A" at Åsgard A after a given time. "otherFields" included, so that we can see how data looked in the source before harmonized in Omnia.
+### Get first event from a specific source
+Get first event from source "19DP2154A" at Åsgard A after a given time. "otherFields" included, so that we can see how data looked in the source before harmonized in Omnia.
 
 ```http
 GET https://api.gateway.equinor.com/iiot/ae/v1/events/ASGA?sourceName=19DP2154A&startTime=2024-01-24T08:30:00&sort=Asc&includeOtherFields=true&limit=1 HTTP/1.1
