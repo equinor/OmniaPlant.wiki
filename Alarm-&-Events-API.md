@@ -144,7 +144,8 @@ Response:
 }
 ```
 
-### Get latest Priority 2 Alarm  from KRIStin
+### Get latest Alarm with a specific priority.
+Get latest Priority 2 Alarm  from KRIStin. The clue to get the latest is "sort=Desc".
 
 ```http
 GET https://api.gateway.equinor.com/iiot/ae/v1/events/KRIS?sourceName=*&sort=Desc&includeOtherFields=false&priority=2&limit=1 HTTP/1.1
