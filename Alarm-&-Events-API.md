@@ -36,7 +36,7 @@ Data returned in API is shortly described in table below.
 | priority | Priority, harmonized according to TR1494; Mapping table Severity - Priority - Priority Text (pr. facility)| 1 - Safety Critical alarms, 2 - Critical alarms, 3 - Less Critical alarms, 4 - Non-Critical alarms |
 | condition | Alarm | Event identifier: HH, H, L, LL, Alarm, Limit, Value, Deviation, Manual, Forced, Blocked… |
 | activeState | State; on or off | True, False |
-| ackedState | Acked, Acknowledged,Unacknowledged etc.| True, False |
+| ackedState | Acked, Acknowledged, Unacknowledged etc.| True, False |
 | alarmState | New, Active, Acked, Hidden, Shelved, Normal, Return, Inactive. Harmonized according to TR1494 |
 
 ## Filtering
