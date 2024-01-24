@@ -9,7 +9,7 @@ The API is found in Equinor API portal, [here](https://api.equinor.com/api-detai
 ## Facilities supported
 
 The API is released before data from all facilities is implemented, use the GetSources end point to se which facilities are available in the API.
-Per November 2023 data is provided for 16 facilities (Norway, UK), work will be continued to add further facilities.
+Per December 2023 data is provided for 14 facilities (Norway), work will be continued to add further EPN and EPI facilities.
 
 ## Access regime
 
