@@ -26,15 +26,17 @@ Data returned in API is shortly described in table below.
 |-------------------|------------------|----------------|
 | **Facility** |Facility code, as fetched from GetSources. |  |
 | **sourceName**     | The source for the data you want to query. It may be equal to a "tag" / functional location, but this is not standardized. Will differ from facility to facility.    | 19* -  To get all A&E from system 19           |
+| description | The [tag] description | 
 | startTime |The start time for events you will retrieve, should be used in most cases to reduce the result set returned. Format - date-time (as date-time in RFC3339).|2023-06-29T00:00:00|
 | endTime |Format - date-time (as date-time in RFC3339).| 2023-06-30T23:59:59 |
 | eventType |OPC: Simple, Tracking or Condition|
 | eventCategory|OPC: EventCategoryName. Other: Name of EventCategory of originating EventLog: Operator, System, Process, Alarm… |
 | message |Event description: On, Off, Start, Stop, Running, Open, Close, Opened, Closed etc. |
 | severity|Severity as received from datasource |
-| priority | Priority, harmonized according to TR1494; Mapping table Severity - Priority - Priority Text (pr. facility)|
+| priority | Priority, harmonized according to TR1494; Mapping table Severity - Priority - Priority Text (pr. facility)| 1 - Safety Critical alarms, 2 - Critical alarms, 3 - Less Critical alarms, 4 - Non-Critical alarms |
 | condition | Alarm | Event identifier: HH, H, L, LL, Alarm, Limit, Value, Deviation, Manual, Forced, Blocked… |
-| ackedState | Acked, Acknowledged,Unacknowledged etc.|
+| activeState | State; on or off | True, False |
+| ackedState | Acked, Acknowledged,Unacknowledged etc.| True, False |
 | alarmState | New, Active, Acked, Hidden, Shelved, Normal, Return, Inactive. Harmonized according to TR1494 |
 
 ## Filtering
