@@ -32,15 +32,15 @@ Data returned in API is shortly described in table below.
 | eventCategory|OPC: EventCategoryName. Other: Name of EventCategory of originating EventLog: Operator, System, Process, Alarm… |
 | message |Event description: On, Off, Start, Stop, Running, Open, Close, Opened, Closed etc. |
 | severity|Severity as received from datasource |
-| priority | Priority according to TR1494; Mapping table Severity - Priority - Priority Text (pr. facility)|
+| priority | Priority, harmonized according to TR1494; Mapping table Severity - Priority - Priority Text (pr. facility)|
 | condition | Alarm | Event identifier: HH, H, L, LL, Alarm, Limit, Value, Deviation, Manual, Forced, Blocked… |
 | ackedState | Acked, Acknowledged,Unacknowledged etc.|
-| alarmState | New, Active, Acked, Hidden, Shelved, Normal, Return, Inactive |
+| alarmState | New, Active, Acked, Hidden, Shelved, Normal, Return, Inactive. Harmonized according to TR1494 |
 
 ## Filtering
 
 In order to ensure effective use of the API, limiting the result set to what is actually of interest, the filtering capabilities should be used.
-Filtering can be applied on all the above mentioned attributes.
+Filtering can be applied on all the above mentioned attributes. Facility and sourceName are mandatory, the latter may be "*" for "all".
 
 ## API Examples 
 
