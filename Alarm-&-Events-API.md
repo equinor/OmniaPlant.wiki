@@ -51,7 +51,7 @@ This table shows how you can utilize filters on parameters to limit the result. 
 ### List all facilities with data available in API
 
 ```http
-GET https://api-test.gateway.equinor.com/iiot/ae/v1/sources HTTP/1.1
+GET https://api.gateway.equinor.com/iiot/ae/v1/sources HTTP/1.1
 Host: {host}
 Connection: keep-alive
 Authorization: Bearer {accessToken}
