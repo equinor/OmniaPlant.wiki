@@ -143,3 +143,40 @@ Response:
     "continuationToken": "eyJPZmZzZXQiOjF9"
 }
 ```
+
+### Get latest Priority 2 Alarm  from KRIStin
+
+```http
+GET https://api.gateway.equinor.com/iiot/ae/v1/events/KRIS?sourceName=*&sort=Desc&includeOtherFields=false&priority=2&limit=1 HTTP/1.1
+HTTP/1.1
+Host: {host}
+Connection: keep-alive
+Authorization: Bearer {accessToken}
+```
+
+Response:
+
+```json
+{
+    "items": [{
+        "timestamp": "2024-01-24T09:19:10.0550000Z",
+        "sourceName": "18TT3303",
+        "description": "Oppstrøms choke, brønn 3, ramme P",
+        "eventType": "Condition",
+        "eventCategory": "ProcessAlarm",
+        "message": "H",
+        "severity": null,
+        "priority": 2,
+        "condition": "WH",
+        "alarmState": "Aktiv",
+        "ackedState": false,
+        "activeState": true,
+        "suppressedOrShelved": false,
+        "node": "S04-PS74",
+        "processArea": "Subsea",
+        "actiontime": null
+    }],
+    "continuationToken": "eyJPZmZzZXQiOjF9"
+}
+```
+
