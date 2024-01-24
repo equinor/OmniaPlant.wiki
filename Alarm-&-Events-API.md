@@ -148,7 +148,7 @@ Response:
 Get latest Priority 2 Alarm  from KRIStin. The clue to get the latest is "sort=Desc".
 
 ```http
-GET https://api.gateway.equinor.com/iiot/ae/v1/events/KRIS?sourceName=*&sort=Desc&includeOtherFields=false&priority=2&limit=1 HTTP/1.1
+GET https://api.gateway.equinor.com/iiot/ae/v1/events/KRIS?sourceName=*&sort=Desc&includeOtherFields=false&priority=2&limit=1
 HTTP/1.1
 Host: {host}
 Connection: keep-alive
@@ -180,4 +180,16 @@ Response:
     "continuationToken": "eyJPZmZzZXQiOjF9"
 }
 ```
+
+### Return Events in time window, exclude some items.
+Use != to exclude specific items from list, here 2 sources are excluded (result not shown).
+
+```http
+GET https://api.gateway.equinor.com/iiot/ae/v1/events//GFA?sourceName=*&sort=desc&SourceName!=AHYT-Q-ACOF&SourceName!=FIELDBUS&limit=200&startTime=2023-02-02T02:00:00&endTime=2023-02-19T02:00:00
+HTTP/1.1
+Host: {host}
+Connection: keep-alive
+Authorization: Bearer {accessToken}
+```
+
 
