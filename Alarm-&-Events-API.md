@@ -93,6 +93,56 @@ Response:
 }
 ```
 
-### Get all from xx from source yy
+### Get first event from source "19DP2154A" at Åsgard A after a given time. "otherFields" included, so that we can see how data looked in the source before harmonized in Omnia.
 
+```http
+GET https://api.gateway.equinor.com/iiot/ae/v1/events/ASGA?sourceName=19DP2154A&startTime=2024-01-24T08:30:00&sort=Asc&includeOtherFields=true&limit=1 HTTP/1.1
+Host: {host}
+Connection: keep-alive
+Authorization: Bearer {accessToken}
+```
 
+Response:
+
+```json
+{
+    "items": [{
+        "timestamp": "2024-01-24T08:30:01.0800000Z",
+        "sourceName": "19DP2154A",
+        "description": "Fiscal Metering Topside Subsea",
+        "eventType": "Condition",
+        "eventCategory": "SystemAlarm",
+        "message": "Forrige WriteOnChange ikke eksekvert",
+        "severity": null,
+        "priority": 2,
+        "condition": null,
+        "alarmState": "DigAlActive",
+        "ackedState": false,
+        "activeState": true,
+        "suppressedOrShelved": false,
+        "node": "PCU132",
+        "processArea": null,
+        "actiontime": null,
+        "otherFields": {
+            "dB_ID": 415776853,
+            "priority": "Pri 2",
+            "eventType": "Systemalarm",
+            "acked": false,
+            "priority_NR": 2,
+            "eventType_NR": 1,
+            "alarmState_NR": 5,
+            "alarmLevel_NR": 7,
+            "eventSubType_NR": 0,
+            "origin": "PIO.01.000.0111.0115.PT.~0001",
+            "members": "",
+            "suppState": 1,
+            "redunRole": 2,
+            "cause": 1,
+            "seq": 6169,
+            "eventId": "00000000-0000-0080-8000-000018c84055"
+        }
+    }],
+    "totalCount": 8,
+    "continuationToken": "eyJPZmZzZXQiOjF9"
+}
+```
