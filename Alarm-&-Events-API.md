@@ -20,16 +20,7 @@ Teams that intend to utilize the Alarm & Events data through the API, please mak
 In order to access the API, this API permission is needed. API: omnia-iiot-ae-api-production, Permission: AE.Read. The Omnia Ind IoT will provide that, ref bullet above.
 
 ## Data set - short description
-
-TODO:
-< list fields >
-< harmonized fields >
-< basis for harminization - TR1494 >
-
-## Filtering
-
-In order to ensure effective use of the API, limiting the result set to what is actually of interest, the filtering capabilities should be used.
-This table shows how you can utilize filters on parameters to limit the result. Bold parameters are mandatory.
+Data returned in API is shortly described in table below.
 
 |Parameter         | Description      | Example |
 |-------------------|------------------|----------------|
@@ -45,6 +36,11 @@ This table shows how you can utilize filters on parameters to limit the result. 
 | condition | Alarm | Event identifier: HH, H, L, LL, Alarm, Limit, Value, Deviation, Manual, Forced, Blocked… |
 | ackedState | Acked, Acknowledged,Unacknowledged etc.|
 | alarmState | New, Active, Acked, Hidden, Shelved, Normal, Return, Inactive |
+
+## Filtering
+
+In order to ensure effective use of the API, limiting the result set to what is actually of interest, the filtering capabilities should be used.
+Filtering can be applied on all the above mentioned attributes.
 
 ## API Examples 
 
@@ -94,7 +90,7 @@ Response:
 ```
 
 ### Get first event from a specific source
-Get first event from source "19DP2154A" at Åsgard A after a given time. "otherFields" included, so that we can see how data looked in the source before harmonized in Omnia.
+Get first event (limit=1) from source "19DP2154A" at Åsgard A after a given time. "otherFields" included, so that we can see how data looked in the source before harmonized in Omnia.
 
 ```http
 GET https://api.gateway.equinor.com/iiot/ae/v1/events/ASGA?sourceName=19DP2154A&startTime=2024-01-24T08:30:00&sort=Asc&includeOtherFields=true&limit=1 HTTP/1.1
