@@ -28,7 +28,7 @@ By default, a processing interval with no data will report null as its value in 
 **Status:**\
 When requesting aggregated data you can apply a status filter. Filtering on e.g. status = 192 means that only values with that status will be included in the aggregation. Filtering on status have an effect on performance, so expect that using this filter imposes longer response time from API.
 
-## Cached Aggregates
+## Cached Aggregates (Beta per Febr 2024)
 
 To speed up requests that ask for aggregates, there is a have support for cache on 3 intervals:
 
