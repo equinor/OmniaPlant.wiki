@@ -30,7 +30,7 @@ When requesting aggregated data you can apply a status filter. Filtering on e.g.
 
 ## Cached Aggregates (Beta per Febr 2024)
 
-To speed up requests that ask for aggregates, there is a support for cache on 3 intervals:
+To speed up requests that ask for aggregates, there is support for a prepared aggregate cache on 3 intervals:
 
 * 5 min
 * 15 min
