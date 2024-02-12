@@ -12,9 +12,11 @@ Here is how you can reach out to the team:
 * Send an e-mail to OmniaIndIoT@equinor.com - If it is a bug, please include a description of the bug, a trace id (if relevant), how to reproduce, expected behavior, screenshots and something about urgency based on your usage. 
 
 ## Operational status 
+**2024.02.13 - 2024.02.15 Omnia Timeseries, PROD (GA - General Availability) release** <br/>
+During the last weeks/months the Omnia Industrial IoT team has "tightened" the platform with regards to security. This, along with some new functionality, will be applied to our PROD environment through releases of the components that Omnia Timeseries consist of, API and other backend services. This will start Tuesday February 13th, and continue through the week. Shorter outages may occur, assumed to be seconds/minutes rather than hours. <br/>
+
 **2023.11.06** *closed*<br/>
 Issues with dataflow from many facilities since 04.11, will be investigated.<br/>
-
 
 **2023.10.16** *closed*<br/>
 Omnia Timeseries API unavailable since 20231014 afternoon.<br> Error fixed 20231016 0740.<br/>
