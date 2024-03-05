@@ -194,7 +194,7 @@ Connection: keep-alive
 Authorization: Bearer {accessToken}
 ```
 
-# Streaming
+# Alarm & Events Streaming
 As an alternative to using the API to pull for A&E, you may configure an EventHub and instruct our API to stream data to that hub continuously synchronized when data arrives Omnia from backend data sources. Currently EventHub is the only receiving hub supported.
 
 ##Establish receiving hub and set stream destination
