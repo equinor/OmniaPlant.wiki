@@ -205,10 +205,15 @@ POST https://api.gateway.equinor.com/iiot/ae/v1/streaming/destination
 
 ## Create stream subscription
 Call streaming/subscriptions to instruct which facilities to stream data for. There is no filtering capabilities, so all Alarms & Events from each faciity will be streamed to destination.
+```http
+POST https://api.gateway.equinor.com/iiot/ae/v1/streaming/subscriptions/{facility}
+```
 
 ## Terminate (delete) stream subscription
 Terminate (delete) streaming for a given facility using the endpoint DEL streaming/facilities.
-
+```http
+DEL https://api.gateway.equinor.com/iiot/ae/v1/streaming/subscriptions/{facility}
+```
 
 
 
