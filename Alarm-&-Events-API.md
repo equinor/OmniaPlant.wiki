@@ -198,7 +198,10 @@ Authorization: Bearer {accessToken}
 As an alternative to using the API to pull for A&E, you may configure an EventHub and instruct our API to stream data to that hub continuously as we receive data from the data sources. Currently EventHub is the only receiving hub supported.
 
 ## Establish receiving hub and set stream destination
-Configure a receiving EventHub in your own subscription, and use the endpoint '''http POST /streaming/destination ''' to instruct API where to stream data. The connection string provided must have write access.
+Configure a receiving EventHub in your own subscription, and use this endpoint to instruct API where to stream data. The connection string provided must have write access.
+```http
+POST https://api.gateway.equinor.com/iiot/ae/v1/streaming/destination
+```
 
 ## Create stream subscription
 Call streaming/subscriptions to instruct which facilities to stream data for. There is no filtering capabilities, so all Alarms & Events from each faciity will be streamed to destination.
