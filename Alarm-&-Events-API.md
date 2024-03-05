@@ -212,7 +212,7 @@ POST https://api.gateway.equinor.com/iiot/ae/v1/streaming/subscriptions/{facilit
 ## Terminate (delete) stream subscription
 Terminate (delete) streaming for a given facility using the endpoint DEL streaming/facilities.
 ```http
-POST https://api.gateway.equinor.com/iiot/ae/v1/streaming/subscriptions/{facility}
+DEL https://api.gateway.equinor.com/iiot/ae/v1/streaming/subscriptions/{facility}
 ```
 
 
