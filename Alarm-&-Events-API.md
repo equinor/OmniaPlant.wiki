@@ -197,13 +197,13 @@ Authorization: Bearer {accessToken}
 # Alarm & Events Streaming
 As an alternative to using the API to pull for A&E, you may configure an EventHub and instruct our API to stream data to that hub continuously synchronized when data arrives Omnia from backend data sources. Currently EventHub is the only receiving hub supported.
 
-##Establish receiving hub and set stream destination
+## Establish receiving hub and set stream destination
 Configure a receiving EventHub in your own subscription, and use the endpoint /streaming/destination to instruct API where to stream data. The connection string provided must have write access.
 
-##Create stream subscription
+## Create stream subscription
 Call streaming/subscriptions to instruct which facilities to stream data for. There is no filtering capabilities, so all Alarms & Events from each faciity will be streamed to destination.
 
-##Terminate (delete) stream subscription
+## Terminate (delete) stream subscription
 Terminate (delete) streaming for a given facility using the endpoint DEL streaming/facilities.
 
 
