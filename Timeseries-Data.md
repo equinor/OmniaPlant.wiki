@@ -106,7 +106,6 @@ Data from DataLake.
 #### **Federation DataLake limitations** 
 - Aggregates
   - limit on aggregates not supported  
-- time span limitations, 7 days for raw, 30 days for aggregated
 - compact (protobuf) not supported
 
 #### **Federation examples**
