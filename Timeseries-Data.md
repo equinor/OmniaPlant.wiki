@@ -105,7 +105,7 @@ Data from DataLake.
 
 #### **Federation DataLake limitations** 
 - Aggregates
-  - limit on aggregates not supported  
+  - limit on aggregates not supported (everything will be returned on first request) 
 - compact (protobuf) not supported
 
 #### **Federation examples**
