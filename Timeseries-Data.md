@@ -105,10 +105,7 @@ Data from DataLake.
 
 #### **Federation DataLake limitations** 
 - Aggregates
-  - only count aggregates supported
   - limit on aggregates not supported  
-- fill on data/aggregates not supported, will act as fill none
-- filter on status not supported
 - time span limitations, 7 days for raw, 30 days for aggregated
 - compact (protobuf) not supported
 
