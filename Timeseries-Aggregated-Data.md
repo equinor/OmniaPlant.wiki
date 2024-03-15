@@ -11,6 +11,7 @@ To read aggregates the following key parameters have to be specified.
 ## Aggregate functions
 The API supports multiple simultaneous aggregate functions in one API request. The response body will then contain each aggregated value with the start of the processing interval as timestamp.
 * **Average (AVG):** The average aggregate adds up the values for each processing interval, and divides the sum by the number of values. 
+* **Median:** The median calculates the median (middle value) of the given data set. This method also sorts the data in ascending order before calculating the median.
 * **Minimum (MIN):** The minimum aggregate retrieves the minimum value within the processing interval, and returns that value with the timestamp at the start of the processing interval.
 * **Maximum (MAX):** The maximum aggregate retrieves the maximum value within the processing interval, and returns that value with the timestamp at the start of the processing interval.
 * **Standard Deviation (STDDEV):** Defined by the formula below. _X_ is each raw value in the processing interval, _Avg(X_) is the average of the raw values, and _n_ is the number of raw values in the processing interval.
