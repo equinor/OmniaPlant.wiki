@@ -92,6 +92,7 @@ Data from "on premise" historians.
 - limit on data/aggregates not supported
 - fill on data/aggregates not supported, will act as fill none
 - data/aggregates, only one aggregate per request supported
+- median aggregation is not supported
 - filter on status when federated source is PI historian
 - time span limitations, 7 days for raw, 30 days for aggregated
 - compact (protobuf) not supported
