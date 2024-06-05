@@ -49,6 +49,7 @@ The typical use case is frontend tools displaying data for a longer period, or c
 * Ensure startTime and endTime contains “Z” at the end, to indicate UTC time
 * Ensure startTime and endTime aligns with chosen processing interval, ie. “5m” aligns with startTime 2023-01-01T08:00:00Z and endTime 2023-01-01T09:00:00Z. But if startTime instead is 2023-01-01T08:01:00Z it does not align
 * Don’t use “fill” parameter (or set request header key/name “fill” and value “None”)
+* Dont use median aggregate function/type
 * Run the same query 3 times to ensure that the tag will be cached on-demand, for the given timespan
 * To verify if cache was triggered, add request header with key/name “debug” and value “true”. Remove it after you have verified that your queries hit the cache, to avoid getting it in the request response every time
 
