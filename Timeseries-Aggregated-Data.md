@@ -74,7 +74,7 @@ The typical use case is frontend tools displaying data for a longer period, or c
 * Adjust number of aggregateFunction request header values, as you see fit, ie. `&aggregateFunction=avg&aggregateFunction=count` to get both "avg" and "count" aggregates back (regardless of how you triggered the cache earlier)
 ***
 
-**Example: Create aggregate cache for a given tag**
+**Example: Create aggregate cache for a given tag**  
 Run the following request 3 times
 ```
 {{api}}/:timeseriesId/data/aggregates?aggregateFunction=avg&startTime=2024-05-04T04:00:00Z&limit=100000&useAggregateCache=true&processingInterval=1h&endTime=2024-05-04T10:00:00Z?debug=true
