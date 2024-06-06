@@ -37,10 +37,9 @@ The typical use case is frontend tools displaying data for a longer period, or c
 
 ***
 **Known issues/limitations:**
-* [GetMultipleData](https://api.equinor.com/api-details#api=Timeseries-api-v1-7&operation=GetMultipleData) endpoint does not currently support aggregate cache
 * Processing interval “60m” cannot be used to trigger or modify cache. Use “1h” for the time being
 * Median aggregate type is not supported
-* Use of fill parameter is not supported
+* Use of fill parameter is not supported with other values than none
 ***
 
 **To trigger storing of cache, you need to:**
