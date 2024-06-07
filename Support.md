@@ -13,7 +13,7 @@ Here is how you can reach out to the team:
 
 ## Operational status 
 **2024.04.02** *closed*<br/>
-Issues with dataflow from many facilities since 29.03, investigation ongoing.<br/>
+Issues with dataflow from many facilities since 29.03. Issue on sources, now fixed.<br/>
 
 **2024.02.13 - 2024.02.15 Omnia Timeseries, PROD (GA - General Availability) release** <br/>
 During the last weeks/months the Omnia Industrial IoT team has "tightened" the platform with regards to security. This, along with some new functionality, will be applied to our PROD environment through releases of the components that Omnia Timeseries consist of, API and other backend services. This will start Tuesday February 13th, and continue through the week. Shorter outages may occur, assumed to be seconds/minutes rather than hours. <br/>
