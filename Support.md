@@ -12,7 +12,7 @@ Here is how you can reach out to the team:
 * Send an e-mail to OmniaIndIoT@equinor.com - If it is a bug, please include a description of the bug, a trace id (if relevant), how to reproduce, expected behavior, screenshots and something about urgency based on your usage. 
 
 ## Operational status 
-**2024.04.02**<br/>
+**2024.04.02** *closed*<br/>
 Issues with dataflow from many facilities since 29.03, investigation ongoing.<br/>
 
 **2024.02.13 - 2024.02.15 Omnia Timeseries, PROD (GA - General Availability) release** <br/>
