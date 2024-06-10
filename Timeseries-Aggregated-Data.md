@@ -30,7 +30,7 @@ By default, a processing interval with no data will report null as its value in 
 When requesting aggregated data you can apply a status filter. Filtering on e.g. status = 192 means that only values with that status will be included in the aggregation. Filtering on status have an effect on performance, so expect that using this filter imposes longer response time from API.
 
 ## Cached Aggregates
-(Experimental feature - use only when requested from us) 
+## (Experimental feature - use only when requested from us) 
 
 To speed up requests that ask for aggregates, there is support for a prepared aggregate cache for the [Get aggregated data](https://api.equinor.com/api-details#api=Timeseries-api-v1-7&operation=GetAggregatedData) endpoint. We generate cached aggregate types "count", "first", "last", "max", "min" and "sum", which are used to generate "avg" and "stddev" on the fly, whenever requested.
 
