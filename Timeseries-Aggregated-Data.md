@@ -53,7 +53,7 @@ A request can also trigger live cache aggregation for a tag when the requested t
 
 To disable the cache for a request you must set the 'useAggregateCache' parameter to 'false'.
 
-There is also the possibility to verify if a response has been retrieved from the cache or not by adding 'debug' as a query parameter and setting it's value to true. Doing a request with debug enabled will add a boolean 'aggregateCache' field to the response which should help determine cache usage. We recommend to only make use of this flag during development or troubleshooting only.
+There is also the possibility to verify if a response has been retrieved from the cache or not by adding 'debug' as a query parameter and setting it's value to true. Doing a request with debug enabled will add a boolean 'aggregateCache' field to the response which should help determine cache usage. We recommend to only make use of this flag during development or troubleshooting.
 
 Usage example:
 
