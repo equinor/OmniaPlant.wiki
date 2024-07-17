@@ -48,6 +48,7 @@ To increase the chances of hitting the cache the 'useAggregateCache' parameter c
 
 Cache mechanics:
 A request which meets the cache criteria but is not cached will trigger a job which will prepare the cache while the request itself will return the result from the federation source. Once the caching job is complete all requests matching the initial one will return cached values.
+
 A request can also trigger live cache aggregation for a tag when the requested time window is within the past 7 days which will have the API continously update and maintain the cache for the tag with new incoming values.
 
 To disable the cache for a request you must set the 'useAggregateCache' parameter to 'false'.
