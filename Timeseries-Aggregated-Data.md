@@ -40,10 +40,10 @@ The cache will activate when:
 * **startTime** and **endTime** is rounded to the queried interval (5m: 05:00:00, 05:05:00 ... ; 2h: 00:00:00 02:00:00 ... ; 8h: 00:00:00 08:00:00)
 * when the aggregate function is not median, which is not supported by the cache
 
-To increase the chances of hitting the cache the 'useAggregateCache' parameter can be set to true to modify the original request by:
+To increase the chances of hitting the cache the 'useAggregateCache' parameter can be set to true which will modify the original request by:
 * rounding down the interval to a time unit which is supported by the cache
-* startTime will be rounded down to match the interval
-* endTime will be rounded up to match the interval
+* adjusting startTime will be rounded down to match the interval
+* adjusting endTime will be rounded up to match the interval
 
 
 Cache mechanics:
