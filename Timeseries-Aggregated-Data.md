@@ -41,9 +41,9 @@ The cache will activate when:
 * when the aggregate function is not median, which is not supported by the cache
 
 To increase the chances of hitting the cache the 'useAggregateCache' parameter can be set to true which will modify the original request by:
-* rounding down the interval to a time unit which is supported by the cache
-* adjusting startTime will be rounded down to match the interval
-* adjusting endTime will be rounded up to match the interval
+* adjusting **processingInterval**: round down the interval to a time unit which is supported by the cache
+* adjusting **startTime**: round down to match the interval
+* adjusting **endTime**: round up to match the interval
 
 
 Cache mechanics:
