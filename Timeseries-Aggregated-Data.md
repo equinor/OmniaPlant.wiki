@@ -30,84 +30,35 @@ By default, a processing interval with no data will report null as its value in 
 When requesting aggregated data you can apply a status filter. Filtering on e.g. status = 192 means that only values with that status will be included in the aggregation. Filtering on status have an effect on performance, so expect that using this filter imposes longer response time from API.
 
 ## Cached Aggregates
-**(Experimental feature - use only when requested from us)** 
 
-To speed up requests that ask for aggregates, there is support for a prepared aggregate cache for the [Get aggregated data](https://api.equinor.com/api-details#api=Timeseries-api-v1-7&operation=GetAggregatedData) endpoint. We generate cached aggregate types "count", "first", "last", "max", "min" and "sum", which are used to generate "avg" and "stddev" on the fly, whenever requested.
+Aggregate requests are demanding on the API and can be perceived as slow depending on the request. Cached Aggregates has been implemented to achieve faster response times and better resource conservation when calling the [Get aggregated data](https://api.equinor.com/api-details#api=Timeseries-api-v1-7&operation=GetAggregatedData) endpoint.
 
-The typical use case is frontend tools displaying data for a longer period, or consumers fetching aggreated for other purpose.
+The cache will activate when:
+* **processingInterval** is set to match one of the following: 5m, 15m, 1h, 2h, 4h and 8h (processingInterval=1h)
+* **status** filter is set to 192 (status=192)
+* **fill** is set to none (fill=none)
+* **startTime** and **endTime** is rounded to the queried interval (5m: 05:00:00, 05:05:00 ... ; 2h: 00:00:00 02:00:00 ... ; 8h: 00:00:00 08:00:00)
+* when the aggregate function is not median, which is not supported by the cache
 
-***
-**Known issues/limitations:**
-* Processing interval “60m” cannot be used to trigger or modify cache. Use “1h” for the time being
-* Median aggregate type is not supported
-* Use of fill parameter is not supported with other values than none
-***
+To increase the chances of hitting the cache the 'useAggregateCache' parameter can be set to true to modify the original request by:
+* rounding down the interval to a time unit which is supported by the cache
+* startTime will be rounded down to match the interval
+* endTime will be rounded up to match the interval
 
-**To trigger storing of cache, you need to:**
-* Use a supported processing interval of 5 minutes (“5m”), 15 minutes (“15m”) or 1 hour (“1h”)
-* Use query parameter “useAggregateCache” with value “true”
-* Ensure startTime and endTime contains “Z” at the end, to indicate UTC time
-* Ensure startTime and endTime aligns with chosen processing interval, ie. “5m” aligns with startTime 2023-01-01T08:00:00Z and endTime 2023-01-01T09:00:00Z. But if startTime instead is 2023-01-01T08:01:00Z it does not align
-* Run the same query 3 times to ensure that the tag will be cached on-demand, for the given timespan
-* To verify if cache was triggered, use query parameter “debug” with value “true”. Remove it after you have verified that your queries hit the cache, to avoid getting it in the request response every time
 
-***
+Cache mechanics:
+A request which meets the cache criteria but is not cached will trigger a job which will prepare the cache while the request itself will return the result from the federation source. Once the caching job is complete all requests matching the initial one will return cached values.
+A request can also trigger live cache aggregation for a tag when the requested time window is within the past 7 days which will have the API continously update and maintain the cache for the tag with new incoming values.
 
-**To expand timeframe of already existing cache entry, you need to:**
-* Follow the same conditions as above for triggering storing of cache, and also
-* Use the same query and timeseries id (tag id)
-* Adjust processing interval to be “5m”, “15m” or “1h”, if query was using another interval
-* Adjust startTime and/or endTime to expand time window. Make sure that the new expanded time window aligns with the chosen processing interval
-* No need to run query 3 times, one time is enough
-* If you were using “debug=true” and you see “aggregateCache:true” in the response, the expansion of the cache entry should have been successful
-* Now you can start using the expanded cache interval, also with whichever processing interval you were using before (ie. “30m”)
+To disable the cache for a request you must set the 'useAggregateCache' parameter to 'false'.
 
-***
+There is also the possibility to verify if a response has been retrieved from the cache or not by adding 'debug' as a query parameter and setting it's value to true. Doing a request with debug enabled will add a boolean 'aggregateCache' field to the response which should help determine cache usage. We recommend to only make use of this flag during development or troubleshooting only.
 
-**To otherwise use already existing cache entries, you need to:**
-* Use a query with same timeseries id (tag id) as was already cached
-* Ensure processingInterval is correctly used, as explained above
-* Ensure startTime and endTime aligns with chosen processing interval (ie. "30m")
-* Adjust timeframe to the whole cached timespan, or use a smaller time interval that also aligns with the processing interval
-* Adjust number of aggregateFunction request header values, as you see fit, ie. `&aggregateFunction=avg&aggregateFunction=count` to get both "avg" and "count" aggregates back (regardless of how you triggered the cache earlier)
-***
+Usage example:
 
-**Example: Create aggregate cache for a given tag**  
-Run the following request 3 times
+Running this request will return the uncached result and the cache service will initiate populating the cache.
 ```
-{{api}}/:timeseriesId/data/aggregates?aggregateFunction=avg&startTime=2024-05-04T04:00:00Z&limit=100000&useAggregateCache=true&processingInterval=1h&endTime=2024-05-04T10:00:00Z?debug=true
+{{api}}/:timeseriesId/data/aggregates?aggregateFunction=avg&startTime=2024-05-04T04:00:00Z&limit=100000&useAggregateCache=true&processingInterval=1h&endTime=2024-05-04T10:00:00Z&debug=true&status=192&fill=none
 ```
 
-When running the same request again, the cache will again be used.
-
-If you modify the timeframe to a supported, smaller time interval, the same cache entries will still be used,
-here increasing startTime with 1 hour and decreasing endTime with 1 hour
-```
-{{api}}/:timeseriesId/data/aggregates?aggregateFunction=avg&startTime=2024-05-04T05:00:00Z&limit=100000&useAggregateCache=true&processingInterval=1h&endTime=2024-05-04T09:00:00Z?debug=true
-```
-
-***
-
-**Example: Expanding timespan of existing cache entry**
-
-Assuming cache entry already exists and that we were using the cache with processing interval "30m"
-```
-{{api}}/:timeseriesId/data/aggregates?aggregateFunction=avg&startTime=2024-05-04T04:00:00Z&limit=100000&useAggregateCache=true&processingInterval=30m&endTime=2024-05-04T10:00:00Z?debug=true
-```
-
-Since "30m" is not among base intervals "5m", "15m" or "1h", we need to change to one of these to be able to expand the cache.
-Let's use "1h" and adjust the startTime by 1 hour back.
-```
-{{api}}/:timeseriesId/data/aggregates?aggregateFunction=avg&startTime=2024-05-04T03:00:00Z&limit=100000&useAggregateCache=true&processingInterval=1h&endTime=2024-05-04T10:00:00Z?debug=true
-```
-
-Now, let's go back to using the initial processing interval we were using (or wanted to use - this may be improved/simplified later on).
-Note how we have now switched back to processing interval "30m" and using the expanded cache timeframe.
-```
-{{api}}/:timeseriesId/data/aggregates?aggregateFunction=avg&startTime=2024-05-04T03:00:00Z&limit=100000&useAggregateCache=true&processingInterval=30m&endTime=2024-05-04T10:00:00Z?debug=true
-```
-
-***
-
-**Other notes**  
-If the request is within one week from today, the cache will be live and prepare all new aggregates on the fly for the cache, so that cache will be ready for later requests with same interval.
+Once the caching service completes populating the cache, all subsequent requests with the same parameters or smaller time windows from the original request will retrieve values from the cache.
