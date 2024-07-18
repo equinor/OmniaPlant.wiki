@@ -3,7 +3,7 @@ The Omnia Timeseries API can be used to retrieve aggregated timeseries data poin
 #### Notes to consider before using aggregate requests:
 * use with care and common sense, aim to build requests which do not have a long response time (specially in service applications). To protect the API we will disable access if we see improper usage.
 * limit your potential result count to 10.000 buckets per request (eg: it is bad practice to request 1 year worth of data with 1 minute interval).
-* it is not advisable to implement permanent services which rely heavily on aggregate requests targeting data older than 3 years. Data older than 3 years is stored in data lake and are considered heavy operations.
+* it is not advisable to implement permanent services which rely heavily on aggregate requests targeting data older than 3 years. Data older than 3 years is moved to the data lake and requests targeting this data are slow and heavy on the API
 * try to build your requests so that they hit our [cached aggregates functionality](#cached-aggregates)
 
 
