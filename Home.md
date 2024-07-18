@@ -12,7 +12,7 @@ You can find some [examples](https://github.com/equinor/OmniaPlant/wiki/API-exam
 
 ## Responsible Use Policy
 
-The API is a shared service thus actions from one actor can effect another, thus all actors are required to abide by some guidelines. These guidelines are meant to help direct the development of your product in a way which allows cohabitation between all actors without affecting the overall performance. If we see your application is causing issues for all the other actors, we reserve the right to block-access until we evaluate that your application is safe once again.
+The API is a shared service and actions from one actor can effect another, thus all actors are required to abide by some guidelines. These guidelines are meant to help direct the development of your product in a way which allows cohabitation between all actors without affecting the overall performance. If we see your application is causing issues for all the other actors, we reserve the right to block-access until we evaluate that your application is safe once again.
 
 * do not build requests which ask for too much data in one go, split your request (eg: ask for a year worth of data with 1 minute intervals, ask for too many timeseries tags in one request, etc)
 * limit queries targeting data which are older than 3 years: data older than 3 years is moved to the data lake and is a costly operation. Service applications should look to minimize or not query this type of data at all.
