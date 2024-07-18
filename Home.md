@@ -10,6 +10,15 @@ The APIs shall speak the same language as its users, the user shall know what fu
 
 You can find some [examples](https://github.com/equinor/OmniaPlant/wiki/API-examples) and description on usage here on this wiki, while more details on all the endpoints and description of their parameters can be found in the [APIM API browser](https://api.equinor.com/apis).
 
+## Responsible Use Policy
+
+The API is a shared service thus actions from one actor can effect another, thus all actors are required to abide by some guidelines. These guidelines are meant to help direct the development of your product in a way which allows cohabitation between all actors without affecting the overall performance. If we see your application is causing issues for all the other actors, we reserve the right to block-access until we evaluate that your application is safe once again.
+
+* do not build requests which ask for too much data in one go, split your request (eg: ask for a year worth of data with 1 minute intervals, ask for too many timeseries tags in one request, etc)
+* limit queries targeting data which are older than 3 years: data older than 3 years is moved to the data lake and is a costly operation. Service applications should look to minimize or not query this type of data at all.
+* fine tune your requests to be quick: if you have built a query which is unreasonably slow, do not push it to a production environment - get in touch if you can't find faster alternatives
+* build a resilient applications: the API can be slow or down, data sources can go down, timeseries can be removed and so many more scenarios which we have zero control over - but you do - react when you see that the API is unresponsive, have retry mechanism for timeouts, get in touch if data is missing, stop processing timeseries which started to return NotFound exceptions
+
 ## Authentication
 
 The APIs use OAuth 2.0 for authentication and supports both user authentication (OAuth 2.0 authorization code grant) and service-to-service authentication (OAuth 2.0 client credentials grant).
