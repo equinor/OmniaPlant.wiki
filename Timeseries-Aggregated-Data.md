@@ -47,13 +47,13 @@ To increase the chances of hitting the cache the 'useAggregateCache' parameter c
 
 
 Cache mechanics:
-A request which meets the cache criteria but is not cached will trigger a job which will prepare the cache while the request itself will return the result from the federation source. Once the caching job is complete all requests matching the initial one will return cached values.
+A request which meets the cache criteria but is not cached will trigger a job which will prepare the cache while the request itself will return the result from the federation source. Once the caching job is complete all requests matching the initial one will return cached values, regardless of the **aggregateFunction** used as caching is done for all functions.
 
 A request can also trigger live cache aggregation for a tag when the requested time window is within the past 7 days which will have the API continously update and maintain the cache for the tag with new incoming values.
 
 To disable the cache for a request you must set the 'useAggregateCache' parameter to 'false'.
 
-There is also the possibility to verify if a response has been retrieved from the cache or not by adding 'debug' as a query parameter and setting it's value to true. Doing a request with debug enabled will add a boolean 'aggregateCache' field to the response which should help determine cache usage. We recommend to only make use of this flag during development or troubleshooting.
+There is also the possibility to verify if a response has been retrieved from the cache or not by adding 'debug' as a query parameter and setting it's value to true. Doing a request with debug enabled will add a 'cached:true' field to each of the items which were fetched from the cache.
 
 Usage example:
 
