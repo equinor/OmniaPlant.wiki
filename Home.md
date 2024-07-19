@@ -18,7 +18,7 @@ The API is a shared service and actions from one actor can effect another, thus 
 * limit queries targeting data which is older than 3 years: data older than 3 years is moved to the data lake and is a costly operation. Service applications should look to minimize or not query this type of data at all.
 * fine tune your requests to be quick: if you have built a query which is unreasonably slow, do not push it to a production environment - get in touch if you can't find faster alternatives
 * build resilient applications: the API can be slow or down, data sources can go down, timeseries can be removed and so many more scenarios which we have zero control over - but you do - react when you see that the API is unresponsive, have retry mechanism for timeouts, get in touch if data is missing, stop processing timeseries which started to return NotFound exceptions
-* for multi-threaded service be mindful of the worker count to not affect overall API performance
+* for multi-threaded services be mindful of the worker count to not affect overall API performance
 
 ## Authentication
 
