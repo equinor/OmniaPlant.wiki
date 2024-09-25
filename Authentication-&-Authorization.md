@@ -65,7 +65,7 @@ To request this
 
 ### Code examples
 
-The MSAL documentation has [code examples for multiple programming languages and scenarios](https://docs.microsoft.com/en-us/azure/active-directory/develop/sample-v2-code). These can easily be adapted to the client application obtained through the registration process. Keep in mind though that the only supported flows are client credentials, user impersonation and managed service identity (MSI).
+The MSAL documentation has [code examples for multiple programming languages and scenarios](https://docs.microsoft.com/en-us/azure/active-directory/develop/sample-v2-code). These can easily be adapted to the client application obtained through the registration process. Keep in mind though that the only supported flows are client credentials and user impersonation.
 
 We have provided an example below with our Timeseries API Python SDK.
 
