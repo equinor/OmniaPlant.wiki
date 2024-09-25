@@ -51,7 +51,7 @@ Example:
 3. In your software, you need to do user impersonation in context of an application/client, and we have created a public client for that (see below). You can also use your own client, but that client need to be granted a "user_impersonation" permission to Omnia Timeseries API, and to be connected to a defined customer (to be done by IIoT team).
 
 - plant-timeseries-api-public-plant-production with clientId = 67da184b-6bde-43fd-a155-30ed4ff162d2 for Omnia Timeseries API in production with resource id = 141369bd-3dca-4b55-825b-56ad4a69b1fc
-- plant-timeseries-api-public-plant-non-production with clientId = 675bd975-260f-498e-82cd-65f67b34fe7d for Omnia Timeries API in beta with resource id = 32f2a909-8a98-4eb8-b22d-1208d9350cb0
+- plant-timeseries-api-public-plant-non-production with clientId = 675bd975-260f-498e-82cd-65f67b34fe7d for Omnia Timeseries API in beta with resource id = 32f2a909-8a98-4eb8-b22d-1208d9350cb0
 
 ### Managed Service Identity (For Equinor applications in Azure)
 
@@ -65,32 +65,10 @@ To request this
 
 ### Code examples
 
-The MSAL documentation has [code examples for multiple programming languages and scenarios](https://docs.microsoft.com/en-us/azure/active-directory/develop/sample-v2-code). These can easily be adapted to the client application obtained through the registration process. Keep in mind though that the only supported flows are client credentials and user impersonation. A few Timeseries API specific examples follows
+The MSAL documentation has [code examples for multiple programming languages and scenarios](https://docs.microsoft.com/en-us/azure/active-directory/develop/sample-v2-code). These can easily be adapted to the client application obtained through the registration process. Keep in mind though that the only supported flows are client credentials, user impersonation and managed service identity (MSI).
 
-### C#
-
-```csharp
-using Microsoft.Identity.Client;
-
- // Use the resource id for the environment you wish to access, as described above
-var resource = "<resource-id>";
-// Substitute below values with values received from Omnia IIoT Team when registering your project
-var clientId = "<client-id>";
-var clientSecret = "<client-secret>"; // IMPORTANT: The client secret must NOT be checked into source code version control system
-var tenantId = "<tenant-id>";
-
-var scope = new string[] { $"{resource}/.default" };
-var clientApp = ConfidentialClientApplicationBuilder
-                    .Create(clientId)
-                    .WithTenantId(tenantId)
-                    .WithClientSecret(clientSecret)
-                    .Build();
-
-// To obtain an access token
-var accessToken =  await clientApp.AcquireTokenForClient(scope).ExecuteAsync();
-
-```
+We have provided an example below with our Timeseries API Python SDK.
 
 ### Python
 
-For python, there is an [official SDK](https://github.com/equinor/omnia-timeseries-python). Using the SDK, authentication and token aquisition is handled internally. Examples are provided [here](https://github.com/equinor/omnia-timeseries-python/tree/main/examples)
+Check the [official SDK](https://github.com/equinor/omnia-timeseries-python). Using the SDK, authentication and token aquisition is handled internally. Examples are provided [here](https://github.com/equinor/omnia-timeseries-python/tree/main/examples)
