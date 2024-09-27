@@ -31,7 +31,7 @@ The API supports multiple simultaneous aggregate functions in one API request. T
 {{api}}/:timeseriesId/data/aggregates?aggregateFunction=avg&aggregateFunction=count&startTime=2024-05-04T04:00:00Z&limit=10000&useAggregateCache=true&processingInterval=30m&endTime=2024-05-04T10:00:00Z
 ```
 
-**Fill**\
+#### Fill
 By default, a processing interval with no data will report null as its value in the response. The fill parameter can be used to change the returned value for processing intervals with no data. 
 * **linear:** Returns the results of [linear interpolation](https://en.wikipedia.org/wiki/Linear_interpolation) for processing intervals with no data. 
 * **none:** Returns no timestamp and no value for processing intervals with no data.
