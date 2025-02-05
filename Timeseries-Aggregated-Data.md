@@ -32,11 +32,12 @@ The API supports multiple simultaneous aggregate functions in one API request. T
 ```
 
 #### Fill
-By default, a processing interval with no data will report null as its value in the response. The fill parameter can be used to change the returned value for processing intervals with no data. 
+By default, a processing interval with no data will report null as its value in the response. The fill parameter can be used to change the returned value for processing intervals with no data.  
 * **linear:** Returns the results of [linear interpolation](https://en.wikipedia.org/wiki/Linear_interpolation) for processing intervals with no data. 
 * **none:** Returns no timestamp and no value for processing intervals with no data.
 * **null:** Returns null for processing intervals with no data, but returns a timestamp (default behavior)
 * **forward:** Returns the value from the previous processing interval for intervals with no data.
+If no fill value is defined, **none** will be used as default.
 
 **Status**\
 When requesting aggregated data you can apply a status filter. Filtering on e.g. status = 192 means that only values with that status will be included in the aggregation. Filtering on status have an effect on performance, so expect that using this filter imposes longer response time from API.
@@ -48,7 +49,7 @@ Aggregate requests are demanding on the API and can be perceived as slow dependi
 #### The cache will activate when:
 * **processingInterval** is set to match one of the following: 5m, 15m, 1h, 2h, 4h and 8h (processingInterval=1h)
 * **status** filter is set to 192 (status=192)
-* **fill** is set to none (fill=none)
+* **fill** is set to none (fill=none) or not defined
 * **startTime** and **endTime** is rounded to the queried interval (5m: 05:00:00, 05:05:00 ... ; 2h: 00:00:00 02:00:00 ... ; 8h: 00:00:00 08:00:00)
 * when the aggregate function is not median, which is not supported by the cache
 
