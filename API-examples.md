@@ -148,6 +148,47 @@ Content-Type: application/json; charset=utf-8
 }
 ```
 
+
+### Get all timeseries history
+
+The example below will get the history details of existing timeseries and name changes for a source in a given timeframe based on the parameters fromDateTime and toDateTime. The changedTime property is the timestamp where a change in the given timeframe happened.
+
+```http
+GET /plant/timeseries/{version}/history?source={source}&fromDateTime={fromDateTime}&toDateTime={toDateTime}
+Host: {host}
+Connection: keep-alive
+Authorization: Bearer {accessToken}
+Content-Type: application/json; charset=utf-8
+```
+
+```json
+{
+  "data": {
+    "items": [
+      {
+        "id": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "changedBy": "3fa85f64-5717-4562-b3fc-2c963f66afa6",
+        "changedTime": "2025-05-14T13:56:23.406Z",
+        "changes": {
+          "additionalProp1": {
+            "from": "string",
+            "to": "string"
+          },
+          "additionalProp2": {
+            "from": "string",
+            "to": "string"
+          },
+          "additionalProp3": {
+            "from": "string",
+            "to": "string"
+          }
+        }
+      }
+    ]
+  }
+}
+```
+
 ### Get or Add timeseries metadata objects
 
 The example below will get the first item as the metadata already exists and will create the second item as it doesn't exists in the database. If the same request is posted at a later time both metadata will exists and they will be returned.
