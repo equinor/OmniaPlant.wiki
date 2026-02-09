@@ -500,6 +500,7 @@ Content-Type: application/json; charset=utf-8
         "min",
         "max",
         "sum",
+        "count",
         "stddev",
         "first",
         "last"
@@ -519,6 +520,7 @@ Content-Type: application/json; charset=utf-8
         "min",
         "max",
         "sum",
+        "count",
         "stddev",
         "first",
         "last"
