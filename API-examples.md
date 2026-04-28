@@ -479,8 +479,12 @@ Authorization: Bearer {accessToken}
 
 ### Query single timeseries aggregates
 Example for timeseries id `8def8fb8-8903-4bf1-a1d7-78d65489da92`
-```
-GET /plant/timeseries/{version}/:timeseriesId/data/aggregates?federationSource=TSDB&startTime=2026-04-09T00:00:00Z&endTime=2026-04-13T00:00:00Z&aggregateFunction=avg&processingInterval=1d&statusFilter=192&includeOutsidePoints=false&Limit=99999
+```http
+GET /plant/timeseries/{version}/:timeseriesId/data/aggregates?federationSource=TSDB&startTime=2026-04-09T00:00:00Z&endTime=2026-04-13T00:00:00Z&processingInterval=1d&statusFilter=192&includeOutsidePoints=false&Limit=99999&aggregateFunction=avg&aggregateFunction=count
+Host: {host}
+Connection: keep-alive
+Authorization: Bearer {accessToken}
+Content-Type: application/json; charset=utf-8
 ```
 
 ### Query multiple timeseries in one request
