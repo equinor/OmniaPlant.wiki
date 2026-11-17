@@ -273,10 +273,7 @@ Response:
             "time": "2019-02-05T15:04:02.029Z",
             "value": "0.79"
           }
-        ],
-        "id": "{id}",
-        "name": "1218.SpeedTag",
-        "unit": "m/s"
+        ]
       }
     ]
   }
