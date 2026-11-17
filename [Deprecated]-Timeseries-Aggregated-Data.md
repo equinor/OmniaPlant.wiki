@@ -1,3 +1,5 @@
+[The Aggregated Cache is no longer in use. Its functions have been decommissioned. Keep this for historical reasons only.]
+
 The Omnia Timeseries API can be used to retrieve aggregated timeseries data points.
 
 #### Notes to consider before using aggregate requests:
