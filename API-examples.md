@@ -128,6 +128,8 @@ Authorization: Bearer {accessToken}
 
 ### Create one timeseries metadata object
 
+This endpoint create new timeseries metadata object. If such metadata object already exists, the endpoint returns the existing item. 
+
 ```http
 POST /plant/timeseries/{version}/ HTTP/1.1
 Host: {host}
